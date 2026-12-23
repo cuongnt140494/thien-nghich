@@ -1,0 +1,33 @@
+{
+ "_ghi": "SỐ TẠM và CHỮ TẠM của Cổ Điêu, dùng tạm. so-lieu.json và chu.json có mã nào thì dòng ở đây tự bị bỏ qua.",
+ "quai": {
+  "co-dieu": {
+   "hang": "thuong",
+   "mau": 48,
+   "sat_thuong": 11,
+   "toc_do": 74,
+   "ban_kinh": 22,
+   "linh_khi": 5,
+   "kieu": "huc",
+   "khang_day": 0.5,
+   "don": {
+    "tam": 170,
+    "bao_truoc": 0.6,
+    "toc_do": 260,
+    "keo_dai": 0.4,
+    "hoi": 4.5
+   }
+  }
+ },
+ "co_vua": {
+  "ma": "co-dieu",
+  "moi": 15,
+  "tu_giay": 60,
+  "toi_da": 7
+ },
+ "chu": {
+  "quai.co-dieu.ten": "Cổ Điêu",
+  "quai.co-dieu.danh": "To hơn cả bầy. Xòe cánh là sắp bổ tới, né sang ngang.",
+  "quai.co-dieu.chuyen": "Sách cổ chép: như chim điêu mà có sừng, tiếng như trẻ khóc, ăn thịt người."
+ }
+}

@@ -1,0 +1,14 @@
+HAI PHÔNG CHỮ DÙNG TRONG GAME
+
+grenze-600.ttf           Grenze SemiBold, dự án Omnibus-Type. Tiêu đề, tên món.
+be-vietnam-pro-500.ttf   Be Vietnam Pro Medium, dự án bettergui. Nội dung, con số.
+
+ĐÃ SỬA SO VỚI BẢN GỐC (22/12/2026)
+- Nguồn: gói phông Fontsource bản 5.3.1, mỗi phông chia thành ba mảnh Latin, Latin mở rộng, tiếng Việt.
+- Đã ghép ba mảnh thành một file TTF.
+- Đã bỏ các bảng GSUB, GPOS, GDEF: không còn ghép nét và giãn chữ riêng từng cặp. Hình từng chữ giữ nguyên.
+
+GIẤY PHÉP
+Cả hai theo SIL Open Font License 1.1, xem grenze-OFL.txt và be-vietnam-pro-OFL.txt.
+Hai giấy phép không giữ riêng tên phông nên file đã sửa vẫn dùng được tên cũ.
+Khi phát hành game phải để kèm hai file giấy phép này. Không bán riêng file phông.

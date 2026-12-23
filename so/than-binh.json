@@ -1,0 +1,304 @@
+{
+ "luat": {
+  "hoi_lai": 60,
+  "uu_tien_doi": 1.5,
+  "quet": {
+   "cham_luc_lang": 0.06,
+   "song": 0.62,
+   "tinh_anh_mat": 0.22,
+   "tinh_anh_khuyu": 1.6,
+   "boss_mat": 0.03,
+   "boss_khuyu": 1.2,
+   "day": {
+    "lang": 0.92,
+    "toi": 0.74,
+    "dung": 1.45,
+    "tan": 0.62,
+    "du": 2.7,
+    "so": 1.5,
+    "thuong": 0.75,
+    "nghi": 1.35,
+    "sat": 0
+   },
+   "nhanh": {
+    "lang": 0.5,
+    "toi": 0.42,
+    "dung": 0.62,
+    "tan": 0.4,
+    "du": 1.5,
+    "so": 0.85,
+    "thuong": 0.38,
+    "nghi": 0.55,
+    "sat": 16
+   }
+  },
+  "toi_da_moi_van": 1,
+  "cap_moi_mon": 10,
+  "som_nhat_giay": 360,
+  "sau_nhap": {
+   "dan_len_giay": 20,
+   "nhip_ra": 1.9,
+   "tran": 1.35,
+   "mau": 2.3,
+   "mau_boss": 1.8,
+   "sat_thuong": 2.1,
+   "tran_trum": 1.0
+  }
+ },
+ "mon": {
+  "kinh-loi": {
+   "hai": [
+    "tan-suong-kiem",
+    "thiem-loi-an"
+   ],
+   "kieu": "than-binh",
+   "sat_thuong": 88,
+   "so_tia": 1,
+   "so_kiem": 9,
+   "hoi": 3.4,
+   "tam": 380,
+   "ban_kinh": 20,
+   "phan_lan": 0.5,
+   "so_nhay": 5,
+   "nhay_toi_da": 11,
+   "them_moi_nhay": 0.12,
+   "tam_nhay": 165,
+   "day_lui": 4,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 8,
+    "dat": "nguoi",
+    "it_nhat": 10,
+    "cho_dau": 3.0,
+    "sat_thuong": 0,
+    "ban_kinh": 400,
+    "nap": {
+     "can": 120,
+     "moi_giay": 8.0,
+     "tinh_anh": 10,
+     "trung_manh": 0.7,
+     "cach_nhau": 7.0,
+     "day_sau": 8.0,
+     "vang": 0.6
+    },
+    "vet_trum": 0.23,
+    "ri_trum": 0.038,
+    "ri_lau": 5.0
+   },
+   "cung_luc": 6,
+   "luon": {
+    "toc": 265,
+    "re": 4.4,
+    "xa": 215,
+    "phan": 0.18,
+    "nghi": 0.7
+   },
+   "sam": {
+    "moi": 0.9,
+    "sau_nhay": 3,
+    "ban_kinh": 74,
+    "phan": 1.6
+   },
+   "he_trum": 1.0
+  },
+  "vong-xuyen": {
+   "hai": [
+    "dan-hon-phuon",
+    "co-dang-hoa"
+   ],
+   "kieu": "than-binh",
+   "sat_thuong": 92,
+   "so_tia": 1,
+   "hoi": 1.0,
+   "toc": 250,
+   "cho_ngoi": 12,
+   "day_lui": 3,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 8,
+    "dat": "nguoi",
+    "it_nhat": 10,
+    "cho_dau": 3.0,
+    "sat_thuong": 0,
+    "ban_kinh": 400,
+    "nap": {
+     "can": 120,
+     "moi_giay": 8.0,
+     "tinh_anh": 10,
+     "trung_manh": 0.7,
+     "cach_nhau": 7.0,
+     "day_sau": 8.8,
+     "vang": 0.6
+    },
+    "vet_trum": 0.18,
+    "ri_trum": 0.021,
+    "ri_lau": 4.0,
+    "hinh_day": {
+     "dung": 0.5,
+     "tan": 0.4,
+     "rut": 0.42
+    },
+    "hinh_nhanh": {
+     "dung": 0.56,
+     "tan": 0.36,
+     "rut": 0.52
+    }
+   },
+   "nuoc_con": 1.7,
+   "phan_nuoc": 0.3,
+   "nem": 1.9,
+   "phan_lua": 0.66,
+   "lua_rong": 46,
+   "he_trum": 1.0
+  },
+  "thuy-nguyet": {
+   "hai": [
+    "truy-nguyet-cung",
+    "huyen-bang-phien"
+   ],
+   "kieu": "than-binh",
+   "sat_thuong": 78,
+   "so_tia": 1,
+   "hoi": 0.7,
+   "tam": 380,
+   "so_tach": 2,
+   "dong_bang": 1.7,
+   "nhan_tuong": 1.3,
+   "day_lui": 2,
+   "moi_tia": {
+    "them": 1,
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 8,
+    "dat": "nguoi",
+    "it_nhat": 10,
+    "cho_dau": 3.0,
+    "sat_thuong": 0,
+    "ban_kinh": 400,
+    "nap": {
+     "can": 120,
+     "moi_giay": 8.0,
+     "tinh_anh": 10,
+     "trung_manh": 0.7,
+     "cach_nhau": 7.0,
+     "day_sau": 8.8,
+     "vang": 0.6
+    },
+    "vet_trum": 0.12,
+    "ri_trum": 0.0,
+    "ri_lau": 2.0,
+    "hinh_day": {
+     "dung": 0.56,
+     "tan": 0.4,
+     "cham": 0.24
+    }
+   },
+   "so_bong": 5,
+   "phan_bong": 0.9,
+   "vo_rong": 68,
+   "phan_vo": 0.75,
+   "phu_trum": 0.02,
+   "ten_trum": 0.46,
+   "phan_trum": 0.12,
+   "he_trum": 1.0
+  },
+  "ho-thien": {
+   "hai": [
+    "kho-moc-chau",
+    "thon-van-ho"
+   ],
+   "kieu": "than-binh",
+   "sat_thuong": 87,
+   "so_tia": 1,
+   "hoi": 1.0,
+   "it": 7,
+   "day_chuoi": 18,
+   "toc": 330,
+   "toc_lao": 760,
+   "re": 4.4,
+   "xa": 250,
+   "lao_nghi": 0.95,
+   "phan_dau": 1.3,
+   "phan_hat": 0.55,
+   "nghi_moi_con": 0.36,
+   "day_lui": 3,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 8,
+    "dat": "nguoi",
+    "it_nhat": 10,
+    "cho_dau": 3.0,
+    "sat_thuong": 0,
+    "ban_kinh": 400,
+    "nap": {
+     "can": 104,
+     "moi_giay": 8.0,
+     "tinh_anh": 10,
+     "trung_manh": 0.7,
+     "cach_nhau": 7.0,
+     "day_sau": 8.8,
+     "vang": 0.6
+    },
+    "vet_trum": 0.18,
+    "ri_trum": 0.03,
+    "ri_lau": 5.0
+   },
+   "phan_trum": 0.95,
+   "he_trum": 1.0
+  }
+ },
+ "chu": {
+  "than-binh.som": "Đủ cả rồi, đợi tới phút thứ sáu",
+  "the.than-binh": "Thần binh",
+  "than-binh.nhap.tieu-de": "Hai món nhập làm một",
+  "than-binh.nhap.giu": "Giữ mọi thứ đã nâng, trống ra một ô",
+  "than-binh.nhap.nut": "Nhập",
+  "than-binh.nhap.de-sau": "Để sau",
+  "than-binh.du-doi.1": "{a} và {b} là một đôi",
+  "than-binh.du-doi.2": "Cùng hóa dạng cuối, nâng hết cấp, qua phút thứ sáu thì nhập thành {ra}",
+  "than-binh.muc": "Nhập thành thần binh",
+  "than-binh.can": "Cần {ten}",
+  "than-binh.cho": "{ten} chưa hóa",
+  "than-binh.tu": "Nhập từ",
+  "than-binh.trang": "Thần binh: hai dạng cuối nhập làm một",
+  "than-binh.dong-cong-thuc": "Hai món hóa dạng cuối, nâng hết cấp là nhập được, từ phút thứ sáu. Mỗi ván một lần",
+  "huong-dan.ghep.6": "Một đôi cùng hóa, nâng hết cấp: qua phút sáu nhập được.",
+  "than-binh.du-doi": "Đủ đôi",
+  "than-binh.buoc.phap": "Cần {ten} cho {mon}",
+  "than-binh.buoc.phap-hai": "Cần {ten} cho cả hai",
+  "than-binh.buoc.o": "Lên hạng để có ô cho {ten}",
+  "than-binh.buoc.cap": "Nâng {mon} lên cấp {so}",
+  "than-binh.buoc.cap-hai": "Nâng cả hai lên cấp {so}",
+  "than-binh.buoc.gio": "Đủ rồi, đợi đồng hồ còn {gio}",
+  "than-binh.buoc.san": "Nhập được rồi, lát nữa hỏi lại",
+  "than-binh.buoc.ly-do": "Để ra {ra}",
+  "than-binh.buoc.du-doi": "Đủ đôi với {ten}",
+  "than-binh.buoc.ra": "Đủ đôi, ghép ra {ra}",
+  "dang-cuoi.kinh-loi.ten": "Kinh Lôi Kiếm",
+  "dang-cuoi.kinh-loi.the": "Kiếm hóa sét, đủ chín thanh sáng thì kiếm trời quét sạch màn",
+  "dang-cuoi.kinh-loi.mo-ta": "Chín thanh kiếm tự lượn tìm quái, lao vào thì hóa thành tia sét nhảy sang con kế, hạ được con nào thì nhảy thêm. Cứ hạ yêu tà thì kiếm sáng dần. Sáng đủ chín thanh, trời lặng đi rồi kiếm khổng lồ giáng xuống, đất nứt chín đường, quét sạch cả màn.",
+  "dang-cuoi.vong-xuyen.ten": "Vong Xuyên Độ",
+  "dang-cuoi.vong-xuyen.the": "Đầy đò thì nước dâng, cuốn cả bầy",
+  "dang-cuoi.vong-xuyen.mo-ta": "Đò rẽ ngang bầy, con nào gục thì lên đò. Đủ mười hai khách, sóng cuốn cả màn.",
+  "dang-cuoi.thuy-nguyet.ten": "Thủy Nguyệt Cung",
+  "dang-cuoi.thuy-nguyet.the": "Bóng dưới gương bắn theo từng mũi",
+  "dang-cuoi.thuy-nguyet.mo-ta": "Trúng tên thì hóa băng, bóng dưới gương bắn theo. Đủ chín mảnh, gương vỡ cả bãi.",
+  "dang-cuoi.ho-thien.ten": "Bách Diện Xuyến",
+  "dang-cuoi.ho-thien.the": "Chuỗi hạt tự săn, đủ thì siết cả bầy",
+  "dang-cuoi.ho-thien.mo-ta": "Chuỗi hạt gỗ tự trườn đi húc. Con nào gục thành một hạt. Đủ mười tám, siết cả bầy.",
+  "than-binh.nang": "{ten} tới cấp {cap}",
+  "dang-cuoi.vong-xuyen.khi-nao": "Mạnh khi hạ được nhiều yêu tà nhỏ liên tục.",
+  "dang-cuoi.vong-xuyen.chuyen": "Sông này chỉ chở người chết. Ngươi thì đứng ở mũi đò.",
+  "dang-cuoi.thuy-nguyet.khi-nao": "Mạnh khi yêu tà đã chậm hoặc đông cứng.",
+  "dang-cuoi.thuy-nguyet.chuyen": "Người trong nước là giả. Mũi tên là thật.",
+  "dang-cuoi.ho-thien.khi-nao": "Mạnh lúc bãi đông nghịt. Hạ càng nhiều, chuỗi càng dài.",
+  "dang-cuoi.ho-thien.chuyen": "Trăm khuôn mặt trên một sợi dây. Ngươi nhớ từng cái."
+ }
+}

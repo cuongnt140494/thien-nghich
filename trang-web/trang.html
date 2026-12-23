@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>$GODOT_PROJECT_NAME</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#0b0a18;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;outline:none;touch-action:none;position:absolute;inset:0}
+#cho{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;box-sizing:border-box;background:#0b0a18;color:#ecd6a8;font:16px/1.5 Georgia,'Times New Roman',serif;text-align:center;transition:opacity .5s}
+#cho.xong{opacity:0;pointer-events:none}
+#cho h1{margin:0;font-size:44px;font-weight:600;color:#fff0c8}
+#khung{width:min(420px,76vw);height:16px;border:3px solid #b07a30;background:#14142a;box-sizing:border-box}
+#ruot{height:100%;width:0;background:#34d4d0}
+#gopy{position:absolute;inset:0;display:none;overflow:auto;background:#0b0a18cc;font:16px/1.4 sans-serif;color:#ecd6a8;-webkit-user-select:text;user-select:text;touch-action:pan-y}
+#gopy.mo{display:flex}
+#gopy form{box-sizing:border-box;width:min(460px,calc(100% - 16px));margin:auto;padding:18px;background:#1a1a2e;border:3px solid #b07a30}
+#gopy h2{margin:0 0 6px;color:#fff0c8}
+#gopy p,#gopy small{color:#a2a8bc}
+#gopy fieldset{border:0;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+#gopy legend{padding:0;margin-bottom:6px}
+#gopy label{position:relative;cursor:pointer}
+#gopy label input{position:absolute;inset:0;opacity:0;margin:0}
+#gopy label span{display:block;padding:7px 10px;border:2px solid #5a5470}
+#gopy label input:checked+span{border-color:#8cf8ea;color:#fff0c8}
+#gopy label input:focus-visible+span{outline:2px solid #fff0c8}
+#gopy textarea{box-sizing:border-box;width:100%;padding:8px;background:#14142a;border:2px solid #5a5470;color:#ecd6a8;font:16px/1.4 sans-serif;resize:none}
+#gopy .hang{display:flex;gap:10px;margin:10px 0}
+#gopy button{flex:1;padding:10px;background:#2c2a48;border:2px solid #b07a30;color:#fff0c8;font:inherit}
+#gopy output{display:block;color:#8cf8ea}
+#ketqua{display:none;margin-top:8px}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="cho"><h1>$GODOT_PROJECT_NAME</h1><div id="khung"><div id="ruot"></div></div><div id="tin">Đang mở trận đồ</div></div>
+<script>
+// Trang bị ẩn: dừng tiếng và dừng trận ngay, trình duyệt cũng thôi gọi vẽ. Mở lại thì tiếng chạy tiếp, trận chờ ở màn tạm dừng.
+const tieng = [];
+for (const k of ['AudioContext', 'webkitAudioContext']) if (window[k]) window[k] = class extends window[k] { constructor(...a) { super(...a); tieng.push(this); } };
+const bat = () => { if (!document.hidden) tieng.forEach(c => { if (c.state !== 'running') c.resume().catch(() => {}); }); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (window.TN_an) window.TN_an(); tieng.forEach(c => c.suspend().catch(() => {})); } else bat(); });
+for (const k of ['touchend', 'pointerup', 'keydown']) window.addEventListener(k, bat, { passive: true });
+// Chia nhịp màn: game chỉ cần 60 khung mỗi giây. Màn 120, 144, 240 Hz thì cứ vài nhịp mới vẽ một lần, cách đều nhau, máy đỡ nóng mà cuộn vẫn đều.
+// ban: mỗi khung máy phải làm bao nhiêu phần nghìn giây (trung bình trượt), game đọc để tự bớt hạt trước khi máy nóng.
+window.TN_nhip = { dich: 60, hz: 60, chia: 1, ban: 0 };
+(() => {
+  const MAN = [30, 48, 60, 75, 90, 100, 120, 144, 165, 180, 240, 360];   // Safari làm tròn giờ tới 1 phần nghìn giây nên kéo về tần số thật gần nhất
+  const N = window.TN_nhip, goc = window.requestAnimationFrame.bind(window), mau = [];
+  let hang = new Map(), so = 0, cho = false, truoc = 0, chay = -1e9, nghi = 0;
+  const nhip = t => {
+    cho = false;
+    const d = t - truoc; truoc = t;
+    if (d > 2 && d < 60) {
+      mau.push(d);
+      if (mau.length >= 48) {
+        const r = 1000 / mau.sort((a, b) => a - b)[18], h = MAN.reduce((g, x) => Math.abs(x - r) < Math.abs(g - r) ? x : g);
+        if (h > N.hz && h === nghi) N.hz = h;   // chỉ nâng khi hai lần đo liền giống nhau. Đoán cao hơn thật cũng không sao, vì phép chờ dưới đây tính theo giờ
+        nghi = h; mau.length = 0;
+      }
+    }
+    N.chia = Math.max(1, Math.floor(N.hz / N.dich + 0.15));
+    if (t - chay < (N.chia - 0.5) * 1000 / N.hz) { hen(); return; }   // chưa tới lượt
+    chay = t;
+    const b0 = performance.now(), goi = hang; hang = new Map();
+    for (const f of goi.values()) try { f(t); } catch (e) { setTimeout(() => { throw e; }); }
+    const b = performance.now() - b0;
+    N.ban = N.ban ? N.ban * 0.97 + b * 0.03 : b;
+  };
+  const hen = () => { if (!cho) { cho = true; goc(nhip); } };
+  window.requestAnimationFrame = f => { hang.set(++so, f); hen(); return so; };
+  window.cancelAnimationFrame = i => { hang.delete(i); };
+})();
+</script>
+<div id="gopy"><form autocomplete="off">
+<h2></h2><p></p>
+<fieldset data-c="vui"><legend></legend></fieldset>
+<fieldset data-c="chan"><legend></legend></fieldset>
+<fieldset data-c="nong"><legend></legend></fieldset>
+<textarea id="ythem" rows="3" maxlength="1200"></textarea>
+<div class="hang"><button type="button" id="gopy-dong"></button><button type="submit"></button></div>
+<output></output><textarea id="ketqua" rows="8" readonly></textarea>
+<small></small>
+</form></div>
+<script>
+// NÚT GÓP Ý: ba câu chạm chọn và một ô chữ, chép thành một đoạn để người chơi tự dán gửi bạn mình. Không gửi đi đâu, không hỏi tên hay thông tin cá nhân.
+// Mọi câu chữ do game đưa sang (chu.json), đoạn chép là gop-y.mau.
+{
+  const G = document.getElementById('gopy'), f = G.querySelector('form'), bao = G.querySelector('output'), kq = document.getElementById('ketqua'), y = document.getElementById('ythem');
+  let van = { chu: {}, mau: '' };
+  const c = k => van.chu['gop-y.' + k] || '';
+  const may = () => {
+    const u = navigator.userAgent, h = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Mac/.test(u) ? (navigator.maxTouchPoints > 1 ? 'iPad' : 'Mac') : /Windows/.test(u) ? 'Windows' : 'Linux';
+    const t = /EdgA?\/|EdgiOS/.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /FxiOS|Firefox/.test(u) ? 'Firefox' : /Safari/.test(u) ? 'Safari' : 'WebView';
+    return h + ', ' + t;
+  };
+  const dung = () => {   // dựng các ô chọn một lần, lần sau mở lại vẫn còn ý đã chọn
+    G.querySelector('h2').textContent = c('tieu-de'); G.querySelector('p').textContent = c('mo-ta');
+    for (const o of G.querySelectorAll('fieldset')) {
+      const k = o.dataset.c; o.querySelector('legend').textContent = c(k);
+      if (o.querySelector('label')) continue;
+      for (const m of Object.keys(van.chu)) if (m.startsWith('gop-y.' + k + '.')) {
+        const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+        i.type = k === 'chan' ? 'checkbox' : 'radio'; i.name = k; i.value = m; s.textContent = van.chu[m]; l.append(i, s); o.append(l);
+      }
+    }
+    y.placeholder = c('viet'); y.setAttribute('aria-label', c('viet')); kq.setAttribute('aria-label', c('khong-chep-duoc'));
+    document.getElementById('gopy-dong').textContent = c('quay-lai'); f.querySelector('[type=submit]').textContent = c('chep');
+    G.querySelector('small').textContent = c('kem-theo') + ' ' + c('rieng-tu');
+  };
+  const doan = () => {
+    const d = new FormData(f), ds = k => d.getAll(k).map(m => van.chu[m]).join(', ') || c('mau.chua-chon');
+    const o = { vui: ds('vui'), chan: ds('chan'), nong: ds('nong'), viet: y.value.trim() || c('mau.trong'), may: may() };
+    return van.mau.replace(/\{(vui|chan|nong|viet|may)\}/g, (_, k) => o[k]);
+  };
+  const dong_ = () => { G.classList.remove('mo'); document.getElementById('canvas').focus(); };
+  window.TN_gop_y = s => { van = JSON.parse(s); dung(); bao.textContent = ''; kq.style.display = 'none'; G.classList.add('mo'); G.scrollTop = 0; };
+  window.TN_gop_y_dang_mo = () => G.classList.contains('mo');
+  document.getElementById('gopy-dong').addEventListener('click', dong_);
+  f.addEventListener('change', e => {   // "Không có" thì bỏ các ý kia, chọn ý khác thì bỏ "Không có"
+    if (e.target.name !== 'chan' || !e.target.checked) return;
+    const khong = e.target.value.endsWith('.khong');
+    for (const i of f.querySelectorAll('[name=chan]')) if (i !== e.target && (khong || i.value.endsWith('.khong'))) i.checked = false;
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const s = doan(), duoc = () => { kq.style.display = 'none'; bao.textContent = c('da-chep'); bao.scrollIntoView({ block: 'nearest' }); };
+    const tay = () => {   // trình duyệt chặn cách mới thì thử cách cũ, vẫn không được thì hiện đoạn chữ cho tự chép
+      kq.value = s; kq.style.display = 'block'; kq.focus(); kq.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+      if (ok) duoc(); else { bao.textContent = c('khong-chep-duoc'); kq.scrollIntoView({ block: 'nearest' }); }
+    };
+    try { navigator.clipboard.writeText(s).then(duoc, tay); } catch (_) { tay(); }
+  });
+  for (const k of ['keydown', 'keyup', 'touchstart', 'touchmove', 'pointerdown', 'mousedown', 'wheel']) G.addEventListener(k, e => { e.stopPropagation(); if (k === 'keydown' && e.key === 'Escape') dong_(); });
+}
+</script>
+<script src="$GODOT_URL"></script>
+<script>
+// Game gọi: TN_san_sang (đã lên màn chính), TN_cho và TN_giuc (chỉ dùng khi trang tự tách tệp ra tải ngầm; gói thường có đủ hình nên để trống).
+const cho = document.getElementById('cho'), ruot = document.getElementById('ruot'), tin = document.getElementById('tin');
+const loi = t => { if (!cho.classList.contains('xong')) tin.textContent = 'Chưa mở được: ' + t; };
+window.TN_san_sang = () => { cho.classList.add('xong'); document.getElementById('canvas').focus(); };
+window.TN_cho = () => {};
+window.TN_giuc = () => {};
+window.addEventListener('error', e => loi(e.message));
+const trong = e => e.target.closest && e.target.closest('#gopy');
+for (const s of ['contextmenu', 'gesturestart', 'dblclick']) document.addEventListener(s, e => { if (!trong(e)) e.preventDefault(); });
+document.addEventListener('touchmove', e => { if (!trong(e)) e.preventDefault(); }, { passive: false });
+const thieu = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+if (thieu.length) loi('trình duyệt này thiếu ' + thieu.join(', '));
+else new Engine($GODOT_CONFIG).startGame({ onProgress: (a, b) => { if (b > 0) { const k = Math.min(1, a / b); ruot.style.width = (k * 100).toFixed(1) + '%'; tin.textContent = 'Đang mở trận đồ ' + Math.round(k * 100) + '%'; } } }).catch(e => loi(e && e.message || e));
+</script>
+</body>
+</html>

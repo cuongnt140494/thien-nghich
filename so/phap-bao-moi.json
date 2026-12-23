@@ -1,0 +1,443 @@
+{
+ "ghi_chu": "SỐ TẠM của ba pháp bảo mới, chỉ để chạy thử. Bảng số chính muốn chỉnh thì ghi dòng cùng mã, có \"cach\": \"ba-mon-moi\", dùng đúng tên trường ở đây; thiếu trường nào thì lấy ở đây. Dòng không có \"cach\" thì game vẫn dùng số ở đây. Bán kính, bề rộng đi theo hình vẽ, đổi quá 15% là hình lệch vùng trúng.",
+ "phap_bao": {
+  "truy-nguyet-cung": {
+   "cach": "ba-mon-moi",
+   "he": "nguyet",
+   "kieu": "cung",
+   "sat_thuong": 24,
+   "so_tia": 1,
+   "hoi": 1.4,
+   "tam": 620,
+   "toc_do_bay": 980,
+   "nua_rong": 13,
+   "giam_moi_con": 0.9,
+   "giam_toi_da": 0.5,
+   "cham_don": 0.17,
+   "moi_tia": {
+    "them": 1
+   },
+   "nang_cap": {
+    "dong_chinh": {
+     "sat_thuong": 0.18
+    },
+    "dong_phu": {
+     "toc_do_danh": 0.08,
+     "pham_vi": 0.08,
+     "sat_thuong": 0.09
+    },
+    "moc": {
+     "3": {
+      "so_tia": 1
+     },
+     "5": {
+      "so_tia": 1
+     }
+    }
+   }
+  },
+  "huyen-bang-phien": {
+   "cach": "ba-mon-moi",
+   "he": "bang",
+   "kieu": "gio-non",
+   "sat_thuong": 17,
+   "so_tia": 1,
+   "hoi": 1.9,
+   "tam": 300,
+   "dai": 255,
+   "goc": 96,
+   "toc_do_bay": 720,
+   "cham_don": 0.125,
+   "day_lui": 10,
+   "lam_cham": 0.45,
+   "lau_cham": 2.2,
+   "dong_bang": 0.9,
+   "moi_tia": {
+    "them": 1
+   },
+   "nang_cap": {
+    "dong_chinh": {
+     "sat_thuong": 0.18
+    },
+    "dong_phu": {
+     "toc_do_danh": 0.08,
+     "pham_vi": 0.08,
+     "sat_thuong": 0.09
+    },
+    "moc": {
+     "3": {
+      "so_tia": 1
+     },
+     "5": {
+      "so_tia": 1
+     }
+    }
+   }
+  },
+  "thon-van-ho": {
+   "cach": "ba-mon-moi",
+   "he": "van",
+   "kieu": "ho-lo",
+   "sat_thuong": 36,
+   "so_tia": 1,
+   "hoi": 3.0,
+   "tam": 360,
+   "ban_kinh": 125,
+   "hut_trong": 0.7,
+   "luc_hut": 215,
+   "day_lui": 16,
+   "moi_tia": {
+    "them": 1
+   },
+   "nang_cap": {
+    "dong_chinh": {
+     "sat_thuong": 0.18
+    },
+    "dong_phu": {
+     "toc_do_danh": 0.08,
+     "pham_vi": 0.08,
+     "sat_thuong": 0.09
+    },
+    "moc": {
+     "3": {
+      "so_tia": 1
+     },
+     "5": {
+      "so_tia": 1
+     }
+    }
+   }
+  }
+ },
+ "dang_cuoi": {
+  "van-tien-thanh-vu": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "truy-nguyet-cung",
+   "cong_phap": "kiem-y",
+   "kieu": "mua-ten",
+   "sat_thuong": 11,
+   "so_tia": 1,
+   "hoi": 2.2,
+   "tam": 480,
+   "ban_kinh": 170,
+   "nhip_no": [
+    0.3,
+    0.52,
+    0.74
+   ],
+   "so_ten": 12,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 20.0,
+    "day_lui": 14,
+    "dat": "dong",
+    "ban_kinh": 360,
+    "nhip": [
+     0.4,
+     0.68,
+     0.98
+    ],
+    "tam": 360
+   }
+  },
+  "loi-long-tien": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "truy-nguyet-cung",
+   "cong_phap": "loi-dao",
+   "kieu": "rong-set",
+   "sat_thuong": 21,
+   "so_tia": 1,
+   "hoi": 2.4,
+   "tam": 520,
+   "toc_do_bay": 560,
+   "song": 1.7,
+   "dai": 380,
+   "ban_kinh": 50,
+   "trung_lai": 0.45,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 56.0,
+    "day_lui": 18,
+    "dat": "ngang-man",
+    "ban_kinh": 330,
+    "nua_rong": 125,
+    "toc_do_bay": 1350,
+    "dai": 900,
+    "tam": 420
+   }
+  },
+  "nguyet-luan-truy-phong": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "truy-nguyet-cung",
+   "cong_phap": "phu-van-bo",
+   "kieu": "nguyet-luan",
+   "sat_thuong": 10,
+   "so_tia": 3,
+   "hoi": 3,
+   "tam": 520,
+   "toc_do_bay": 390,
+   "song": 2.9,
+   "ban_kinh": 92,
+   "trung_lai": 0.4,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 22.9,
+    "day_lui": 12,
+    "dat": "vong-ra-vong-ve",
+    "ban_kinh": 230,
+    "xa": 380,
+    "bay_trong": 1.15,
+    "trung_lai": 0.5,
+    "tam": 420
+   }
+  },
+  "phong-tuyet-long-quyen": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "huyen-bang-phien",
+   "cong_phap": "ngu-hanh-quyet",
+   "kieu": "voi-rong",
+   "sat_thuong": 12,
+   "so_tia": 2,
+   "hoi": 3.4,
+   "tam": 420,
+   "toc_do_bay": 165,
+   "song": 3.2,
+   "ban_kinh": 64,
+   "trung_lai": 0.35,
+   "hut": 70,
+   "lam_cham": 0.4,
+   "lau_cham": 1.5,
+   "dong_bang": 0.8,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 34.1,
+    "day_lui": 0,
+    "dat": "quet-hai-ben",
+    "ban_kinh": 300,
+    "nua_rong": 135,
+    "lau": 1.5,
+    "trung_lai": 0.55,
+    "tam": 420
+   }
+  },
+  "thien-ly-bang-phong": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "huyen-bang-phien",
+   "cong_phap": "cam-che",
+   "kieu": "dat-dong",
+   "sat_thuong": 20,
+   "so_tia": 1,
+   "hoi": 2.7,
+   "tam": 420,
+   "ban_kinh": 150,
+   "lan_trong": 0.25,
+   "dong_bang": 0.9,
+   "phan_vo": 1.0,
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 55.6,
+    "day_lui": 10,
+    "dat": "dong",
+    "ban_kinh": 355,
+    "lan_trong": 0.36,
+    "giu": 0.72,
+    "phan_dau": 0.3,
+    "tam": 360
+   }
+  },
+  "bang-phuong-giang-the": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "huyen-bang-phien",
+   "cong_phap": "nghich-menh-quyet",
+   "kieu": "chim-bang",
+   "sat_thuong": 17,
+   "so_tia": 2,
+   "hoi": 2.9,
+   "tam": 520,
+   "toc_do_bay": 440,
+   "song": 2.4,
+   "ban_kinh": 56,
+   "trung_lai": 0.45,
+   "lam_cham": 0.35,
+   "lau_cham": 1.2,
+   "dong_bang": 0.7,
+   "moi_tia": {
+    "them": 1
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 61.3,
+    "day_lui": 16,
+    "dat": "bay-ngang",
+    "ban_kinh": 330,
+    "nua_rong": 190,
+    "lau": 1.05,
+    "dong_bang": 0.9,
+    "tam": 420
+   }
+  },
+  "thao-thiet-thon-thien": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "thon-van-ho",
+   "cong_phap": "luyen-hon",
+   "kieu": "thao-thiet",
+   "sat_thuong": 44,
+   "so_tia": 2,
+   "hoi": 2.6,
+   "tam": 400,
+   "ban_kinh": 105,
+   "hut_trong": 0.54,
+   "luc_hut": 330,
+   "moi_tia": {
+    "them": 1
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 65.7,
+    "day_lui": 8,
+    "dat": "dong",
+    "ban_kinh": 320,
+    "hut_trong": 0.62,
+    "luc_hut": 480,
+    "tam": 400
+   }
+  },
+  "hon-don-khai-thien": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "thon-van-ho",
+   "cong_phap": "ngu-hanh-quyet",
+   "kieu": "hon-don",
+   "sat_thuong": 40,
+   "so_tia": 2,
+   "hoi": 2.8,
+   "tam": 400,
+   "ban_kinh": 130,
+   "hut_trong": 0.7,
+   "luc_hut": 250,
+   "day_lui": 16,
+   "moi_tia": {
+    "them": 1
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 65.7,
+    "day_lui": 26,
+    "dat": "dong",
+    "ban_kinh": 330,
+    "hut_trong": 0.8,
+    "luc_hut": 400,
+    "tam": 400
+   }
+  },
+  "cam-lo-hai-trieu": {
+   "cach": "ba-mon-moi",
+   "phap_bao": "thon-van-ho",
+   "cong_phap": "hoi-xuan",
+   "kieu": "song",
+   "sat_thuong": 22,
+   "so_tia": 2,
+   "hoi": 2.6,
+   "tam": 460,
+   "ban_kinh": 140,
+   "toc_do_bay": 330,
+   "song": 1.25,
+   "nua_cao": 150,
+   "day_lui": 14,
+   "lam_cham": 0.4,
+   "giot": {
+    "ty_le": 0.12,
+    "toi_da_moi_lan": 1,
+    "hoi": 6
+   },
+   "moi_tia": {
+    "sat_thuong": 0.16
+   },
+   "nhip_lon": {
+    "chu_ky": 4.8,
+    "sat_thuong": 55.6,
+    "day_lui": 24,
+    "dat": "quet-ngang",
+    "ban_kinh": 300,
+    "lau": 1.25,
+    "lam_cham": 0.5,
+    "giot": {
+     "ty_le": 0.2,
+     "toi_da_moi_lan": 4,
+     "hoi": 8
+    },
+    "tam": 420
+   }
+  }
+ },
+ "chu": {
+  "phap-bao.truy-nguyet-cung.ten": "Truy Nguyệt Cung",
+  "phap-bao.truy-nguyet-cung.the": "Tự bắn tên xuyên vào con mạnh nhất",
+  "phap-bao.truy-nguyet-cung.ngan": "Tự bắn tên xuyên, tầm rất xa",
+  "phap-bao.truy-nguyet-cung.mo-ta": "Cung ánh trăng tự giương, tìm yêu tà mạnh nhất trong tầm rồi bắn một mũi tên xuyên qua cả hàng.",
+  "phap-bao.truy-nguyet-cung.khi-nao": "Mạnh khi yêu tà xếp hàng đuổi theo, và khi cần hạ con to từ xa.",
+  "phap-bao.truy-nguyet-cung.chuyen": "Người thợ săn đuổi theo mặt trăng suốt một đời. Trăng mệt, để lại cho người ấy một cánh cung.",
+  "dang-cuoi.van-tien-thanh-vu.ten": "Vạn Tiễn Thành Vũ",
+  "dang-cuoi.van-tien-thanh-vu.the": "Trăng lên, tên rơi như mưa",
+  "dang-cuoi.van-tien-thanh-vu.mo-ta": "Mặt trăng lớn mọc lên giữa bãi đánh, tên bạc trút xuống ba đợt.",
+  "dang-cuoi.van-tien-thanh-vu.khi-nao": "Mạnh khi yêu tà dồn thành đám lớn.",
+  "dang-cuoi.loi-long-tien.ten": "Lôi Long Tiễn",
+  "dang-cuoi.loi-long-tien.the": "Mũi tên hóa rồng sét lượn khắp màn",
+  "dang-cuoi.loi-long-tien.mo-ta": "Mũi tên vừa rời dây đã hóa thành rồng sét, lượn xuyên qua cả bầy.",
+  "dang-cuoi.loi-long-tien.khi-nao": "Mạnh khi bị vây từ nhiều phía.",
+  "dang-cuoi.nguyet-luan-truy-phong.ten": "Nguyệt Luân Phá Vân",
+  "dang-cuoi.nguyet-luan-truy-phong.the": "Vầng trăng khuyết xoay tít đi săn",
+  "dang-cuoi.nguyet-luan-truy-phong.mo-ta": "Hai vầng trăng khuyết xoay tít, tự lượn tới chỗ yêu tà đứng đông nhất.",
+  "dang-cuoi.nguyet-luan-truy-phong.khi-nao": "Mạnh khi yêu tà tản ra khắp nơi.",
+  "phap-bao.huyen-bang-phien.ten": "Huyền Băng Phiến",
+  "phap-bao.huyen-bang-phien.the": "Quạt gió tuyết hình nón vào chỗ đông",
+  "phap-bao.huyen-bang-phien.ngan": "Quạt gió tuyết, làm chậm rồi đóng băng",
+  "phap-bao.huyen-bang-phien.mo-ta": "Quạt băng phất một cái, gió tuyết tràn ra hình nón. Yêu tà trúng lần đầu thì chậm, trúng lần nữa thì đóng băng.",
+  "phap-bao.huyen-bang-phien.khi-nao": "Mạnh khi yêu tà áp sát thành đám.",
+  "phap-bao.huyen-bang-phien.chuyen": "Cây quạt làm từ băng vạn năm. Người quạt nó giữa mùa hè, cả làng phải mặc áo bông.",
+  "dang-cuoi.phong-tuyet-long-quyen.ten": "Tuyết Vũ Song Long",
+  "dang-cuoi.phong-tuyet-long-quyen.the": "Hai vòi rồng tuyết tự đi tìm bầy quái",
+  "dang-cuoi.phong-tuyet-long-quyen.mo-ta": "Hai vòi rồng tuyết đi khắp bãi, cuốn yêu tà vào lòng rồi cắt.",
+  "dang-cuoi.phong-tuyet-long-quyen.khi-nao": "Mạnh khi yêu tà tản khắp nơi.",
+  "dang-cuoi.thien-ly-bang-phong.ten": "Băng Thiên Tuyết Địa",
+  "dang-cuoi.thien-ly-bang-phong.the": "Đất đóng băng, cả bầy hóa tượng rồi vỡ",
+  "dang-cuoi.thien-ly-bang-phong.mo-ta": "Băng lan từ dưới đất, yêu tà hóa tượng băng rồi vỡ tung cùng lúc.",
+  "dang-cuoi.thien-ly-bang-phong.khi-nao": "Mạnh khi bị vây kín.",
+  "dang-cuoi.bang-phuong-giang-the.ten": "Băng Phượng Phi Vũ",
+  "dang-cuoi.bang-phuong-giang-the.the": "Phượng băng bổ nhào ngang màn",
+  "dang-cuoi.bang-phuong-giang-the.mo-ta": "Chim băng bay săn quanh người, phượng băng lớn thì bổ nhào quét ngang cả bãi.",
+  "dang-cuoi.bang-phuong-giang-the.khi-nao": "Mạnh khi máu thấp và yêu tà đông.",
+  "phap-bao.thon-van-ho.ten": "Thu Vân Hồ Lô",
+  "phap-bao.thon-van-ho.the": "Hút quái dồn một chỗ rồi phun nổ",
+  "phap-bao.thon-van-ho.ngan": "Hút quái dồn lại, phun nổ cả cục",
+  "phap-bao.thon-van-ho.mo-ta": "Hồ lô đỏ úp miệng xuống chỗ đông nhất, hút yêu tà dồn thành một cục rồi phun nổ.",
+  "phap-bao.thon-van-ho.khi-nao": "Mạnh khi yêu tà rải rác, vì hồ lô tự gom chúng lại.",
+  "phap-bao.thon-van-ho.chuyen": "Ông lão bán rượu cất cả đám mây trong hồ lô. Khách uống xong, trời quang mây tạnh.",
+  "dang-cuoi.thao-thiet-thon-thien.ten": "Thao Thiết Hiện Hình",
+  "dang-cuoi.thao-thiet-thon-thien.the": "Đầu Thao Thiết trồi lên ngậm cả bãi",
+  "dang-cuoi.thao-thiet-thon-thien.mo-ta": "Đầu Thao Thiết trồi lên từ lòng đất, hút yêu tà vào miệng rồi ngậm sập.",
+  "dang-cuoi.thao-thiet-thon-thien.khi-nao": "Mạnh khi yêu tà đông nghịt.",
+  "dang-cuoi.hon-don-khai-thien.ten": "Ngũ Sắc Hỗn Độn",
+  "dang-cuoi.hon-don-khai-thien.the": "Xoáy đen trắng gom quái, nổ năm màu",
+  "dang-cuoi.hon-don-khai-thien.mo-ta": "Xoáy đen trắng gom cả bầy vào giữa rồi nổ bung năm màu.",
+  "dang-cuoi.hon-don-khai-thien.khi-nao": "Mạnh khi yêu tà rải khắp bãi.",
+  "dang-cuoi.cam-lo-hai-trieu.ten": "Cam Lộ Hải Triều",
+  "dang-cuoi.cam-lo-hai-trieu.the": "Sóng lớn quét ngang, để lại giọt hồi máu",
+  "dang-cuoi.cam-lo-hai-trieu.mo-ta": "Sóng lớn quét ngang bãi, cuốn yêu tà đi và để lại giọt hồi máu.",
+  "dang-cuoi.cam-lo-hai-trieu.khi-nao": "Mạnh khi bị vây và máu đang vơi."
+ }
+}

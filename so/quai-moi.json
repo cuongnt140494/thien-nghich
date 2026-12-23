@@ -1,0 +1,314 @@
+{
+ "_ghi": "SỐ và CHỮ của chín quái mới. so-lieu.json và chu.json có mã nào thì dòng ở đây tự bị bỏ qua. bac: đặc biệt, tinh anh, Hóa Thần.",
+ "quai": {
+  "diem-khau": {
+   "hang": "thuong",
+   "bac": "dac-biet",
+   "mau": 150,
+   "sat_thuong": 8,
+   "toc_do": 104,
+   "ban_kinh": 17,
+   "linh_khi": 5,
+   "kieu": "moi",
+   "khang_day": 0.6,
+   "don": {
+    "tam": 66,
+    "bao_truoc": 0.95,
+    "ban_kinh": 88,
+    "sat_thuong": 16,
+    "hoi": 3,
+    "no_quai": 60,
+    "dan_duoc": 0.2
+   }
+  },
+  "tinh-phong": {
+   "hang": "thuong",
+   "bac": "dac-biet",
+   "mau": 230,
+   "sat_thuong": 11,
+   "toc_do": 84,
+   "ban_kinh": 20,
+   "linh_khi": 5,
+   "kieu": "moi",
+   "khang_day": 0.8,
+   "don": {
+    "tam": 230,
+    "bao_truoc": 0.6,
+    "toc_do": 310,
+    "keo_dai": 0.7,
+    "hoi": 3.4
+   },
+   "nua": {
+    "mau": 0.3,
+    "toc_do": 1.35,
+    "danh": 0.7,
+    "ban_kinh": 13,
+    "linh_khi": 2
+   }
+  },
+  "de-giang": {
+   "hang": "thuong",
+   "bac": "dac-biet",
+   "mau": 180,
+   "sat_thuong": 0,
+   "toc_do": 112,
+   "ban_kinh": 17,
+   "linh_khi": 5,
+   "kieu": "moi",
+   "khang_day": 0.5,
+   "don": {
+    "thay": 240,
+    "chay_lau": 13,
+    "moi_mau": 0.1,
+    "xu": 1,
+    "xu_cuoi": 1
+   }
+  },
+  "cuu-vi": {
+   "hang": "tinh-anh",
+   "bac": "tinh-anh",
+   "mau": 520,
+   "sat_thuong": 13,
+   "toc_do": 112,
+   "ban_kinh": 24,
+   "linh_khi": 27,
+   "kieu": "moi",
+   "khang_day": 0.8,
+   "don": {
+    "tam": 290,
+    "vong": 190,
+    "bao_truoc": 0.75,
+    "toc_do": 390,
+    "keo_dai": 0.85,
+    "hoi": 4.4,
+    "so_anh": 2,
+    "anh_mau": 0.06,
+    "anh_danh": 0.4
+   }
+  },
+  "ba-xa": {
+   "hang": "tinh-anh",
+   "bac": "tinh-anh",
+   "mau": 700,
+   "sat_thuong": 14,
+   "toc_do": 78,
+   "ban_kinh": 28,
+   "linh_khi": 28,
+   "kieu": "moi",
+   "khang_day": 1,
+   "don": {
+    "tam": 330,
+    "chui": 0.6,
+    "toc_do": 205,
+    "lau": 2.6,
+    "bao_truoc": 0.66,
+    "ban_kinh": 66,
+    "sat_thuong": 18,
+    "dung": 0.95,
+    "hoi": 3.6,
+    "chiu_duoi_dat": 0.3
+   }
+  },
+  "chieu-hon": {
+   "hang": "tinh-anh",
+   "bac": "tinh-anh",
+   "mau": 460,
+   "sat_thuong": 11,
+   "toc_do": 66,
+   "ban_kinh": 20,
+   "linh_khi": 26,
+   "kieu": "moi",
+   "khang_day": 0.8,
+   "giu_khoang": 200,
+   "don": {
+    "tam": 420,
+    "bao_truoc": 0.75,
+    "hoi": 5,
+    "co_ban_kinh": 175,
+    "co_lau": 4,
+    "co_che": 0.55,
+    "so_dan": 2,
+    "goc": 50,
+    "toc_do": 105,
+    "be_lai": 0.8,
+    "song": 2.8,
+    "ban_kinh": 10,
+    "sat_thuong": 8
+   }
+  },
+  "hinh-thien": {
+   "hang": "tinh-anh",
+   "bac": "hoa-than",
+   "mau": 1500,
+   "sat_thuong": 17,
+   "toc_do": 74,
+   "ban_kinh": 38,
+   "linh_khi": 100,
+   "kieu": "moi",
+   "khang_day": 1,
+   "nguyen_than": "hinh-thien-hon",
+   "giu_nhip": {
+    "tran_moi_giay": 0.12,
+    "yeu_dan_sau": 20,
+    "yeu_dan_moi_giay": 0.08
+   },
+   "don": {
+    "tam": 125,
+    "bao_truoc": 0.85,
+    "xa": 56,
+    "ban_kinh": 80,
+    "sat_thuong": 21,
+    "hoi": 2.6,
+    "khien_hoi": 8.5,
+    "khien_lau": 2.6,
+    "khien_chiu": 0.15,
+    "khien_ban_kinh": 112,
+    "khien_danh": 17
+   }
+  },
+  "nu-bat": {
+   "hang": "tinh-anh",
+   "bac": "hoa-than",
+   "mau": 1200,
+   "sat_thuong": 15,
+   "toc_do": 66,
+   "ban_kinh": 26,
+   "linh_khi": 100,
+   "kieu": "moi",
+   "khang_day": 1,
+   "giu_khoang": 210,
+   "nguyen_than": "nu-bat-hon",
+   "giu_nhip": {
+    "tran_moi_giay": 0.12,
+    "yeu_dan_sau": 20,
+    "yeu_dan_moi_giay": 0.08
+   },
+   "don": {
+    "tam": 380,
+    "bao_truoc": 0.8,
+    "hoi": 3.4,
+    "duong": 3,
+    "doan": 7,
+    "cach": 56,
+    "goc": 26,
+    "ban_kinh": 31,
+    "sat_thuong": 13,
+    "lua": {
+     "ban_kinh": 24,
+     "song": 2.6,
+     "sat_thuong": 5
+    }
+   }
+  },
+  "lao-to": {
+   "hang": "tinh-anh",
+   "bac": "hoa-than",
+   "mau": 1200,
+   "sat_thuong": 15,
+   "toc_do": 46,
+   "ban_kinh": 30,
+   "linh_khi": 100,
+   "kieu": "moi",
+   "khang_day": 1,
+   "bay": 6,
+   "nguyen_than": "nguyen-than",
+   "giu_nhip": {
+    "tran_moi_giay": 0.12,
+    "yeu_dan_sau": 20,
+    "yeu_dan_moi_giay": 0.08
+   },
+   "don": {
+    "tam": 460,
+    "xuat": 0.7,
+    "toc_do": 245,
+    "ve": 380,
+    "so_chuong": 3,
+    "bao_truoc": 0.85,
+    "ban_kinh": 74,
+    "sat_thuong": 19,
+    "nghi": 0.45,
+    "hoi": 3.4,
+    "o_nha": 0.7,
+    "vang_nha": 1.5
+   }
+  }
+ },
+ "su_kien": [
+  {
+   "giay": 75,
+   "ma": "cuu-vi"
+  },
+  {
+   "giay": 225,
+   "ma": "chieu-hon"
+  },
+  {
+   "giay": 250,
+   "ma": "hinh-thien"
+  },
+  {
+   "giay": 405,
+   "ma": "ba-xa"
+  },
+  {
+   "giay": 425,
+   "ma": "nu-bat"
+  },
+  {
+   "giay": 530,
+   "ma": "lao-to"
+  }
+ ],
+ "dac_biet": {
+  "tu_giay": 60,
+  "moi": 15,
+  "tu_phut_sau": 6,
+  "moi_sau": 12,
+  "toi_da": 5,
+  "tui": [
+   "diem-khau",
+   "tinh-phong",
+   "diem-khau",
+   "de-giang",
+   "tinh-phong"
+  ]
+ },
+ "chu": {
+  "quai.loai.dac-biet": "Yêu tà lạ",
+  "quai.loai.hoa-than": "Hóa Thần",
+  "quai.diem-khau.ten": "Ngạ Quỷ",
+  "quai.diem-khau.danh": "Chạy tới sát ngươi rồi nổ. Hạ nó từ xa.",
+  "quai.diem-khau.chuyen": "Con quỷ đói bụng to như trống, cổ nhỏ như kim. Nuốt gì cũng hóa ra lửa, nên đói mãi.",
+  "quai.tinh-phong.ten": "Tịnh Phong",
+  "quai.tinh-phong.danh": "Phóng thẳng tới. Chết thì tách ra hai con nhỏ.",
+  "quai.tinh-phong.chuyen": "Sách cổ chép: như heo, lông đen, trước sau đều có đầu.",
+  "quai.de-giang.ten": "Đế Giang",
+  "quai.de-giang.danh": "Ôm linh thạch mà chạy. Đánh trúng thì rơi, để sổng thì mất.",
+  "quai.de-giang.chuyen": "Sách cổ chép: như túi vàng, đỏ như lửa, sáu chân bốn cánh, không mặt, biết múa hát.",
+  "quai.cuu-vi.ten": "Cửu Vĩ Hồ",
+  "quai.cuu-vi.danh": "Tách ra ba bóng, cùng lao tới ngươi.",
+  "quai.cuu-vi.chuyen": "Sách cổ chép: như cáo, chín đuôi. Đêm nghe tiếng trẻ khóc ngoài bãi thì đừng đi tìm.",
+  "quai.ba-xa.ten": "Ba Xà",
+  "quai.ba-xa.danh": "Chui xuống đất. Đất dưới chân phồng lên thì tránh ngay.",
+  "quai.ba-xa.chuyen": "Sách cổ chép: rắn đen đầu xanh, nuốt cả con voi, ba năm sau mới nhả xương.",
+  "quai.chieu-hon.ten": "Hồn Sứ",
+  "quai.chieu-hon.danh": "Phất cờ che chở cả bầy. Hạ nó trước.",
+  "quai.chieu-hon.chuyen": "Xác đi cà kheo, lưỡi dài, vác lá cờ gọi hồn. Hồn nào theo cờ thì quên đường về.",
+  "quai.hinh-thien.ten": "Hình Thiên",
+  "quai.hinh-thien.danh": "Giơ khiên thì đỡ đòn. Giơ rìu thì tránh ngay.",
+  "quai.hinh-thien.chuyen": "Sách cổ chép: mất đầu, ngực làm mắt, rốn làm miệng, vẫn cầm khiên rìu mà múa.",
+  "quai.hinh-thien.xuat-hien": "Kẻ không đầu bước ra, rìu gõ vào khiên",
+  "quai.hinh-thien.bi-diet": "Khiên đã rơi, tay còn nắm rìu",
+  "quai.nu-bat.ten": "Nữ Bạt",
+  "quai.nu-bat.danh": "Vạch bảy khúc lửa nối nhau. Đất nứt thì chạy ngang ra.",
+  "quai.nu-bat.chuyen": "Sách cổ chép: người áo xanh, ở đâu thì nơi ấy không có mưa.",
+  "quai.nu-bat.xuat-hien": "Nữ Bạt tới, sương trên bãi khô hết",
+  "quai.nu-bat.bi-diet": "Đất thôi nứt, sương lại xuống",
+  "quai.lao-to.ten": "Lão Tổ",
+  "quai.lao-to.danh": "Thân ngồi yên, hồn lớn rời thân đi vỗ chưởng.",
+  "quai.lao-to.chuyen": "Ngồi một chỗ ba trăm năm, hồn đi chơi quen rồi, quên cả lối về thân.",
+  "quai.lao-to.xuat-hien": "Lão Tổ nhắm mắt, hồn đứng dậy",
+  "quai.lao-to.bi-diet": "Hồn tan trước, thân ngồi thêm một lúc",
+  "thong-bao.hoa-than": "{ten} đã tới hạng Hóa Thần"
+ }
+}

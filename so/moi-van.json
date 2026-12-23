@@ -1,0 +1,462 @@
+{
+ "ghi_chu": "Số và chữ của các luật đổi theo từng ván. Mã ở ma/mv*.gd. Bảng chữ chính (chu.json) có mã nào thì dòng ở đây tự bị bỏ qua.",
+ "ne_sat": {
+  "nghi": 1.6,
+  "chi_mang": 1.0,
+  "khung": 0.55,
+  "ban_kinh": 150,
+  "vua_ra": 0.35,
+  "suot": 8
+ },
+ "dem": {
+  "lang": {},
+  "hon": {
+   "dau": {
+    "ta-tu": 3
+   },
+   "nhan": {
+    "du-hon": 1.8,
+    "ta-tu": 3.2,
+    "kham-nguyen": 0.4,
+    "xac-luyen": 0.35,
+    "tho-lau": 0.4,
+    "tranh": 0.4,
+    "khoi-loi": 0.5
+   }
+  },
+  "thu": {
+   "dau": {
+    "tho-lau": 1,
+    "kham-nguyen": 2,
+    "tranh": 7
+   },
+   "nhan": {
+    "tho-lau": 2.2,
+    "kham-nguyen": 3.4,
+    "tranh": 1.35,
+    "du-hon": 0.55,
+    "xac-luyen": 0.4,
+    "khoi-loi": 0.4
+   }
+  },
+  "xac": {
+   "dau": {
+    "xac-luyen": 1,
+    "khoi-loi": 4
+   },
+   "nhan": {
+    "xac-luyen": 3,
+    "khoi-loi": 2.4,
+    "du-hon": 0.6,
+    "kham-nguyen": 0.4,
+    "tho-lau": 0.5,
+    "tranh": 0.5
+   }
+  },
+  "tu": {
+   "dau": {
+    "hao-tre": 2,
+    "ta-tu": 3,
+    "khoi-loi": 4
+   },
+   "nhan": {
+    "hao-tre": 3,
+    "ta-tu": 3,
+    "khoi-loi": 2.6,
+    "du-hon": 0.8,
+    "xac-luyen": 0.7,
+    "kham-nguyen": 0.6
+   }
+  }
+ },
+ "nguy": {
+  "du-hon": 1.0,
+  "xac-luyen": 1.0,
+  "tho-lau": 2.2,
+  "kham-nguyen": 1.25,
+  "hao-tre": 1.9,
+  "ta-tu": 2.1,
+  "khoi-loi": 2.0,
+  "tranh": 3.4
+ },
+ "lech_gio": {
+  "tinh_anh": 11,
+  "bay": 8,
+  "don": 10
+ },
+ "luat": {
+  "1": "",
+  "2": "khi-tan",
+  "3": "bao-thu",
+  "4": "suong",
+  "5": "mat-troi",
+  "6": "doi-mau",
+  "7": "hon-day",
+  "8": "hai-mang",
+  "9": "khong-cho",
+  "10": "muoi-luat"
+ },
+ "suc": {
+  "1": 1.08,
+  "2": 1.22,
+  "3": 1.38,
+  "4": 1.55,
+  "5": 1.74,
+  "6": 1.86,
+  "7": 1.98,
+  "8": 2.1,
+  "9": 2.3,
+  "10": 2.55
+ },
+ "nhe": {
+  "1": 1.0,
+  "2": 0.7,
+  "3": 0.72,
+  "4": 0.66,
+  "5": 0.62,
+  "6": 0.62,
+  "7": 0.7,
+  "8": 0.48,
+  "9": 0.64,
+  "10": 0.55
+ },
+ "luat_so": {
+  "khi-tan": {
+   "song": 18.0
+  },
+  "bao-thu": {
+   "sau": 11.0,
+   "mau": 1.5,
+   "toc_do": 1.12,
+   "linh_thach": 18
+  },
+  "suong": {
+   "gan": 175,
+   "xa": 290
+  },
+  "mat-troi": {
+   "ban_kinh": 105,
+   "sau": 5.0,
+   "nhip": 1.6,
+   "danh": 9,
+   "r": 40,
+   "bao_truoc": 1.05
+  },
+  "doi-mau": {
+   "moi": 24,
+   "gan": 165,
+   "hoi": 0.045
+  },
+  "hon-day": {
+   "ty_le": 0.25
+  },
+  "hai-mang": {
+   "mau": 0.3,
+   "nghi": 1.6,
+   "nhanh": 1.15
+  },
+  "khong-cho": {
+   "dem": 12.0,
+   "dai": 1.3
+  },
+  "muoi-luat": {
+   "xoay": [
+    "khi-tan",
+    "bao-thu",
+    "suong",
+    "mat-troi",
+    "doi-mau",
+    "hon-day"
+   ],
+   "boss": "hai-mang"
+  }
+ },
+ "thu": {
+  "gio": [
+   88,
+   212,
+   338,
+   462
+  ],
+  "gio_dau": [
+   128,
+   288,
+   452
+  ],
+  "lech": 14,
+  "cach": [
+   250,
+   330
+  ],
+  "song": 25,
+  "vao": 0.85,
+  "r": 58,
+  "kieu": {
+   "dinh": {
+    "gia": [
+     30,
+     110,
+     280
+    ],
+    "it_nhat": 1.6,
+    "gia_nen": 0.7,
+    "gia_giay": 250
+   },
+   "hon": {
+    "so": 5,
+    "cach": 185,
+    "trong": 24,
+    "r": 40,
+    "khi": 1.0
+   },
+   "tui": {
+    "trong": 24,
+    "toc": 0.8,
+    "mau": 11,
+    "da": 46,
+    "da_phut": 9,
+    "moi_rot": 0.2,
+    "rot": 3
+   },
+   "mo": {
+    "trong": 45,
+    "so": 2,
+    "mau": 0.75,
+    "bac": 2
+   },
+   "pham": {
+    "trong": 9,
+    "cham": 0.72,
+    "quet": 720,
+    "bac": 2
+   },
+   "vay": {
+    "bac": 3,
+    "boss": 1.5
+   }
+  },
+  "ban_dau": [
+   "dinh",
+   "hon",
+   "tui"
+  ]
+ },
+ "mo_dan": {
+  "dau": [
+   "tan-suong-kiem",
+   "dan-hon-phuon",
+   "thiem-loi-an"
+  ],
+  "mon": {
+   "dap-anh-hai": [
+    "ne",
+    15
+   ],
+   "thon-van-ho": [
+    "linh-thach",
+    400
+   ],
+   "huyen-bang-phien": [
+    "hang",
+    2
+   ],
+   "truy-nguyet-cung": [
+    "boss",
+    1
+   ]
+  },
+  "thu": {
+   "mo": [
+    "tinh-anh",
+    6
+   ],
+   "pham": [
+    "hang",
+    3
+   ],
+   "vay": [
+    "thu-thach",
+    3
+   ]
+  }
+ },
+ "hinh": {
+  "mv-dinh": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 108,
+   "cao": 122,
+   "cx": 54,
+   "cy": 88,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-mo": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 112,
+   "cao": 120,
+   "cx": 55,
+   "cy": 88,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-pham": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 104,
+   "cao": 96,
+   "cx": 51,
+   "cy": 70,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-hon": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 80,
+   "cao": 88,
+   "cx": 40,
+   "cy": 68,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-tui": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 92,
+   "cao": 76,
+   "cx": 44,
+   "cy": 54,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-vay": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 88,
+   "cao": 112,
+   "cx": 42,
+   "cy": 86,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-bao": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 40,
+   "cao": 44,
+   "cx": 20,
+   "cy": 32,
+   "fps": 0,
+   "lap": false,
+   "px": 1
+  },
+  "mv-chau_dao": {
+   "cot": 1,
+   "hang": 1,
+   "rong": 288,
+   "cao": 204,
+   "cx": 148,
+   "cy": 126,
+   "fps": 0,
+   "lap": false
+  },
+  "mv-lua": {
+   "cot": 8,
+   "hang": 1,
+   "rong": 44,
+   "cao": 58,
+   "cx": 22,
+   "cy": 54,
+   "fps": 12,
+   "lap": true,
+   "px": 1
+  }
+ },
+ "chu": {
+  "chau.tieu-de": "Chọn món mang theo",
+  "mo.dang": "hóa dạng cuối món này một lần",
+  "mo.ne": "né sát {so} lần",
+  "mo.linh-thach": "nhặt {so} linh thạch",
+  "mo.hang": "lên hạng Kết Đan",
+  "mo.boss": "hạ một yêu vương",
+  "mo.can": "Để mở: {cau}",
+  "mo.vua-mo": "Vừa mở: {ten}",
+  "mo.va-nua": "và {so} món nữa",
+  "mo.sap-mo": "Sắp mở {ten}: {cau}, {co}/{can}",
+  "cai-dat.mo-het": "Mở sẵn mọi món",
+  "tt.dinh.ten": "Đỉnh Luyện Bảo",
+  "tt.dinh": "Đứng đây cho đỉnh ăn linh thạch. Ăn càng no, nhả thẻ càng quý",
+  "tt.dinh.muc": "Bước ra là nhận thẻ {bac}",
+  "tt.dinh.cho": "Đỉnh đang ăn linh thạch: {so}",
+  "tt.hon.ten": "Hồn Lạc",
+  "tt.hon": "Đón đủ {so} hồn trong {giay} giây, linh khí cả bãi bay về",
+  "tt.hon.dem": "Hồn lạc {co}/{so}, còn {giay} giây",
+  "tt.tui.ten": "Kẻ Cướp Túi",
+  "tt.tui": "Có kẻ ôm túi linh thạch chạy. Hạ nó trong {giay} giây",
+  "tt.tui.dem": "Đuổi kẻ ôm túi, còn {giay} giây",
+  "tt.mo.ten": "Mộ Kiếm",
+  "tt.mo": "Gọi {so} tinh anh canh mộ dậy. Hạ hết thì nhận một thẻ Tiên",
+  "tt.mo.dem": "Còn {so} kẻ canh mộ, {giay} giây",
+  "tt.pham.ten": "Hóa Phàm",
+  "tt.pham": "Pháp bảo nghỉ {giay} giây. Qua được thì nhận thẻ công pháp Tiên",
+  "tt.pham.dem": "Đang làm người thường, còn {giay} giây",
+  "tt.vay.ten": "Vay Nhân Quả",
+  "tt.vay": "Nhận ngay một thẻ Thần. Yêu vương kế dày máu thêm một nửa",
+  "tt.vay.no": "Tới lúc trả nợ: {ten} dày máu thêm một nửa",
+  "tt.xong.dinh": "Đỉnh no, nhả ra một thẻ",
+  "tt.xong.hon": "Hồn đã có đường về",
+  "tt.xong.tui": "Túi vỡ, linh thạch rơi như mưa",
+  "tt.xong.mo": "Mộ yên trở lại",
+  "tt.xong.pham": "Buông hết rồi mới ngộ ra",
+  "tt.xong.vay": "Nợ đã ghi vào sổ",
+  "tt.hong": "Lỡ mất rồi",
+  "tt.thieu-da": "Đỉnh chê ít nên trả lại. Cần {so} linh thạch",
+  "ne-sat": "Né sát",
+  "ne-sat.lan-dau": "Né sát: chiêu hồi sớm, đòn kế chí mạng",
+  "dem.lang": "Đêm nay bãi lặng",
+  "dem.hon": "Đêm nay hồn hoang kéo về",
+  "dem.thu": "Đêm nay yêu thú xuống bãi",
+  "dem.xac": "Đêm nay xác cũ đứng dậy",
+  "dem.tu": "Đêm nay tà tu tới cướp xác",
+  "luat.tieu-de": "Luật của trời",
+  "luat.khong.ten": "Trời chưa ra luật",
+  "luat.khong": "Cứ từ từ làm quen với bãi.",
+  "luat.khi-tan.ten": "Linh khí tan",
+  "luat.khi-tan": "Rơi xuống đất {so} giây là tan.",
+  "luat.bao-thu.ten": "Nợ máu",
+  "luat.bao-thu": "Hạ tinh anh, kẻ mạnh hơn tìm tới.",
+  "luat.suong.ten": "Sương dày",
+  "luat.suong": "Yêu tà tới gần mới hiện ra.",
+  "luat.mat-troi.ten": "Trời dò tìm",
+  "luat.mat-troi": "Quẩn một chỗ {so} giây là sét tới.",
+  "luat.doi-mau.ten": "Đổi mạng",
+  "luat.doi-mau": "Muốn có máu thì hạ yêu tà ở gần.",
+  "luat.hon-day.ten": "Hồn đứng dậy",
+  "luat.hon-day": "Yêu tà gục, có con lại dậy.",
+  "luat.hai-mang.ten": "Hai mạng",
+  "luat.hai-mang": "Yêu vương gục, còn dậy một lần.",
+  "luat.khong-cho.ten": "Trời không chờ",
+  "luat.khong-cho": "Đủ cấp là sét giáng, không đợi gọi.",
+  "luat.muoi-luat.ten": "Trang cuối",
+  "luat.muoi-luat": "Mỗi phút trời đổi một luật.",
+  "luat.phut-nay": "Luật mới: {ten}",
+  "luat.bao-thu.toi": "Kẻ báo thù tới",
+  "luat.hai-mang.day": "{ten} đứng dậy",
+  "luat.khong-cho.dem": "Sét tự giáng sau {so} giây",
+  "luat.so": "Yêu tà: máu +{mau}%, đòn +{don}%, đông +{dong}%"
+ },
+ "bu": {
+  "tu": 180,
+  "den": 420,
+  "mau": 0.24,
+  "lon": 0.14
+ }
+}
