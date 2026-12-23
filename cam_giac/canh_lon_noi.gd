@@ -184,6 +184,10 @@ func sau(e: Dictionary) -> void:
 			canh.chay(StringName("dot_pha_%d" % e.den), {"nguoi": _nguoi}, 1.4)   # tấm đột phá của game đang chạy 14 khung mỗi giây, kịch bản viết cho 10
 		"khep", "sen-no", "bay-bo-no": if e.k != "sen-no" or e.i == 0: ba.tung(BaNhip.he({"khep": "hoa-hoa-vi-lao", "sen-no": "mac-lien-bo"}.get(e.k, "that-bo-doan-anh")), e.x if e.has("x") else e.ds[0].x, e.y if e.has("y") else e.ds[0].y, e.r * 1.1, 0.0, 0.7, false, true, false)
 		"tb-canh": ThanBinh.canh(self, e)
+		"khai-lo":   # chiêu của Thủ Lô Nhân: lửa lò hắt sáng quanh chỗ đứng
+			if e.nhip == "hut": den.loe(_o(e.x, e.y, 100), Color(Color.html("e8782c"), 0.5), 210.0, 0.55 * tg.chop_he, 0.9)
+			elif e.nhip == "nen": den.loe(_o(e.x, e.y, 60), Color(Color.html("e8782c"), 0.5), 200.0 + 40 * e.i, (0.4 + 0.15 * e.i) * tg.chop_he, 0.3)
+			elif e.nhip == "no": den.loe(_o(e.x, e.y, 90), Color(Color.html("f8a050"), 0.5), 420.0, 0.7 * tg.chop_he, 0.7)
 		"nhip-tu":   # cú lớn sắp nổ: đặt ba nhịp vào đúng chỗ, đúng giờ, đúng tầm
 			var he := BaNhip.he(e.ma)
 			if NhipLon.b_rieng(tg.v, e.ma): ba.tung(he, e.x, e.y, e.r, e.tre, 1.0 if e.ma in ["toa-hon-phuon", "kho-moc-phung-xuan"] else -1.0, false); return

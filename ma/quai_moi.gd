@@ -322,11 +322,11 @@ static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> bool:
 		"nm-khoi":
 			tg.ban_hat(26 if e.get("to", false) else 12, x, y, 18, [20, 120], [0.3, 0.7], VANG if e.get("vang", false) else KHOI, -20, INF, PI, 40)
 		"nm-do":
-			tg.ban_hat(4, x + HX[e.q.huong] * 26, y + HY[e.q.huong] * 26, 34, [60, 190], [0.12, 0.3], ["fff4d0", "f0b83c", "a8641c"], 160, INF, PI, 40)
+			tg.ban_hat(4, x + HX[e.q.huong] * 26, y + HY[e.q.huong] * 26, 34, [60, 190], [0.12, 0.3], ["f6d6cc", "e48c80", "8e3252"], 160, INF, PI, 40)
 		"nm-co": for o in e.ds: tg.them("nm-hon", x, y, 0.45, {"q0": e.q, "q": o, "lop": 1, "x0": x, "y0": y, "tre": randf_range(0.0, 0.14)})
 		"nm-no":
-			tg.them("nm-no", x, y, 0.42, {"lop": 1, "h": e.h}); tg.vet_dat(x, y, 30); tg.rung("boss_dam_dat", 0.5)
-			tg.ban_hat(20, x, y, 14, [70, 260], [0.25, 0.6], ["ffd35c", "f07030", "8c2f3c"], 260, INF, PI, 60)
+			tg.them("nm-no", x, y, 0.62, {"lop": 1, "h": e.h, "r": e.r}); tg.vet_dat(x, y, 30); tg.rung("boss_dam_dat", 0.5)
+			tg.ban_hat(20, x, y, 14, [70, 260], [0.25, 0.6], ["f6d6cc", "e48c80", "a63c5e"], 260, INF, PI, 60)
 		"set-giang", "no-dich":
 			if e.get("kieu", "") != "han": return false
 			tg.them("nm-phut", x, y, 0.45, {"lop": 1, "k": randi() % 2}); tg.vet_dat(x, y, 12)
@@ -337,7 +337,14 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 		"nm-hon":      # hồn nhỏ từ lá cờ bay tới con được che
 			var t := Hinh.lay("dan-hon-hoa_ta-tu"); var e := k * k * (3 - 2 * k); var p := Vector2(tg.mx(o.q0), tg.my(o.q0) - 96); var d := Vector2(tg.mx(o.q), tg.my(o.q) - 18)
 			var c := p.lerp(d, e) - Vector2(0, sin(k * PI) * 26); Hinh.ve(ci, t, t.khung(o.t), Van.huong_tu(d.x - p.x, d.y - p.y) if t.hang > 1 else 0, roundf(c.x), roundf(c.y), Color(1, 1, 1, 1.0 if k < 0.8 else 0.5))
-		"nm-no": var t := Hinh.lay("diem-khau_danh"); Hinh.ve(ci, t, clampi(t.don + int(k * (t.cot - t.don)), t.don, t.cot - 1), o.h, x, y)
+		"nm-no":      # bụng vỡ ở giữa, lửa cuộn ra tới đúng mép vòng báo
+			var t := Hinh.lay("diem-khau_danh"); var f := Hinh.lay("nu-bat_phut"); var giay: float = k * 0.62
+			if giay < 0.34: Hinh.ve(ci, t, clampi(t.don + int(giay / 0.34 * (t.cot - t.don)), t.don, t.cot - 1), o.h, x, y)
+			for i in 12:
+				var ngoai := i < 8; var g: float = (i * TAU / 8.0 if ngoai else i * TAU / 4.0 + 0.4) + sin(i * 7.3) * 0.16; var u: float = (giay - (0.09 if ngoai else 0.0) - 0.03 * absf(sin(i * 3.1))) / 0.42
+				if u < 0 or u >= 1: continue
+				var r: float = o.r * (0.80 if ngoai else 0.40) * minf(1.0, 0.45 + u * 1.6)
+				Hinh.ve(ci, f, int(u * f.cot), i % 2, roundf(x + cos(g) * r), roundf(y + sin(g) * r * tg.D + 6))
 		"nm-phut": var t := Hinh.lay("nu-bat_phut"); Hinh.ve(ci, t, clampi(int(k * t.cot), 0, t.cot - 1), int(o.k), x, y)
 		_: return false
 	return true

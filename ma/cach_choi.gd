@@ -107,7 +107,7 @@ func _ghep(r: Rect2) -> void:   # pháp bảo gặp công pháp hợp thì hóa 
 	var cy := roundf(r.position.y + r.size.y / 2)
 	var pa: Vector2; var pb: Vector2; var pe: Vector2
 	if hep: pa = Vector2(r.position.x + r.size.x * 0.30, r.position.y + 36); pb = Vector2(r.position.x + r.size.x * 0.74, r.position.y + 36); pe = Vector2(r.position.x + r.size.x * 0.52, r.end.y - (44 if r.size.y >= 138 else 30))
-	else: pa = Vector2(r.position.x + r.size.x * 0.205, cy); pb = Vector2(r.position.x + r.size.x * 0.475, cy); pe = Vector2(r.position.x + r.size.x * 0.81, cy)
+	else: pa = Vector2(r.position.x + r.size.x * 0.165, cy); pb = Vector2(r.position.x + r.size.x * 0.485, cy); pe = Vector2(r.position.x + r.size.x * 0.83, cy)   # chừa chỗ cho dấu cộng
 	pa.x += nhun; pb.x -= nhun
 	_o(pa, o1, false, mm); _o(pb, o1, true, mm); g.draw_texture(a.tex, (pa - a2).round(), Color(1, 1, 1, mm)); g.draw_texture(b.tex, (pb - a2).round(), Color(1, 1, 1, mm))
 	g.chu("+", (pa.x + pb.x) / 2, pa.y + 9, 28, GiaoDien.VANG, "c", true, mm)
@@ -124,6 +124,7 @@ func _o(p: Vector2, r: float, tam: bool, a: float) -> void:   # ô vuông cho ph
 
 # ---------- HÌNH TRONG TRẬN ----------
 func _dung(c: O, ma: String, k: int, h: int, x: float, y: float, m := Color.WHITE, bong := 22) -> void:
+	if ma.begins_with("luyen-khi_") and CachChoiLo.co(g): ma = "tl-1_" + ma.trim_prefix("luyen-khi_"); CachChoiLo.lo_nho(g, c, h, x, y)   # người đang chọn là Đan Nương
 	var t := Hinh.lay(ma)
 	if bong: Hinh.bong(c, bong, x, y, Color(0.03, 0.04, 2.086, 0.4)); Hinh.ve(c, t, k, h, x, y, Color(1, 3, 1, 1))
 	Hinh.ve(c, t, k, h, x, y, m)
@@ -145,6 +146,7 @@ func _chay(c: O) -> void:   # chạy sang phải, kiếm tự bay tới chém y�
 	if u < 0.95: _dung(c, "du-hon_di", int(t * 12) % 10, 6, round(qx), qy, Color.WHITE, 16)
 	elif u < 0.95 + 0.7: _dung(c, "du-hon_chet", mini(9, int((u - 0.95) * 14)), 6, round(qx), qy, Color.WHITE, 0)
 	_dung(c, "luyen-khi_chay", int(t * 14) % 12, 2, px, py)
+	if CachChoiLo.co(g): CachChoiLo.lua(g, c, Vector2(px + 18, py - 40), Vector2(dich + 8, qy - 22), u); return
 	if u > 0.62 and u < 1.12:   # thanh kiếm
 		var k := (u - 0.62) / 0.33; var a := Vector2(px + 18, py - 40); var b := Vector2(dich + 8, qy - 22); var p := a.lerp(b, k)
 		var s := Hinh.lay("tan-suong-kiem_don-goc"); var hg := posmod(int(round(atan2(b.x - a.x, b.y - a.y) / (TAU / s.hang))), s.hang)
@@ -165,6 +167,7 @@ func _nhat(c: O) -> void:   # chạy qua hàng linh khí, linh khí bay vào ng�
 const VONG2 := 2.2
 func chieu_nhip() -> Array: var q := fposmod(g.t, VONG2 * 2); return [fposmod(q, VONG2), q >= VONG2]   # giây trong nhịp, nhịp ngược chiều
 func chieu_nut(c: O, r: Rect2) -> void:   # nút đang được bấm: bên phải khung, khung hẹp thì ở trên
+	if CachChoiLo.co(g): CachChoiLo.nut(self, c, r); return
 	if VaoChau.co(): chau_nut(c, r); return
 	var q: float = chieu_nhip()[0]; var bam := q > 0.62 and q < 0.86; var p := Vector2(r.position.x + r.size.x / 2 - 30, r.position.y + 7 + (2 if bam else 0)).round()
 	if r.size.x >= 240: p = Vector2(r.end.x - 74, r.position.y + r.size.y / 2 - (30 if g.cham else 42) + (2 if bam else 0)).round()
@@ -172,6 +175,7 @@ func chieu_nut(c: O, r: Rect2) -> void:   # nút đang được bấm: bên ph�
 	if q > 0.7 and q < 1.1: var u := (q - 0.7) / 0.4; c.draw_arc(p + Vector2(30, 30), 28 + 16 * u, 0, TAU, 36, Color("8cf8ea", 1 - u), 3 - 2 * u)
 	if not g.cham: phim(c, "Space", p + Vector2(30, 66), 50, bam)
 func chieu_hinh(c: O) -> void:   # chạy sát bầy yêu tà, bấm nút: ngược đúng đường về chỗ cũ, yêu tà trên đường đứt đôi
+	if CachChoiLo.co(g): CachChoiLo.hinh(self, c); return
 	if VaoChau.co(): chau_hinh(c); return
 	var w := c.size.x; var h := c.size.y; var n := chieu_nhip(); var q: float = n[0]; var nguoc: bool = n[1]; var py := h - 14
 	var A := w * (0.13 if w > 240 else 0.17); var B := w * (0.63 if w > 240 else 0.83)

@@ -84,7 +84,7 @@ static func _dong(v: Van, b: Dictionary) -> void:   # khung 8 của hình là l�
 		for q: Quai in trong_: v.gay(q, sat, MA, 0, p); v.choang(q, kh)
 		for q: Quai in ria: v.gay(q, sat * 0.42, MA, 0, p)
 		if b.hs >= 1.0 and w.get("dang", "") == MA: KhoiChieu.them(v, w, DAY_AN + mini(6, trong_.size()))
-		ChieuB.rung(v, p, 0.16); v.ev("keu", {"m": "dang-cuoi/an-lac-dinh-son", "db": -10.0, "cung": 5}))
+		v.ev("cb", {"ma": MA, "viec": "bui", "x": p.x, "y": p.y}); ChieuB.rung(v, p, 0.16); v.ev("keu", {"m": "dang-cuoi/an-lac-dinh-son", "db": -10.0, "cung": 5}))
 	v.sau_do(0.50, func(): v.ev("cb", {"ma": MA, "viec": "cham", "ten": MA + "_dau", "x": p.x, "y": p.y, "lau": 1.5, "tre": 0.0}))
 static func _sau(d: Vector2, goc := GOC) -> float:   # cách tâm bao xa theo hình vuông: nhỏ hơn nửa cạnh là ở trong
 	return maxf(absf(d.x * cos(goc) + d.y * sin(goc)), absf(-d.x * sin(goc) + d.y * cos(goc)))
@@ -153,6 +153,9 @@ static func _chan(v: Van, g: Vector2, dt: float) -> void:   # núi chắn đư�
 
 # ---------- NHÌN ----------
 static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:   # hình của mình đều đi qua đây để còn làm mờ khi người chơi đứng khuất sau núi, và để chạy chậm
+	if e.viec == "bui":
+		for i in 2: tg.ban_hat(9, x, y - 4, 10, [90, 210], [0.28, 0.5], ["b9bccb", "7f86a6", "49507a"], 260, 0.0 if i == 0 else PI, 0.9, 40)
+		return
 	if not NetBut.co(e.ten): return
 	var d: Dictionary = NetBut.D[e.ten]; var tt: Array = d.thu_tu; var chung := {"mo": 1.0}
 	for l: String in d.lop:

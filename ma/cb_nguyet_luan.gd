@@ -154,10 +154,10 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 			for i in 13: var s := lerpf(u0, u, i / 12.0); vet.append(man(tai(o.ds, s) + dich * s * s, z))
 			if vet[0].distance_to(vet[-1]) > 14:
 				var be := 1.0 if (o.ds[28] - o.ds[0]).cross(o.ds[14] - o.ds[0]) > 0 else -1.0; var toi := PackedVector2Array(); var ria := PackedVector2Array()
-				for i in 13: var nn := (vet[mini(i + 1, 12)] - vet[maxi(i - 1, 0)]).normalized().orthogonal() * -be; toi.append(vet[i] - nn * 2.0); if i > 3: ria.append(vet[i] - nn * (3.2 + 0.9 * co) * (0.35 + 0.65 * (i - 3) / 9.0))
-				PhapBaoMoi.luoi_cong(ci, toi, 7.5 + 1.6 * co, ["0c081b", "0c081b", "142242"], cm + 0.55)   # nền tối mỏng cho nét trăng tách khỏi bầy
-				dai(ci, MA + "_vet-nho", int((0.5 - minf(0.5, (u - u0) * 2.2)) * 12), vet, (1.10 + 0.20 * co) * be, Color(0.66, 0.72, 0.84, cm + 1))
-				PhapBaoMoi.luoi_cong(ci, ria, 1.3 + 0.2 * co, ["49507a", "6b7399", "98a2c2"], cm + 1)   # một viền sáng mảnh, trầm ở phía lưỡi
+				for i in 13: var nn := (vet[mini(i + 1, 12)] - vet[maxi(i - 1, 0)]).normalized().orthogonal() * -be; toi.append(vet[i] - nn * 2.0); if i > 3: ria.append(vet[i] - nn * (5.0 + 1.1 * co) * (0.35 + 0.65 * (i - 3) / 9.0))
+				PhapBaoMoi.luoi_cong(ci, toi, 12.0 + 2.0 * co, ["0c081b", "0c081b", "142242"], cm + 0.55)   # nền tối mỏng cho nét trăng tách khỏi bầy
+				dai(ci, MA + "_vet-nho", int((0.5 - minf(0.5, (u - u0) * 2.2)) * 12), vet, (1.75 + 0.25 * co) * be, Color(0.84, 0.92, 1.0, cm + 1))
+				PhapBaoMoi.luoi_cong(ci, ria, 2.8 + 0.4 * co, ["49507a", "98a2c2", "c4d6ee"], cm + 1)   # một viền sáng mảnh, trầm ở phía lưỡi
 			khung(ci, "_thuong-%d" % (co + 1), ih(h, 24), man(p, z).round(), Color(1, 1, 1, cm + 1))
 		"xet":
 			var u: float = t / o.lau; var h := Vector2.from_angle(o.goc) * (21 - 8 * u); var g := Vector2(x, y - o.z) + h * (0.7 * u - 0.35); var p := PackedVector2Array(); p.resize(7)

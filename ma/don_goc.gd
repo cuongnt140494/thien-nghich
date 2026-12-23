@@ -24,20 +24,26 @@ static func dao(v: Van, w: Dictionary, g: Vector2, sat: float, hs: float) -> voi
 # ---------- PHƯỚN: phất ở giây 0,16, rồi nhả từng hồn một ----------
 const PHUON := "dan-hon-phuon_don-goc_phuon"
 const HON := ["dan-hon-phuon_don-goc_hon-0", "dan-hon-phuon_don-goc_hon-1", "dan-hon-phuon_don-goc_hon-2", "dan-hon-phuon_don-goc_hon-3", "dan-hon-phuon_don-goc_hon-4", "dan-hon-phuon_don-goc_hon-5", "dan-hon-phuon_don-goc_hon-6", "dan-hon-phuon_don-goc_hon-7"]   # cùng thứ tự với Van.huong_tu
+const CACH := 0.11         # hai hồn nhả cách nhau chừng này giây
+const GIAT := 48.0         # hồn cào trúng thì quái giật về phía người chừng này
+const TOA: Array[float] = [0.0, 2.5, 4.3, 1.1, 3.4, 5.5]
 const XA := 30.0           # phướn đứng bên trái, cách người chừng này
 static func phuon(v: Van, w: Dictionary, g: Vector2, sat: float, hs: float) -> void:
 	if w.t > 0: return
 	var c: Dictionary = w.v; var D: Dictionary = c.D; var N: Dictionary = D.net; var cua_nguoi := hs == 1.0
-	w.t = c.hoi; v.ev("ra-don", {"ma": c.ma, "x": g.x, "y": g.y, "theo": cua_nguoi}); v.ev("dg-phuon", {"x": g.x, "y": g.y, "theo": cua_nguoi, "lau": maxf(0.48, 0.24 + 0.16 * c.tia)})
-	for i in int(c.tia): v.sau_do(0.24 + 0.16 * i, func():
+	w.t = c.hoi; v.ev("ra-don", {"ma": c.ma, "x": g.x, "y": g.y, "theo": cua_nguoi}); v.ev("dg-phuon", {"x": g.x, "y": g.y, "theo": cua_nguoi, "lau": maxf(0.48, 0.24 + CACH * (c.tia + 1))})
+	var so := int(c.tia) + 1; sat *= c.tia / float(so)   # thêm một hồn cho dày, tổng sức giữ như cũ
+	for i in so: v.sau_do(0.24 + CACH * i, func():
 		var p := Vector2(v.x, v.y) if cua_nguoi else g
 		tha(v, p + Vector2(-XA, 0), sat, D.song * c.lau, int(D.so_lan_trung) + c.xuyen, D.ban_kinh * c.pv, c.ma, N, i))
 static func tha(v: Van, p: Vector2, danh: float, lau: float, lan: int, r: float, ma: String, N: Dictionary, i: int) -> void:
-	var bo := _dang_nham(v, ma); var q := v.gan_nhat(p.x, p.y, N.tam, bo)
+	var bo := _dang_nham(v, ma); var phia := p + Vector2.from_angle(v.t * 1.7 + TOA[i % TOA.size()]) * 85.0   # mỗi hồn tỏa về một phía, khỏi dính thành một cụm
+	var q := v.gan_nhat(phia.x, phia.y, N.tam * 0.6, bo)
+	if q == null: q = v.gan_nhat(p.x, p.y, N.tam, bo)
 	if q == null: q = v.gan_nhat(p.x, p.y, N.tam)
-	var a: float = (atan2(q.y - p.y, q.x - p.x) if q else v.R.randf() * TAU) + (1.0 if i % 2 else -1.0) * v.R.randf_range(0.7, 1.5)   # lệch hướng để đường bay cong
+	var a: float = (phia - p).angle() + v.R.randf_range(-0.4, 0.4)   # vút ra phía của mình trước, rồi mới uốn về con đã nhắm
 	var toc: float = N.toc * v.R.randf_range(0.82, 1.2)
-	v.dan.append({"kieu": "hon-luon", "x": p.x, "y": p.y, "px": p.x, "py": p.y, "z": 44.0, "vx": cos(a) * toc * 0.4, "vy": sin(a) * toc * 0.4, "a": a, "toc": toc, "v": toc * 0.4, "danh": danh, "t": lau, "lan": lan, "r": r, "n": ma, "q": q, "qt": 0.0, "lang": 0.0, "bo": [], "tuoi": 0.0, "p": v.R.randf() * TAU, "h": Van.huong_tu(cos(a), sin(a) * 0.53), "tam": N.tam})
+	v.dan.append({"kieu": "hon-luon", "x": p.x, "y": p.y, "px": p.x, "py": p.y, "z": 44.0, "vx": cos(a) * toc * 1.5, "vy": sin(a) * toc * 1.5, "a": a, "toc": toc, "v": toc * 1.5, "danh": danh, "t": lau, "lan": lan, "r": r, "n": ma, "q": q, "qt": 0.0, "lang": 0.0, "bo": [], "tuoi": 0.0, "p": v.R.randf() * TAU, "h": Van.huong_tu(cos(a), sin(a) * 0.53), "tam": N.tam})
 static func _dang_nham(v: Van, ma: String) -> Array:   # con đã có hồn khác nhắm thì nhường, cho hồn tỏa ra nhiều phía
 	var bo := []
 	for b in v.dan: if b.kieu == "hon-luon" and b.n == ma and b.q != null: bo.append(b.q.id)
@@ -68,7 +74,8 @@ static func bay(v: Van, b: Dictionary, dt: float) -> bool:   # trả về false 
 		for e in v.quanh(b.x, b.y, b.r + 8.0):
 			if b.bo.has(e.id): continue
 			b.bo.append(e.id); b.lan -= 1; b.lang = 0.22; b.q = null
-			v.choang(e, 0.24); v.gay(e, b.danh, b.n, 0, Vector2(b.x - b.vx, b.y - b.vy)); v.ev("dg-rut", {"x": e.x, "y": e.y, "trai": b.vx < 0})
+			v.choang(e, 0.24); var ve := Vector2(v.x - e.x, v.y - e.y); var xa_ := ve.length()
+			v.gay(e, b.danh, b.n, GIAT * smoothstep(40.0, 90.0, xa_), Vector2(e.x, e.y) - ve); v.ev("dg-rut", {"x": e.x - signf(ve.x) * maxf(0.0, 78.0 - absf(ve.x)), "y": e.y, "trai": ve.x < 0})   # đứng lùi ra cho khỏi che người; hơi thở bị kéo về phía phướn; con đã sát người thì không kéo thêm
 			if b.lan <= 0: b.t = minf(b.t, 0.45)   # hút đủ rồi thì trôi thêm một nhịp và nhạt đi
 			break
 	return true

@@ -3,7 +3,7 @@ extends Node2D
 # GIAO DIỆN, vẽ ở cỡ thiết kế rồi phóng theo số nguyên. Khung, nút, chữ lấy từ ban-do/giao-dien và menu/bo-phan, câu chữ từ chu.json.
 # Mỗi khung hình vẽ lại hết; nút khai báo lúc vẽ nên màn nào có nút nào thì bấm được nút đó.
 var C                                   # chính
-const BAN := "0.6.10"
+const BAN := "0.6.11"
 var W := 960.0
 var H := 540.0
 var cham := false                       # đang chơi bằng ngón tay
@@ -259,8 +259,8 @@ func ve_nen(mo_phu: float, nguoi: bool, canh := {}) -> Vector2:   # canh: màn k
 		if W < H: vx = W - 330
 		hinh("vach-da", vx, y0 + 264 + ch)
 	if nguoi:
-		var n := Hinh.lay("menu_nhan-vat")
-		draw_texture_rect_region(n.tex, Rect2(vx + 200 - 72, y0 + 424 - 108, 144, 144), Rect2(int(t * 7) % 6 * 144, 0, 144, 144))
+		var n := Hinh.lay(NhanVat.menu())
+		draw_texture_rect_region(n.tex, Rect2(vx + 200 - n.cx, y0 + 424 - n.cy, n.rong, n.cao), Rect2(int(t * n.fps) % n.cot * n.rong, 0, n.rong, n.cao))
 	if mo_phu > 0: draw_rect(Rect2(0, 0, W, H), Color("0b0a18", mo_phu))
 	return Vector2(vx + 200, y0 + 424 + ch)
 func _nui(x0: float, y0: float, ch: float, nguoi: bool) -> void:
@@ -590,7 +590,7 @@ func _nut_tran(v: Van, hep: bool) -> void:
 	var than_: bool = v.coi.dang_than(); var khoa_: bool = Nghich.so(v).bat and MvThu.nghi_danh(v.mv)   # Cự Thần: nút thành quét tay. Hóa Phàm: khóa, đồng hồ hồi vẫn chạy
 	if than_: hoi_ = 1.0
 	if khoa_: hoi_ = 0.0
-	if NutChau.bat: NutChau.ve(self, lx, ly, NutChau.tt(v))
+	if NutChau.bat and v.chieu == null: NutChau.ve(self, lx, ly, NutChau.tt(v))
 	else:
 		hinh("huy-hieu-canh-gioi_khung", lx, ly); hinh(n0, lx + 10, ly + 10)
 		if khoa_: draw_line(Vector2(lx + 18, ly + 42), Vector2(lx + 42, ly + 18), Color("0b0a18"), 5.0); draw_line(Vector2(lx + 18, ly + 42), Vector2(lx + 42, ly + 18), Color("9896a8"), 2.0)
@@ -603,6 +603,7 @@ func _nut_tran(v: Van, hep: bool) -> void:
 			for d in ds: var q := d.clamp(Vector2.ZERO, Vector2(40, 40)); uv.append(q / 40.0); pt.append(q + Vector2(lx + 10, ly + 10))
 			if hoi_ > 0.06: draw_polygon(pt, PackedColorArray([Color.WHITE]), uv, Hinh.lay(n1_).tex)
 	if v.luot_con > 1: chu(str(v.luot_con), lx + 52, ly + 56, 14, TANG, "c")
+	if v.chieu: v.chieu.ve_nut(self, v, lx, ly)   # người có chiêu riêng tự vẽ nút
 	if cham: vung("luot", Rect2(lx - 16, ly - 14, 92, 92))
 	var ss := v.kiep_san_sang()   # chưa gọi được thì nút không có mặt, chỗ ấy chạm như màn trống
 	if ss and not kiep_cu: kiep_t = t
@@ -1093,13 +1094,13 @@ class NguoiKQ extends Control:   # nhân vật ở đầu bảng kết quả: th
 		var cg: String = v.S.canh_gioi[v.canh_gioi].ma; var tt: float = maxf(0.0, g.C.xong_t - (0.15 if v.thang else 1.6)); var p := Vector2(size.x / 2, size.y - (14 if v.thang else 38))   # dáng ngã sụp xuống dưới chân đứng
 		draw_set_transform(p, 0, Vector2(2, 2))
 		Hinh.bong(self, 26, 0, 0, Color(0.03, 0.04, 2.086, 0.5))
-		if not v.thang: Hinh.ve(self, Hinh.lay(cg + "_guc-nga"), mini(9, int(tt * 9)), 0, 0, 0, Color.WHITE); return
-		var dp := SL.hinh.has(cg + "_dot-pha") and tt * 14 < 16; var ka := int(g.t * 8)
-		var sau := Hinh.lay(cg + "_aura-sau"); var tr := Hinh.lay(cg + "_aura-truoc"); var m := clampf(tt * 1.2, 0, 1)
-		Hinh.ve(self, sau, ka % sau.cot, 0, 0, 0, Color(1, 1, 3, 0.8 * m))
-		if dp: Hinh.ve(self, Hinh.lay(cg + "_dot-pha"), int(tt * 14), 0, 0, 0, Color.WHITE)
-		else: Hinh.ve(self, Hinh.lay(cg + "_dung-tho"), int(g.t * 7) % 6, 0, 0, 0, Color.WHITE)
-		Hinh.ve(self, tr, ka % tr.cot, 0, 0, 0, Color(1, 1, 3, 0.85 * m))
+		if not v.thang: var nga := NhanVat.tam(v, cg + "_guc-nga"); Hinh.ve(self, nga, mini(nga.cot - 1, int(tt * 9)), 0, 0, 0, Color.WHITE); return
+		var dp := SL.hinh.has(cg + "_dot-pha") and tt * 14 < NhanVat.tam(v, cg + "_dot-pha").cot; var ka := int(g.t * 8)
+		var sau := NhanVat.tam(v, cg + "_aura-sau"); var tr := NhanVat.tam(v, cg + "_aura-truoc"); var tho := NhanVat.tam(v, cg + "_dung-tho"); var m := clampf(tt * 1.2, 0, 1)
+		if sau: Hinh.ve(self, sau, ka % sau.cot, 0, 0, 0, Color(1, 1, 3, 0.8 * m))
+		if dp: Hinh.ve(self, NhanVat.tam(v, cg + "_dot-pha"), int(tt * 14), 0, 0, 0, Color.WHITE)
+		else: Hinh.ve(self, tho, int(g.t * 7) % tho.cot, 0, 0, 0, Color.WHITE)
+		if tr: Hinh.ve(self, tr, ka % tr.cot, 0, 0, 0, Color(1, 1, 3, 0.85 * m))
 var ng_kq: NguoiKQ
 var kq := ManKetQua.new(self)   # màn thắng, màn gục một cảnh lớn; trả về false thì vẽ bảng số đầy đủ ở dưới
 func _ket_qua(v: Van) -> void:

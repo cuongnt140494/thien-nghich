@@ -10,6 +10,7 @@ static func nap(C) -> void:   # sau khi đọc file lưu. Người đã chơi tr
 		C.mo.mon = K().mon.keys(); C.mo.thu = K().thu.keys()
 static func het(C) -> bool: return C.dat.get("mo-het", false)
 static func duoc(C, ma: String) -> bool:   # món này mang theo từ đầu được chưa (món chưa mở thì cũng chưa ra trong thẻ)
+	if NhanVat.nhieu and NhanVat.mon_rieng(C, ma): return true   # món khởi đầu của người đã mở
 	if het(C) or ma in K().dau or ma in C.mo.mon: return true
 	if K().mon.has(ma): return false
 	for d in C.so_tay.dang: if SL.so.dang_cuoi.has(d) and SL.so.dang_cuoi[d].phap_bao == ma: return true
@@ -24,7 +25,7 @@ static func tuy_vao(C, _cap: int) -> Dictionary:   # tùy chọn cho ván sắp 
 	_gop_van_do(C); C.mo.moi = []
 	if not C.da_choi: return {"dau": true, "mon": "tan-suong-kiem", "khoa": K().mon.keys().filter(func(m): return not duoc(C, m)), "luat": ""}
 	var ma: String = C.mo.chon if duoc(C, C.mo.chon) else "tan-suong-kiem"
-	return {"mon": ma, "khoa": K().mon.keys().filter(func(m): return not duoc(C, m)), "thu": MvThu.K().kieu.keys().filter(func(m): return m in MvThu.K().ban_dau or m in C.mo.thu or het(C)), "dem_cu": C.mo.dem}
+	return {"nguoi": MvNguoi.chon(C), "mon": ma, "khoa": K().mon.keys().filter(func(m): return not duoc(C, m)), "thu": MvThu.K().kieu.keys().filter(func(m): return m in MvThu.K().ban_dau or m in C.mo.thu or het(C)), "dem_cu": C.mo.dem}
 static func _viec(v: Van) -> Dictionary: return {"ne": v.mv.ne.dem, "linh-thach": v.da_tong, "hang": v.canh_gioi, "boss": v.mv.dem_.get("boss", 0), "tinh-anh": v.mv.dem_.get("tinh-anh", 0), "thu-thach": v.mv.dem_.get("thu-thach", 0)}
 static func _con(v: Van) -> Dictionary:   # việc của ván này chưa cộng vào sổ (thắng rồi ở lại chơi tiếp thì chỉ cộng phần làm thêm)
 	var w := _viec(v); var c = v.mv.tuy.get("da-chot")
@@ -59,7 +60,7 @@ static func dang_hoa(C, dang: String) -> void:   # vừa hóa dạng cuối lầ
 	C.mo.moi.append(ma)
 static func chot(C) -> void:   # ván xong hoặc bỏ dở: cộng việc đã làm, thua cũng tính
 	if C.v == null or C.may != null or C.mo.is_empty(): return
-	xem(C); C.mo.viec = _gop(C.mo.viec, _con(C.v)); C.v.mv.tuy["da-chot"] = _viec(C.v); C.mo.dem = C.v.S.lich_quai.get("dem", ""); C.luu()
+	xem(C); C.mo.viec = _gop(C.mo.viec, _con(C.v)); C.v.mv.tuy["da-chot"] = _viec(C.v); C.mo.dem = C.v.S.lich_quai.get("dem", ""); MvNguoi.ghi_hang(C, C.v.mv.tuy.get("nguoi", MvNguoi.SO.ds[0]), C.v.canh_gioi); C.luu()
 static func ke(C) -> Dictionary:   # món gần mở nhất, để màn kết quả gợi
 	var r := {}; var tot := -1.0
 	for ma in ds():
@@ -68,6 +69,7 @@ static func ke(C) -> Dictionary:   # món gần mở nhất, để màn kết qu
 		if u > tot: tot = u; r = d; r["ma"] = ma
 	return r
 static func dong_ket_qua(C) -> Array:   # một dòng ở màn kết quả: vừa mở gì, hoặc sắp mở gì
+	if NhanVat.nhieu and not C.mo.get("nguoi_moi", []).is_empty(): return NhanVat.dong_ket_qua(C)
 	var ds_: Array = C.mo.get("moi", []).map(func(m): return SL.ten("phap-bao", m))
 	if not ds_.is_empty(): return [SL.chu("mo.vua-mo", {"ten": ", ".join(ds_.slice(0, 2)) + ("" if ds_.size() < 3 else " " + SL.chu("mo.va-nua", {"so": ds_.size() - 2}))}), GiaoDien.SANG]
 	var d := ke(C)

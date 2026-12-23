@@ -10,8 +10,9 @@ Game sinh tồn giữa bầy đông, chủ đề tu tiên, hình pixel, chơi tr
 
 ## Game này là gì
 
-Bạn là Thủ Kiếp Nhân, kẻ gác bãi hoang nơi sét trời rơi xuống. Bạn chỉ lo chạy và chọn, pháp bảo tự đánh. Hạ yêu tà thì nhặt linh khí, lên cấp thì chọn một thẻ, ghép đúng cặp thì pháp bảo hóa dạng cuối. Mỗi ván khoảng mười phút, cuối ván là trận với Kiếp Linh.
+Bạn là Thủ Kiếp Nhân, kẻ gác bãi hoang nơi sét trời rơi xuống, hoặc Đan Nương, người giữ lò thuốc ở đó. Bạn chỉ lo chạy và chọn, pháp bảo tự đánh. Hạ yêu tà thì nhặt linh khí, lên cấp thì chọn một thẻ, ghép đúng cặp thì pháp bảo hóa dạng cuối. Mỗi ván khoảng mười phút, cuối ván là trận với Kiếp Linh.
 
+- **Hai nhân vật**, mỗi người một chiêu riêng. Thủ Kiếp Nhân hạ yêu tà cho viên châu nạp đầy rồi bước vào trong, lúc đó không ai chạm được vào người. Đan Nương nhặt linh dược cho lò đủ lửa rồi úp lò xuống, hút cả bầy vào và nổ tung.
 - **Chín pháp bảo**, mỗi món hóa được ba dạng cuối, tổng cộng 27 dạng, dạng nào cũng có cách đánh riêng.
 - **Tám công pháp** để ghép với pháp bảo.
 - **Bốn thần binh**, ghép từ hai pháp bảo đã hóa dạng cuối.
@@ -21,6 +22,7 @@ Bạn là Thủ Kiếp Nhân, kẻ gác bãi hoang nơi sét trời rơi xuống
 |---|---|
 | ![Màn chính](anh/man-chinh.png) | ![Chọn thẻ lúc lên cấp](anh/chon-the.png) |
 | ![Giữa bầy đông](anh/tran-dong.png) | ![Cách chơi](anh/cach-choi.png) |
+| ![Chọn nhân vật](anh/chon-nhan-vat.png) | ![Đan Nương khai lò](anh/khai-lo.png) |
 
 ## Game được làm thế nào
 
@@ -55,7 +57,7 @@ Rồi mở `http://localhost:8000`.
 | Việc | Bàn phím | Tay cầm | Điện thoại |
 |---|---|---|---|
 | Chạy | WASD, mũi tên, hoặc giữ chuột | cần trái | kéo ngón tay |
-| Bước vào châu, lúc châu đầy | Space | A | nút tròn |
+| Chiêu riêng: bước vào châu, hoặc khai lò | Space | A | nút tròn |
 | Lên hạng, lúc nút sét sáng | E | X | nút sét |
 | Chọn thẻ | 1, 2, 3 hoặc bấm chuột | A | chạm |
 | Tạm dừng | Esc hoặc P | Start | nút tạm dừng |
@@ -67,7 +69,7 @@ Rồi mở `http://localhost:8000`.
 | `ma/` | mã của game. Bắt đầu đọc từ `chinh.gd` (màn và điều khiển), `van.gd` (luật của một ván), `the_gioi.gd` (vẽ trận) |
 | `cam_giac/` | khựng, rung, ánh sáng, các cảnh lớn |
 | `do-bong/` | shader |
-| `so/` | số liệu và chữ. Chỉnh sức mạnh ở `so-lieu.json`, sửa câu chữ ở `chu.json` |
+| `so/` | số liệu và chữ. Chỉnh sức mạnh ở `so-lieu.json`, sửa câu chữ ở `chu.json` và `chu-nhan-vat.json`, nhân vật ở `nhan-vat.json` |
 | `hinh/`, `hinh-rieng/` | hình |
 | `tieng/` | tiếng và nhạc |
 | `phong/` | hai phông chữ, kèm giấy phép |
@@ -93,7 +95,7 @@ godot --headless --path . res://thu/may_choi.tscn -- so_van=2 kieu=kha cap=1 hat
 | Phần | Giấy phép | Kinh doanh |
 |---|---|---|
 | Mã (`ma/`, `cam_giac/`, `do-bong/`, `thu/`, `cong-cu/`, `trang-web/`) và số liệu | [PolyForm Noncommercial 1.0.0](LICENSE) | không được |
-| Hình, tiếng, nhạc, chữ và cốt truyện (`hinh/`, `hinh-rieng/`, `tieng/`, `anh/`, `so/chu.json`) | [CC BY-NC 4.0](LICENSE-HINH-TIENG-CHU.txt) | không được |
+| Hình, tiếng, nhạc, chữ và cốt truyện (`hinh/`, `hinh-rieng/`, `tieng/`, `anh/`, `so/chu.json`, `so/chu-nhan-vat.json`) | [CC BY-NC 4.0](LICENSE-HINH-TIENG-CHU.txt) | không được |
 | Phông Grenze và Be Vietnam Pro (`phong/`) | SIL Open Font License 1.1, theo tác giả của phông | theo giấy phép của phông |
 
 Chia sẻ lại thì giữ các tệp giấy phép và ghi nguồn. Chi tiết ở [GIAY-PHEP.md](GIAY-PHEP.md). Bảng này chỉ tóm tắt, bản tiếng Anh trong các tệp giấy phép mới có hiệu lực.

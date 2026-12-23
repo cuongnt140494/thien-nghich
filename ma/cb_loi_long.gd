@@ -3,6 +3,7 @@ extends RefCounted
 # tới cuối đường ngoặt lên, giũ một cái: chuỗi nổ tung, từng con văng ra theo làn sóng chạy từ đầu xuống đuôi.
 # Đòn thường: rồng con tự tìm bầy, uốn thân bay qua, con nào bị húc thì dạt sang bên.
 const MA := "loi-long-tien"
+const GOM := true   # vẽ qua lô chung của chieu_b.gd: không gọi thẳng ci.draw_*
 const SO := {"sat_thuong": 46, "hoi": 2.4, "toc_do_bay": 440, "song": 1.8, "dai": 170, "ban_kinh": 44, "trung_lai": 0.45, "dat_sang": 46, "tam": 400,
 	"nhip_lon": {"dat": "nguoi", "tich": {"day": 20, "tu_day": 2.2, "trung": 0.16}, "toi_thieu": 5, "thay_don": 2.3, "ban_kinh": 230, "sat_thuong": 192, "no": 0.6, "nua_rong": 34, "chuoi": 10, "dat_ra": 0.8, "van": 0.7, "moc": {"buong": 0.6, "giu": 0.86}}}
 const CACH := 36.0        # px giữa hai điểm trong THAN
@@ -142,12 +143,17 @@ static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:
 			for l: String in o.lop: tg.them("net-but", x, y, NetBut.dai(ma), {"giu": 0.0, "d": o, "lop_": l, "tam": t, "trai": e.trai, "cao_": 0.0, "lop": 0 if l == "dat" else 1, "chan": {"tren": B[0][1], "truoc": B[1][1], "sau": B[2][1]}.get(l, 0)})
 		"toe":   # chỗ rồng xuyên qua: vài tia sét gãy ngắn
 			for i in int(e.n): tg.them("cb", x, y, 0.16 + 0.08 * randf(), {"ma": MA, "viec": "tia", "lop": 2, "cao": e.cao, "goc": randf() * TAU, "dai": randf_range(12, 30), "so": randi() % 99, "tre": 0.03 * i * randf()})
+static func _soi(ci: CanvasItem, p: PackedVector2Array, day: float, m: Color) -> void:   # thay cho draw_polyline: một dải tam giác, gom chung lượt với mọi sợi khác
+	var n := p.size(); var q := PackedVector2Array(); q.resize(n * 2); var ix := PackedInt32Array(); ix.resize((n - 1) * 6)
+	for i in n: var h := (p[mini(i + 1, n - 1)] - p[maxi(i - 1, 0)]).normalized().orthogonal() * day * 0.5; q[i * 2] = p[i] + h; q[i * 2 + 1] = p[i] - h
+	for i in n - 1: var a := i * 2; var e := i * 6; ix[e] = a; ix[e + 1] = a + 1; ix[e + 2] = a + 2; ix[e + 3] = a + 1; ix[e + 4] = a + 3; ix[e + 5] = a + 2
+	ChieuB.dg(ci, ix, q, PackedColorArray([m]))
 static func ve_hu(_tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float, k: float, cm: float) -> void:
 	match o.viec:
 		"tia":
 			var p := PackedVector2Array(); var h := Vector2.from_angle(o.goc); var a := Vector2(x, y - o.cao)
 			for i in 6: var u := i / 5.0; p.append((a + h * o.dai * (0.25 + u * (0.6 + 0.5 * k)) + h.orthogonal() * 5.0 * sin(o.so * 1.7 + i * 2.3) * (1.0 if i > 0 else 0.0)).round())
-			ci.draw_polyline(p, Color(0.08, 0.16, 0.29, cm + 1.0), 3.0); ci.draw_polyline(p, Color("f4fcff" if k < 0.22 else ("7cc8f8" if k < 0.65 else "1f5fc4"), cm + 1.0), 1.0)
+			_soi(ci, p, 3.0, Color(0.08, 0.16, 0.29, cm + 1.0)); _soi(ci, p, 1.0, Color("f4fcff" if k < 0.22 else ("7cc8f8" if k < 0.65 else "1f5fc4"), cm + 1.0))
 static func ve_dan(tg: TheGioi, ci: CanvasItem, b: Dictionary) -> void:   # rồng con: đốt thân ghép theo đường vừa bay, viền tối vẽ trước cho cả thân liền một dải
 	var d: PackedVector2Array = b.duong; var n := d.size()
 	if n < 2 or not NetBut.co(MA + "_than"): return
@@ -168,7 +174,7 @@ static func ve_dan(tg: TheGioi, ci: CanvasItem, b: Dictionary) -> void:   # rồ
 			var u := (n - 1 - i) / float(n); var hh := (ps[mini(i + 1, n - 1)] - ps[i - 1]).normalized(); var len_ := hh.orthogonal() * (1.0 if hh.x >= 0 else -1.0); day = 7.0 * pow(1.0 - u, 0.6)
 			var co_ := (i / 3 * 7 + nh * 3) % 5 != 0 and i < n - 3
 			if co_: doan.append((ps[i] + len_ * (day + (1.0 if (i + nh) % 2 else -0.6))).round())
-			if (not co_ or i == n - 1) and doan.size() > 1: ci.draw_polyline(doan, Color("1f5fc4", mo - 0.35), 3.0); ci.draw_polyline(doan, Color("7cc8f8" if (i + nh) % 4 else "f4fcff", mo), 1.0)
+			if (not co_ or i == n - 1) and doan.size() > 1: _soi(ci, doan, 3.0, Color("1f5fc4", mo - 0.35)); _soi(ci, doan, 1.0, Color("7cc8f8" if (i + nh) % 4 else "f4fcff", mo))
 			if not co_: doan = PackedVector2Array()
 	var h := ps[n - 1] - ps[maxi(0, n - 3)]; var ha := 16 if fmod(b.tuoi, 0.62) < 0.3 else 0
 	NetBut.ve_khung(ci, MA + "_dau", "tren", (ha + TheGioi.h16(h.x, h.y)) / 25.0 + 0.002, roundf(ps[n - 1].x), roundf(ps[n - 1].y), Color(1, 1, 1, che.call(ps[n - 1], 40.0)))

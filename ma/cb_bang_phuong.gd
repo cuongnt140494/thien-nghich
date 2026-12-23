@@ -3,7 +3,7 @@ extends RefCounted
 # Tích: lông vũ băng cắm trên đất, đủ 8. Phượng nhỏ bay qua để lại lông; máu người càng thấp lông mọc càng nhanh.
 const MA := "bang-phuong-giang-the"
 const SO := {"sat_thuong": 32.0, "hoi": 2.7, "song": 1.75, "tam": 340, "toc_do_bay": 250, "ban_kinh": 38, "dong_bang": 0.42,
-	"nhip_lon": {"dat": "dong", "tich": {"day": 8, "tu_day": 0.34, "mau_thap": 2.2, "trung": 0, "giet": 0.05}, "toi_thieu": 5, "thay_don": 2.6, "ban_kinh": 165, "sat_thuong": 270, "no": 1.50, "tam": 250, "le": 132, "tuong": 34, "nua_canh": 88, "moc": {"bay": 0.16, "quat": 1.50, "het": 2.22}}}
+	"nhip_lon": {"dat": "dong", "tich": {"day": 8, "tu_day": 0.34, "mau_thap": 2.2, "trung": 0, "giet": 0.05}, "toi_thieu": 5, "thay_don": 2.6, "ban_kinh": 165, "sat_thuong": 180, "no": 1.50, "tam": 250, "le": 132, "tuong": 56, "nua_canh": 138, "moc": {"bay": 0.16, "quat": 1.50, "het": 2.22}}}
 const BANG := Color(0.41, 0.79, 1.08)   # nhuộm tượng băng
 # x của thân phượng theo giây (lượt đi, từ phía xa về phía người)
 const DI := [[0.0, 232.0], [0.16, 168.0], [0.32, 78.0], [0.46, -8.0], [0.58, -72.0], [0.69, -112.0]]
@@ -57,6 +57,12 @@ static func _truot(v: Van, b: Dictionary, dt: float) -> void:   # quân cờ tr�
 			var t0 := _luc(VE, clampf((o.x - b.g.x) * s, -78.0, 258.0), false)
 			if tt >= t0 and t0 >= 0: o.qua = true; var u := fposmod(o.k * 0.618, 1.0); o.vx = s * (430.0 + 210.0 * u); o.vy = (o.y - b.g.y) * 0.55 + (fposmod(o.k * 0.382, 1.0) - 0.5) * 150.0; o["t0"] = b.tuoi
 		if o.qua: o.x += o.vx * dt; o.y += o.vy * dt; var f := exp(-1.9 * dt); o.vx *= f; o.vy *= f
+	var va: Dictionary = b.get_or_add("va", {})
+	if v.nhip_chan % 3 == 0 and va.size() < 60: for o: Dictionary in ds:   # tượng trượt húc cả con chưa đông cứng trên đường: hất nhẹ, đau bằng gần nửa
+		if not o.qua or absf(o.vx) < 110.0: continue
+		for q in v.quanh(o.x, o.y, o.r + 9.0):
+			if va.has(q.id) or b.T.has(q.id): continue
+			va[q.id] = true; v.gay_lon(q, b.K.sat * 0.45, MA, 0, Vector2(o.x - s * 20, o.y), b.K.cm, Vector2(s, 0), {"kieu": "hat", "lau": 0.36, "cao": 15, "xa": 46})
 	for i in ds.size():
 		var a: Dictionary = ds[i]
 		if not a.qua: continue

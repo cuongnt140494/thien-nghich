@@ -57,7 +57,7 @@ static func _an_duoc(e: Quai) -> bool: return e.bac == "" and not e.pu and not e
 static func bay(v: Van, b: Dictionary, dt: float) -> bool:
 	var K: Dictionary = b.D; var p := Vector2(b.x, b.y)
 	if b.an.size() >= 3 or b.t <= 0:   # con vừa nuốt chui hẳn vào rồi mới vỡ
-		if v.t >= b.an_t + 0.2: _vo(v, b); return false
+		if v.t >= b.an_t + 0.3: _vo(v, b); return false
 		return true
 	var q: Quai = b.q
 	if q == null or q.chet or q.pu or v.nhip_chan % 8 == 0:   # tìm con gần nhất nuốt được, ưu tiên phía trước mặt

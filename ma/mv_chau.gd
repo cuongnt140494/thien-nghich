@@ -12,9 +12,11 @@ static func vao(C) -> void:
 	C.gd.man = "chau"; C.gd.chon = ""; xem_ = ""; bay = {}; vanh = []; C.gd.nut_ds.clear()
 	C.gd.cap_kiep = clampi(C.gd.cap_kiep, 1, C.mo_kiep)   # màn chọn độ khó cho xem cả cấp chưa mở
 	if not MvMo.duoc(C, C.mo.chon): C.mo.chon = "tan-suong-kiem"
-static func dong(gd: GiaoDien) -> bool: return gd.man == "chau" and not bay.is_empty()
+	MvNguoi.vao(C)
+static func dong(gd: GiaoDien) -> bool: return gd.man == "chau" and not bay.is_empty() or MvNguoi.dong(gd)
 static var dem_xem := 0.0
 static func nhip(gd: GiaoDien, dt: float) -> void:
+	MvNguoi.nhip(gd, dt)
 	if gd.man == "tran" and gd.C.v:
 		dem_xem += dt
 		if dem_xem > 1.0: dem_xem = 0.0; if gd.C.v.trang_thai == "choi": MvMo.xem(gd.C)
@@ -37,6 +39,7 @@ static func _cho(gd: GiaoDien, i: int, n: int) -> Vector2:   # chỗ của món 
 		var a := lerpf(PI * 0.86, PI * 2.14, u); return c + Vector2(cos(a) * minf(gd.W * 0.385, 210), sin(a) * minf(gd.H * 0.27, 200) - 30)
 	var b := lerpf(PI * 0.94, PI * 2.06, u); return c + Vector2(cos(b) * minf(gd.W * 0.40, 370), sin(b) * minf(gd.H * 0.30, 170) + 14)
 static func bam(C, id: String) -> void:
+	if MvNguoi.bam(C, id): return   # phần chọn người (ma/mv_nguoi.gd)
 	match id:
 		"chau-vao": C.mo.moi = []; Tieng.phat("giao-dien/vao-tran"); C.vao_van(C.gd.cap_kiep); return
 		"chau-kiep": C.gd.man = "chon-kiep"; C.gd.chon = ""; Tieng.phat("giao-dien/bam"); return
@@ -61,7 +64,7 @@ static func _n(i: int) -> float: return fposmod(sin(i * 127.1 + 311.7) * 43758.5
 static func _canh(gd: GiaoDien, o: Vector2) -> void:   # o: giữa đảo. Nền, dòng chữ sau lớp kính, bóng dưới nước, đảo, hoa rơi, giọt mực đi lên
 	var t := gd.t; var nen := _tam("nen"); var bong := _tam("bong"); var dao := _tam("dao"); var chu_ := _tam("chu")
 	gd.draw_rect(Rect2(0, 0, gd.W, gd.H), Color("05050f"))
-	if nen: gd.draw_texture(nen, Vector2(o.x + 19 - 480, o.y - 398))
+	if nen: gd.draw_texture(nen, Vector2(clampf(o.x + 19 - 480, minf(0, gd.W - 960), maxf(0, gd.W - 960)), o.y - 398))
 	if chu_:   # nhìn từ trong ra: dòng chưa có dấu chấm trôi ngoài kính, chữ lật ngược, đứt từng quãng
 		var dai := 1040.0
 		for k in 44:
@@ -92,6 +95,7 @@ static func _canh(gd: GiaoDien, o: Vector2) -> void:   # o: giữa đảo. Nền
 	else: gd.draw_rect(Rect2(nm.x - 1, nm.y - roundf(v * 60), 2, roundf(v * 60)), Color("7486a8"))
 	if v < 0.4: gd.draw_set_transform(nm.round(), 0, Vector2(1, 0.26)); gd.draw_arc(Vector2.ZERO, 22 * (1 - v / 0.4) + 2, 0, TAU, 20, Color("7486a8", 0.8 * (1 - v / 0.4)), 1.5); gd.draw_set_transform(Vector2.ZERO)
 static func ve(gd: GiaoDien) -> void:
+	if MvNguoi.dang(gd): MvNguoi.ve(gd); return
 	var C = gd.C; var c := _giua(gd); var doc := _doc(gd); var thap := gd.H < 400 and not doc
 	var ds := MvMo.ds(); var chon: String = C.mo.chon if MvMo.duoc(C, C.mo.chon) else "tan-suong-kiem"
 	if vanh.size() != ds.size() - 1 or chon in vanh or not vanh.all(func(m): return m in ds): vanh = ds.filter(func(m): return m != chon)

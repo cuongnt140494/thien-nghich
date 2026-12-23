@@ -14,11 +14,12 @@ const TAN := ["fff0c0", "e8b45c", "a2583c", "3d3440"]
 static func danh(v: Van, w: Dictionary, dt: float, c: Dictionary, D: Dictionary, g: Vector2, hs: float) -> void:
 	var s: Dictionary = w.s
 	if hs == 1.0: _troi(v, w, dt)
-	s["tu"] = s.get("tu", 0.6) + dt * c.toc
+	var dau := not s.has("tu"); s["tu"] = s.get("tu", float(D.tu_sinh)) + dt * c.toc      # có quái là thả ngọn đầu ngay, khỏi chờ
 	if s.tu < float(D.tu_sinh) or w.t > 0.4: return      # cú lớn đang diễn thì không thắp thêm đèn, để khoảng lặng không bị chen
 	if v.gan_nhat(g.x, g.y, D.tam) == null: s.tu = D.tu_sinh; return
 	s.tu = 0.0; var a := v.R.randf() * TAU
 	tha(v, c, D, g.x + cos(a) * 26, g.y + sin(a) * 26, a, hs)
+	if dau and not v.dan.is_empty() and v.dan[-1].kieu == "dang": v.dan[-1].nghi = 0.12      # ngọn đầu tìm quái ngay
 static func tha(v: Van, c: Dictionary, D: Dictionary, x: float, y: float, a: float, hs := 1.0) -> void:
 	var n := 0
 	for b in v.dan: if b.kieu == "dang": n += 1
@@ -40,7 +41,7 @@ static func bay(v: Van, b: Dictionary, dt: float) -> bool:
 		if q == null: q = v.gan_nhat(b.x, b.y, b.tam, bo)
 		b.nham = 0.0
 	b.q = q
-	var muon := 50.0; var cao := 62.0 + 7.0 * sin(b.tuoi * 2.1 + b.k)
+	var muon := 50.0; var cao := 74.0 + 7.0 * sin(b.tuoi * 2.1 + b.k)
 	if q:
 		b.nham += dt; var h := Vector2(q.x - b.x, q.y - b.y); var xa := h.length(); var lech := absf(angle_difference(b.a, h.angle()))
 		b.a = rotate_toward(b.a, h.angle(), (1.7 + 6.0 * b.nham * b.nham) * dt)      # lượn cong lúc đầu, càng gần càng quyết

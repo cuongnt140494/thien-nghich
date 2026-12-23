@@ -112,6 +112,7 @@ static func _tay(v: Van, q: Quai, o: Dictionary) -> void:   # nằm trong tay qu
 		q.x = lerpf(o.hx, d.x, u); q.y = lerpf(o.hy, d.y, u); q.z = lerpf(o.hz, 0.0, u * u) + 30 * 4 * u * (1 - u)
 	q.px = q.x; q.py = q.y
 static func _nuot(q: Quai, o: Dictionary) -> void:   # đặt thẳng chỗ đứng mỗi bước, bầy chen nhau không đẩy lệch được. Con ở phía trước vòng dần ra sau, để con mắt không bị bầy che
+	if o.da.has("duong"): o.da.duong.call(q, o); return   # chiêu tự viết đường vào (Khai Lò)
 	var da: Dictionary = o.da; var T: float = da.tu + o.t; var p := Vector2(o.x0 - o.gx, o.y0 - o.gy); var d := p.length(); var a := p.angle(); var so := fposmod(o.so * 0.618, 1.0)
 	var vanh := minf(d, 34 + 44 * so); var u := clampf(o.t / ((da.co - da.tu) * lerpf(0.5, 1.0, minf(1.0, d / da.r))), 0.0, 1.0); var e := u * u * (1.5 - 0.5 * u)   # gần thì tới trước, càng tới gần càng lao nhanh
 	var w := clampf((T - da.co - 0.05 * so) / (da.lang - da.co - 0.05), 0.0, 1.0); var l := lerpf(d, vanh, e) * (1 - w * w); a += 1.0 * e + 3.4 * w * w

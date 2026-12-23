@@ -1,0 +1,203 @@
+{
+ "doc": "Bảng nhân vật, dùng chung cho màn chọn người (ma/mv_nguoi.gd) và trong trận (ma/nhan_vat.gd). bat: công tắc cả phần này. ds: thứ tự bày ra, người đầu luôn là thu-kiep-nhan. Ở mỗi người: co, dau, chieu, hinh, mo là của màn chọn; mọi thứ trong trận nằm ở tran. Số riêng để trong tran.so, đừng sửa so-lieu.json.",
+ "bat": true,
+ "ds": [
+  "thu-kiep-nhan",
+  "thu-lo"
+ ],
+ "thu-kiep-nhan": {
+  "co": true,
+  "dau": "tan-suong-kiem",
+  "chieu": "luot-kiem_san-sang",
+  "hinh": "kq-thang_%s_6-khung",
+  "tran": {
+   "chieu": "luot",
+   "loi": "",
+   "so": {},
+   "hinh": {
+    "luyen-khi": "luyen-khi",
+    "truc-co": "truc-co",
+    "ket-dan": "ket-dan",
+    "nguyen-anh": "nguyen-anh",
+    "hoa-than": "hoa-than"
+   },
+   "menu": "menu_nhan-vat",
+   "guc": "kq-guc_%s_4-khung"
+  }
+ },
+ "thu-lo": {
+  "co": true,
+  "dau": "co-dang-hoa",
+  "chieu": "tl-1_nut",
+  "hinh": "thu-lo_lon-thang_%s_6-khung",
+  "mo": [],
+  "tran": {
+   "loi": "thu-lo",
+   "chieu": "khai-lo",
+   "hinh": {
+    "luyen-khi": "tl-1",
+    "truc-co": "tl-2",
+    "ket-dan": "tl-3",
+    "nguyen-anh": "tl-4",
+    "hoa-than": "tl-5"
+   },
+   "nut": {
+    "san": "tl-1_nut",
+    "hoi": "tl-1_nut",
+    "vien": "tl-1_nut-vien"
+   },
+   "muon": [],
+   "nhip": {
+    "chay": {
+     "px": 7
+    },
+    "dung-tho": {
+     "fps": 7
+    },
+    "ngu-kiem": {
+     "fps": 9
+    }
+   },
+   "so": {
+    "nhan_vat": {
+     "chi_so": {
+      "mau": 85
+     },
+     "luot": {
+      "hoi": 6
+     }
+    },
+    "canh_gioi": {
+     "2": {
+      "kha_nang": {
+       "so_lan_luot": 1
+      }
+     }
+    }
+   },
+   "so_loi": {
+    "day": 5,
+    "ti_le": [
+     1.0,
+     0.85,
+     0.66,
+     0.52,
+     0.42,
+     0.32,
+     0.26,
+     0.21,
+     0.18,
+     0.16,
+     0.15
+    ],
+    "tinh_anh": 5,
+    "boss": 8,
+    "tran": 36,
+    "song": 14,
+    "nhat": 46,
+    "bay": 0.42,
+    "dan_hoi": 7,
+    "dan_bay": 0.55,
+    "dan_song": 16,
+    "nhat_dan": 44,
+    "day_them": 3,
+    "day_max": 26
+   },
+   "so_chieu": {
+    "tam": 300,
+    "giang": 0.45,
+    "hut": 0.62,
+    "nap": 1.15,
+    "no": 1.75,
+    "ve": 2.45,
+    "lau": 2.8,
+    "cham_dau": 0.4,
+    "ne_sat": 1.5,
+    "r_giang": 105,
+    "r_hut": 330,
+    "r_no": 260,
+    "toi_da": 90,
+    "mieng": 104,
+    "roi": 210,
+    "phun": 165,
+    "xac": 18,
+    "sat_giang": 6,
+    "sat_no": 27,
+    "ngoai": 0.6,
+    "he_tinh_anh": 1.6,
+    "tran_tinh_anh": 0.6,
+    "tran_boss": [
+     0.04,
+     0.34
+    ],
+    "tran_hoa_than": 0.45,
+    "giay": 6.0,
+    "keo_tinh_anh": 130,
+    "keo_boss": 26,
+    "dan": [
+     3,
+     5
+    ],
+    "moi_dan": 14
+   },
+   "chu": {
+    "canh-gioi.luyen-khi.the": "nhan-vat.thu-lo.canh-gioi.luyen-khi.the",
+    "canh-gioi.luyen-khi.mo-ta": "nhan-vat.thu-lo.canh-gioi.luyen-khi.mo-ta",
+    "canh-gioi.luyen-khi.loi": "nhan-vat.thu-lo.canh-gioi.luyen-khi.loi",
+    "canh-gioi.truc-co.loi": "nhan-vat.thu-lo.canh-gioi.truc-co.loi",
+    "canh-gioi.ket-dan.loi": "nhan-vat.thu-lo.canh-gioi.ket-dan.loi",
+    "canh-gioi.nguyen-anh.loi": "nhan-vat.thu-lo.canh-gioi.nguyen-anh.loi",
+    "canh-gioi.hoa-than.the": "nhan-vat.thu-lo.canh-gioi.hoa-than.the",
+    "canh-gioi.hoa-than.mo-ta": "nhan-vat.thu-lo.canh-gioi.hoa-than.mo-ta",
+    "canh-gioi.hoa-than.loi": "nhan-vat.thu-lo.canh-gioi.hoa-than.loi",
+    "chieu.ten": "nhan-vat.thu-lo.chieu",
+    "chieu.ngan": "nhan-vat.thu-lo.chieu.ngan",
+    "chieu.mo-ta": "nhan-vat.thu-lo.chieu.mo-ta",
+    "chieu.khi-nao": "nhan-vat.thu-lo.chieu.khi-nao",
+    "chieu.chuyen": "nhan-vat.thu-lo.chuyen",
+    "huong-dan.chieu.1": "nhan-vat.thu-lo.huong-dan.1",
+    "huong-dan.luot.may-tinh": "nhan-vat.thu-lo.huong-dan.2.may-tinh",
+    "huong-dan.luot.dien-thoai": "nhan-vat.thu-lo.huong-dan.2.dien-thoai",
+    "huong-dan.chieu.2.may-tinh": "nhan-vat.thu-lo.huong-dan.2.may-tinh",
+    "huong-dan.chieu.2.dien-thoai": "nhan-vat.thu-lo.huong-dan.2.dien-thoai",
+    "vao-chau.day": "nhan-vat.thu-lo.lo.day",
+    "vao-chau.chua": "nhan-vat.thu-lo.lo.chua",
+    "vao-chau.khoa": "nhan-vat.thu-lo.lo.khoa",
+    "thong-bao.song-lai.nguyen-anh": "nhan-vat.thu-lo.canh-gioi.nguyen-anh.song-lai",
+    "ket-qua.thua.loi.1": "nhan-vat.thu-lo.thua.4",
+    "ket-qua.thua.loi.2": "nhan-vat.thu-lo.thua.1",
+    "quai.ta-tu.chuyen": "nhan-vat.thu-lo.ta-tu.chuyen",
+    "quai.kiep-linh.chuyen": "nhan-vat.thu-lo.kiep-linh.chuyen",
+    "cong-phap.ngu-hanh-quyet.chuyen": "nhan-vat.thu-lo.ngu-hanh.chuyen",
+    "cot-loi.chau.ten": "nhan-vat.thu-lo.lo.ten",
+    "cot-loi.chau.ngan": "nhan-vat.thu-lo.lo.ngan",
+    "cot-loi.chau.mo-ta": "nhan-vat.thu-lo.lo.mo-ta",
+    "cot-loi.chau.chuyen": "nhan-vat.thu-lo.chuyen",
+    "cot-loi.chau.khi-nao": "nhan-vat.thu-lo.chieu.khi-nao",
+    "ket-qua.thua.loi.5": "nhan-vat.thu-lo.thua.2",
+    "ket-qua.thua.loi.6": "nhan-vat.thu-lo.thua.3",
+    "ket-qua.thang-cuoi.loi": "nhan-vat.thu-lo.thang-cuoi",
+    "loi-choi.anh.mo-ta": "nhan-vat.thu-lo.loi-choi.anh.mo-ta",
+    "loi-choi.anh.hai": "nhan-vat.thu-lo.loi-choi.anh.muc",
+    "loi-choi.anh.ba": "nhan-vat.thu-lo.loi-choi.anh.muc",
+    "nang.hoi-luot": "nhan-vat.thu-lo.nang.hoi-luot",
+    "nang.thua-the": "nhan-vat.thu-lo.nang.thua-the",
+    "ne-sat.lan-dau": "nhan-vat.thu-lo.ne-sat",
+    "meo.8": "nhan-vat.thu-lo.meo.8",
+    "cong-phap.phu-van-bo.mo-ta": "nhan-vat.thu-lo.phu-van-bo.mo-ta",
+    "dang-cuoi.luu-anh-dong-hanh.khi-nao": "nhan-vat.thu-lo.luu-anh.khi-nao",
+    "dang-cuoi.that-bo-doan-anh.khi-nao": "nhan-vat.thu-lo.that-bo.khi-nao",
+    "canh-gioi.truc-co.the": "nhan-vat.thu-lo.canh-gioi.truc-co.the",
+    "canh-gioi.truc-co.duoc": "nhan-vat.thu-lo.canh-gioi.truc-co.duoc",
+    "canh-gioi.truc-co.mo-ta": "nhan-vat.thu-lo.canh-gioi.truc-co.mo-ta",
+    "canh-gioi.ket-dan.the": "nhan-vat.thu-lo.canh-gioi.ket-dan.the",
+    "canh-gioi.ket-dan.duoc": "nhan-vat.thu-lo.canh-gioi.ket-dan.duoc",
+    "canh-gioi.ket-dan.mo-ta": "nhan-vat.thu-lo.canh-gioi.ket-dan.mo-ta",
+    "canh-gioi.nguyen-anh.mo-ta": "nhan-vat.thu-lo.canh-gioi.nguyen-anh.mo-ta",
+    "meo.12": "nhan-vat.thu-lo.meo.12"
+   },
+   "guc": "thu-lo_lon-guc_%s_4-khung",
+   "menu": "thu-lo_menu"
+  }
+ }
+}

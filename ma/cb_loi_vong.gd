@@ -183,7 +183,7 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 	match o.viec:
 		"luoi":   # sáu khung đầu bay từ tay người tới chỗ chụp: dời hình cho đường bay trong hình khớp với quãng thật
 			var i: float = o.t * 25.0; var a: Array = A0[o.so_ - 1]; var e1 := 1 - pow(1 - minf(1.0, i / 6.0), 1.6); var e2 := 1 - pow(1 - minf(1.0, floorf(i) / 6.0), 1.6); var b := -1.0 if o.trai else 1.0
-			NetBut.ve_khung(ci, o.m, o.l, o.t, round(x + (o.x0 + 16 * b - o.x) * (1 - e1) - a[0] * b * (1 - e2)), round(y + (o.y0 - o.y) * D * (1 - e1) - a[1] * D * (1 - e2)), Color(1, 1, 1, 1 + cm), o.trai)
+			NetBut.ve_khung(ci, o.m, o.l, o.t, round(x + (o.x0 + 16 * b - o.x) * (1 - e1) - a[0] * b * (1 - e2)), round(y + (o.y0 - o.y) * D * (1 - e1) - a[1] * D * (1 - e2)), Color(1.45, 1.42, 1.36, 1 + cm), o.trai)   # dây lưới sáng một nấc cho nổi trên lưng quái
 		"chi":   # chì bật khỏi cỏ, vút lên chụm lại trên đầu bầy, mỗi quả kéo một sợi sáng mảnh
 			var dich := Vector2(x, y - 190)
 			var dau := []; var ms := [Color(Color("0c081b"), 1 + cm), Color(Color("28648c"), 1 + cm), Color(Color("98dfe6"), 1 + cm)]

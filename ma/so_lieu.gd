@@ -25,6 +25,7 @@ func _init() -> void:
 	PhapBaoMoi.gop(so, chu_)   # số tạm của ba món mới
 	ChieuB.gop(so)
 	QuaiThem.gop(so, chu_, hinh); QuaiMoi.gop(so, chu_, hinh)   # số tạm, chữ tạm của Cổ Điêu
+	NhanVat.gop(so, chu_)   # bảng nhân vật và chữ của họ
 	ThanBinh.gop(so, chu_)
 	for m in so.dang_cuoi:   # nhịp lớn chưa có hình thì chưa đánh, tuyệt đối không dùng hình tạm
 		if not ThanBinh.la(m) and not m in ["kiem-ha", BongPhan.MA, NhatQuy.MA] and so.dang_cuoi[m].has("nhip_lon") and not hinh.has("%s_%s_nhip-lon" % [so.dang_cuoi[m].phap_bao, m]): so.dang_cuoi[m].erase("nhip_lon")

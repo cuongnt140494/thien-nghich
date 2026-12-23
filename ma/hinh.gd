@@ -96,9 +96,8 @@ func _hien_thay(ci: CanvasItem, t: Tam, k: int, h: int, x: float, y: float, m: C
 	var d := t.ma.get_slice("_", 0); var viec := t.ma.substr(d.length() + 1); var co := 1.0
 	var q: Tam = null
 	_giuc(_tep(t.ma) if t.con.is_empty() else "hinh/%s@%d.webp" % [t.ma, h])
-	if d in ["truc-co", "ket-dan", "nguyen-anh", "hoa-than"]:   # nguyên thần, tiểu nhân, cỏ dưới chân... là hình phụ: chưa về thì không vẽ
-		viec = {"ngu-kiem": "chay", "dot-pha": "dung-tho"}.get(viec, viec)
-		if SL.hinh.has("luyen-khi_" + viec): q = lay("luyen-khi_" + viec)
+	var ao := NhanVat.hinh_thay(d, viec)   # áo hạng đầu của chính người đó; nguyên thần, tiểu nhân, cỏ dưới chân... là hình phụ: chưa về thì không vẽ
+	if ao != "": q = lay(ao)
 	elif SL.so.quai.has(d) and viec != "chet": q = lay("xac-luyen_di"); co = 3.0 if SL.so.quai[d].hang == "boss" else 1.6
 	if q == null or q.cho or not q.con.is_empty(): return
 	k = k % q.cot; h = h % q.hang
@@ -173,7 +172,8 @@ func nap(ms: float, ranh := true) -> void:
 	if ranh and not de_danh.is_empty(): hang_doi.append_array(de_danh); de_danh.clear()
 	if not da_xep:
 		da_xep = true
-		hang_doi = SL.hinh.keys().filter(func(m): return not SL.hinh[m].has("tach") and not SL.hinh[m].has("cua") and (not m.contains("_nhip-lon") or m.contains("_don-goc_")) and not m.begins_with("chuyen") and not m.begins_with("kq-") and not CotLoiVe.la_than(m) and (not m.begins_with("phan-than_") or m == "phan-than_dat"))   # boss nạp riêng, trước khi ra vài giây
+		hang_doi = SL.hinh.keys().filter(func(m): return not SL.hinh[m].has("tach") and not SL.hinh[m].has("cua") and (not m.contains("_nhip-lon") or m.contains("_don-goc_")) and not m.begins_with("chuyen") and not m.begins_with("kq-") and not m.begins_with("nv-") and not CotLoiVe.la_than(m) and (not m.begins_with("phan-than_") or m == "phan-than_dat"))   # boss nạp riêng, trước khi ra vài giây
+		hang_doi = hang_doi.filter(NhanVat.nen_nap)   # chỉ nạp sẵn áo của người đang chọn
 		var uu := func(m: String) -> int:   # thứ hay gặp trước, boss và cảnh giới sau để sau
 			for i in UU.size():
 				for d in UU[i]: if m.begins_with(d): return i

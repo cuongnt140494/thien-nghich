@@ -73,6 +73,7 @@ func _ready() -> void:
 	var tm := ShaderMaterial.new(); tm.shader = load("res://do-bong/trai-man.gdshader"); anh_tran.material = tm; tm.set_shader_parameter("khung", sv_tran.get_texture()); tm.set_shader_parameter("giao_dien", sv_gd.get_texture()); tm.set_shader_parameter("khung_mo", sv_mo.get_texture()); anh_tran.visible = false
 	_dat_song(false)
 	doc_luu(); MvMo.nap(self); xet_van_do()
+	if NhanVat.nhieu: NhanVat.mo_game(self)
 	if cham: muc_i = 1
 	dat_muc()
 	get_viewport().size_changed.connect(dat_co)
@@ -161,7 +162,9 @@ func het_van() -> void:
 	var c: Dictionary = ky_luc.get(k, {"t": 0.0, "giet": 0, "thang": false})
 	ky_luc_moi = (v.thang and not c.thang) or (not c.thang and v.t > c.t + 0.5) or (v.thang == c.thang and v.giet > c.giet)
 	ky_luc[k] = {"t": maxf(c.t, v.t), "giet": maxi(c.giet, v.giet), "thang": c.thang or v.thang}
-	MvMo.chot(self); luu(); bo_van_do()
+	MvMo.chot(self)
+	if NhanVat.nhieu and may == null: NhanVat.xet_mo(self)   # thắng xong thì xem có ai đứng dậy
+	luu(); bo_van_do()
 func luu_van() -> void:   # trang bị đóng giữa ván thì lần sau vào tiếp được
 	luu_van_t = 0.0
 	if v == null or may or v.trang_thai == "het" or v.thang or v.mau <= 0 or v.t < 5: return
@@ -377,7 +380,7 @@ func _process(dt_that: float) -> void:
 	anh_tran.material.set_shader_parameter("bu", tg.n_that - tg.goc_that - (tg.n_that.round() - tg.goc_v - le_ve) if s != floorf(s) else tg.bu_nguoi(s))
 	anh_tran.material.set_shader_parameter("le", le_ve)
 	ThanBinh.ngam(tg); tg.muc_in = maxf(0.0, tg.muc_in - dt); anh_tran.material.set_shader_parameter("ngam", tg.ngam); anh_tran.material.set_shader_parameter("muc_in", 1.0 if tg.muc_in > 0.0 and not dat.giam and dat.chop > 0 else 0.0)
-	anh_tran.material.set_shader_parameter("o_nguoi", Vector4(tg.nmx() - tg.goc_v.x, tg.nmy() - tg.goc_v.y - 34, 90, 110))
+	anh_tran.material.set_shader_parameter("o_nguoi", Vector4(tg.nmx() - tg.goc_v.x, tg.nmy() - tg.goc_v.y - 34, NhanVat.nua_o(v, 0, 90.0), NhanVat.nua_o(v, 1, 110.0)))
 	if v.trang_thai == "choi" and not dung: Tieng.quanh_nguoi(v, dt)
 	Tieng.lap(Tieng.gio, "gio-bai", v.trang_thai == "choi" and not dung)
 	Tieng.lap(Tieng.tim, "nguoi-choi/mau-thap", v.trang_thai == "choi" and not dung and v.mau < v.cs.mau * 0.3)
@@ -619,6 +622,7 @@ func vao_van(cap: int, hat := -1) -> void:
 	if v and v.coi: v.coi.v = null   # Van và CotLoi giữ nhau, không gỡ thì ván cũ nằm lại trong bộ nhớ
 	v = Van.new({"hat": hat if hat >= 0 else randi() % 1000000, "cap_kiep": cap, "rong": tg.rong, "cao": tg.cao, "dien_thoai": cham, "mv": MvMo.tuy_vao(self, cap)})
 	gd.nut_ds.clear()   # nút của màn cũ hết tác dụng ngay, chạm nhanh hai lần không trúng nữa
+	if NhanVat.nhieu: NhanVat.vao_tran(self)
 	tg.vao_van(v); cl.vao_van(); gd.man = "tran"; gd.ve_ = "tran"; gd.tin.clear(); gd.bang = {}; gd.mau_ve = 1; gd.the_cu = null; gd.chon = ""
 	boss_nap.clear(); for b in ["quy", "tuong-lieu", "kiep-linh", "cuu-vi", "ba-xa", "chieu-hon", "hinh-thien", "nu-bat", "lao-to"]: Hinh.bo_boss(b)
 	Hinh.bo_nhip(); gd.kq.bo()
@@ -631,6 +635,7 @@ var bam_nay := ""   # nút vừa ăn, để bài soát đọc
 func bam(id: String) -> void:
 	bam_nay = id
 	if cho_bam != "": return
+	if NhanVat.nhieu and _vao_tran(id): NhanVat.can_hinh(self, id)
 	if not Hinh.du() and _vao_tran(id): cho_bam = id; _man_cho(true); return
 	var tieng := "bam"
 	if id.begins_with("chau-"): MvChau.bam(self, id); return

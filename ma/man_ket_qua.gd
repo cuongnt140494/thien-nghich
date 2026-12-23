@@ -14,7 +14,9 @@ func _init(g_: GiaoDien) -> void: g = g_
 func nap(v: Van) -> void:   # ván vừa ngã ngũ: nạp trước đúng mấy tấm của màn này, khỏi khựng lúc hiện
 	for m in ([_nguoi(v)] + (["kq-thang_da", "kq-trang-so_8-khung", "kq-ten_6-khung"] if v.thang else ["kq-guc_bai", "kq-huong_8-khung"])): if not Hinh.kho.has(m): Hinh.hang_doi.append(m)
 func bo() -> void: for m in Hinh.kho.keys(): if m.begins_with("kq-"): Hinh.kho.erase(m)   # vào ván mới thì trả bộ nhớ
-func _nguoi(v: Van) -> String: return ("kq-thang_%s_6-khung" if v.thang else "kq-guc_%s_4-khung") % v.S.canh_gioi[v.canh_gioi].ma
+func _nguoi(v: Van) -> String:
+	var rieng := NhanVat.lon(v.nguoi, "thang" if v.thang else "guc", v.S.canh_gioi[v.canh_gioi].ma)   # dải lớn của người đang chơi
+	return rieng if rieng != "" else ("kq-thang_%s_6-khung" if v.thang else "kq-guc_%s_4-khung") % v.S.canh_gioi[v.canh_gioi].ma
 func tran_con(v: Van) -> float: return 4.0 if chi_tiet or not SL.hinh.has(_nguoi(v)) else (0.9 if v.thang and v.trang_thai == "thang" else 2.4)   # cảnh đã che kín thì trận phía sau thôi vẽ, đỡ nóng máy
 func _em(a: float, b: float) -> float: var k := clampf((tt - a) / (b - a), 0, 1); return 1 - pow(1 - k, 3)
 func _mo(p: Array, m0: Color, m1: Color) -> void: g.draw_polygon(PackedVector2Array(p), PackedColorArray([m0, m1, m1, m0]))

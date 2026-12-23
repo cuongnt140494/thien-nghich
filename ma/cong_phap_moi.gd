@@ -123,7 +123,7 @@ static func _tu_hon(v: Van, s: Dictionary, dt: float) -> void:
 					h.nghi = 0.25; var q := v.gan_nhat(h.x, h.y, 92.0)
 					if q and s.tu < 0: h.q = q; h.tt = 5; h.t = 0.0
 			2:   # xoáy vào một chỗ, các dáng chồng lên nhau
-				var e := clampf(h.t / 0.72, 0, 1); var f: float = h.i * TAU / HON_DU * 1.7 + 7.0 * e * e + h.p * 0.2; var r := lerpf(78.0, 3.0, e * e * (3.0 - 2.0 * e)); var k := 1.0 - exp(-lerpf(6.0, 22.0, e) * dt)
+				var le := fposmod(h.p * 3.7, 1.0); var e := clampf((h.t - 0.12 * le) / (0.72 - 0.12 * le), 0, 1); var f: float = h.p * 1.9 + (5.6 + 2.6 * le) * e * e; var r := lerpf(52.0 + 54.0 * fposmod(h.p * 5.3, 1.0), 3.0, e * e * (3.0 - 2.0 * e)); var k := 1.0 - exp(-lerpf(6.0, 22.0, e) * dt)
 				h.x += (v.x + s.tu_x + cos(f) * r - h.x) * k; h.y += (v.y + s.tu_y + sin(f) * r * 0.8 - h.y) * k; h.z += (34.0 + 16.0 * sin(h.i * 2.4) * (1.0 - e) - h.z) * k; h.vx = (h.x - h.px) / dt; h.vy = (h.y - h.py) / dt
 			5:   # lao tới, cắn, bật ra
 				var q: Quai = h.q

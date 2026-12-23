@@ -26,7 +26,7 @@ var ngh := DangNghich.new()     # dáng bị kéo của Ngược Dòng
 func xoa() -> void: cay.clear(); hien_than = 0.0; hien_nhan = 0.0; nang = 0.0; tren_vat = 0.0; nx = -99999.0; canh.t = -1.0; ngh.xoa()
 
 func len(h: int, v: Van) -> void:   # vừa lên hạng h: chạy cảnh riêng của hạng đó
-	canh.chay(h)
+	canh.v = v; canh.chay(h)
 	if h != 4: return
 	hien_nhan = 1.0; cay.clear()
 	for i in 84:   # cỏ cây đổi theo ý cảnh, lan từ chân ra tới mép màn: bên trái nở hoa, bên phải khô héo
@@ -109,7 +109,7 @@ func ve_truoc(ci: CanvasItem, x: float, y: float) -> void: canh.ve_truoc(ci, x, 
 func ve_sau(ci: CanvasItem, g, _x: float, _y: float) -> void:
 	canh.ve_sau(ci, _x, _y); ngh.ve_sau(ci, g); var mo_ := mo * ngh.che()
 	if hien_than <= 0.01: return
-	var t := Hinh.lay("hoa-than_nguyen-than-than"); var n := Hinh.lay("hoa-than_nguyen-than-net")
+	var t := NhanVat.tam(g.v, "hoa-than_nguyen-than-than"); var n := NhanVat.tam(g.v, "hoa-than_nguyen-than-net")
 	if t == null or n == null: return
 	var k := int(g.tg * 6) % t.cot; var h: int = g.v.huong
 	var x := roundf(nx); var y := roundf(ny - nang * 0.6 - 6 + (1 - hien_than) * 18)
@@ -118,7 +118,7 @@ func ve_sau(ci: CanvasItem, g, _x: float, _y: float) -> void:
 
 func ve_tren(ci: CanvasItem, g) -> void:
 	if hien_nhan <= 0.01: return
-	var t := Hinh.lay("nguyen-anh_tieu-nhan")
+	var t := NhanVat.tam(g.v, "nguyen-anh_tieu-nhan")
 	if t == null: return
 	var v: Van = g.v
 	var con: bool = v.mang_na < int(v.S.canh_gioi[3].kha_nang.so_lan)

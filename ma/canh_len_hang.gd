@@ -13,6 +13,7 @@ static var VANG := [Color("7a4a1e"), Color("d89a3c"), Color("fff0a8")]
 static var TIM := [Color("5c4c88"), Color("a498cc"), Color("f0eafc")]
 static var BAC := [Color("48587e"), Color("98a8cc"), Color("f4f8ff")]
 var hang := 0
+var v: Van = null                 # ván đang chơi: để biết vẽ nguyên thần của ai
 var t := -1.0
 var hat: Array[Dictionary] = []
 var lech := Vector2.ZERO           # tiểu nhân đang lệch bao nhiêu so với người (nó lơi theo sau), để sen nở đúng dưới nó
@@ -106,7 +107,7 @@ func ve_sau(ci: CanvasItem, x: float, y: float) -> void:
 	if t < 0: return
 	var c := Vector2(x, y); var s := t - NO
 	if hang == 4 and s > 0:   # nguyên thần lớn dâng lên sau lưng
-		var th := Hinh.lay("hoa-than_nguyen-than-lon-than"); var ne := Hinh.lay("hoa-than_nguyen-than-lon-net")
+		var th := NhanVat.tam(v, "hoa-than_nguyen-than-lon-than"); var ne := NhanVat.tam(v, "hoa-than_nguyen-than-lon-net")
 		if th and ne:
 			var ro := smoothstep(0, 0.55, s) * (1 - smoothstep(1.55, 2.25, s)); var k := int(t * 6) % th.cot; var g := lerpf(0.36, 0.0, smoothstep(1.0, 1.7, s)); var yy := roundf(y - 4 + 46 * (1 - e_ra(s / 0.8)) + 30 * smoothstep(1.5, 2.3, s))
 			Hinh.ve(ci, th, k, 0, x, yy, Color(1 + g, 1 + g, 3 + g, 0.62 * ro)); Hinh.ve(ci, ne, k, 0, x, yy, Color(1 + g, 1 + g, 3 + g, ro))   # sáng hơn một chút vì cả màn đang tối

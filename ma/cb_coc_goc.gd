@@ -130,7 +130,7 @@ static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:
 			tg.them("cb", x, y, 1e9, {"ma": M, "viec": "bong", "lop": 0, "q": e.w.s.coc, "w": e.w})
 			tg.them("cb", x, y, 1e9, {"ma": M, "viec": "coc", "lop": 1, "chan": 22, "q": e.w.s.coc, "w": e.w})
 		"trung": if NetBut.co("coc-nho_trung"): NetBut.dat(tg, "coc-nho_trung", x, y, e.trai)
-		"soi": tg.them("cb", x, y, 0.32, {"ma": M, "viec": "soi", "x1": e.x1, "y1": e.y1, "so": e.so, "lop": 2, "sd": randi() % 9999})
+		"soi": tg.them("cb", x, y, 0.40, {"ma": M, "viec": "soi", "x1": e.x1, "y1": e.y1, "so": e.so, "lop": 2, "sd": randi() % 9999})
 static func _con(tg: TheGioi, w: Dictionary) -> bool: return w.dang == "" and w.s.has("coc") and tg.v.bao.any(func(b): return is_same(b, w))
 static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float, _k: float, cm: float) -> void:
 	match o.viec:
@@ -142,7 +142,7 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 			o["chan"] = 22 if absf(x - tg.nmx()) > 50 else 0   # đứng xa người thì nổi hơn quái chung quanh, gần người thì xếp đúng chân
 			if o.viec == "bong": Hinh.ve(ci, Hinh.lay("bong"), clampi(3 - int(z / 14), 1, 3), 0, x, y, tg.BONG_NHO); return
 			var h: Vector2 = C.h; var g := atan2(h.y, absf(h.x)); var huong := "toi" if g > 0.30 else ("di" if g < -0.38 else "ngang")
-			NetBut.ve_khung(ci, "coc-nho_" + huong, "truoc", (_khung(C) + 0.5) / 25.0, x, y - roundf(z * CE), Color(1, 1, 1, 1), h.x < 0)
+			NetBut.ve_khung(ci, "coc-nho_" + huong, "truoc", (_khung(C) + 0.5) / 25.0, x, y - roundf(z * CE), Color(1.34, 1.38, 1.22, 1), h.x < 0)   # lưng cóc sáng một nấc cho khỏi lẫn với xác sống
 		"soi": _soi(ci, o, Vector2(x, y - NGUC * CE), Vector2(round(o.x1), round(o.y1 * tg.D) - NGUC * CE), cm)
 static func _khung(C: Dictionary) -> int:
 	match C.tt:
@@ -166,13 +166,13 @@ static func _soi(ci: CanvasItem, o: Dictionary, a: Vector2, b: Vector2, cm: floa
 	for i in n + 1:
 		var f := (i + (0.0 if i == 0 or i == n else 0.7 * (_ng(sd, i) - 0.5))) / n; var lech := 0.0 if i == 0 or i == n else (1.0 if (i + o.sd) % 2 == 0 else -1.0) * lerpf(2.5, 9.5, _ng(sd, i + 40)) + (_ng(o.sd, i + 80) - 0.5) * L * 0.10
 		P.append((a + u * L * f + t * lech - Vector2(0, sin(f * PI) * L * 0.06)).round())
-	var ra: float = clampf((o.t + 0.02) / 0.06, 0.0, 1.0); var tan: float = clampf((o.t - 0.15) / 0.17, 0.0, 1.0); var day: float = maxf(0.6, 1.0 - 0.13 * o.so)
+	var ra: float = clampf((o.t + 0.02) / 0.06, 0.0, 1.0); var tan: float = clampf((o.t - 0.22) / 0.18, 0.0, 1.0); var day: float = maxf(0.6, 1.0 - 0.13 * o.so)
 	for lop in 3:
 		if lop == 2 and tan > 0.3: continue
 		for i in n:
 			var f := (i + 0.5) / n
 			if f > ra + 0.05 or _ng(o.sd, i + 7) < tan * 1.25 - 0.25 * f: continue
-			var r: float = [5.0, 3.0, 1.4][lop] * lerpf(1.0, 0.68, f) * day
+			var r: float = [7.0, 4.4, 2.0][lop] * lerpf(1.0, 0.68, f) * day
 			if lop == 2 and f > 0.8 - 0.15 * o.so: continue
 			ci.draw_line(P[i], P[i + 1], Color(Color(LAM[[0, 5 if tan < 0.25 else (4 if tan < 0.6 else 3), 7][lop]]), 1.0 + cm), maxf(1.0, r))
 static func _ng(a: int, b: int) -> float: return fposmod(sin(a * 12.9898 + b * 78.233) * 43758.5453, 1.0)

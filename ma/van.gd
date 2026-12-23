@@ -81,6 +81,10 @@ var ra_t := 0.0
 var ma_q := 1
 var dem_vua := 0          # đã ra bao nhiêu con thường kể từ con cỡ vừa trước
 var mv: MoiVan               # mỗi ván mỗi khác, xem mv.gd
+var nguoi := "thu-kiep-nhan" # ai đang chơi. Ba biến dưới chỉ có khi không phải kẻ gác bãi, xem nhan_vat.gd
+var nv := {}                 # mục của người đó trong so/nhan-vat.json
+var loi: LoiNguoi = null     # luật bẩm sinh
+var chieu: ChieuNguoi = null # chiêu riêng ở nút
 var q_cham: Quai = null      # con đang chạm vào người ở lần xét này
 var dan_cham := false        # đang xét đạn chạm người
 var mang_na := 0
@@ -120,6 +124,7 @@ func _init(o := {}) -> void:
 	cap_kiep = o.get("cap_kiep", 1)
 	dk = S.thien_kiep_cap[cap_kiep - 1]
 	mv = MoiVan.new(self, o.get("mv", {}))   # lịch quái riêng của ván, luật của trọng
+	if mv.tuy.has("nguoi"): NhanVat.vao(self)   # người khác kẻ gác bãi: đè số riêng, dựng luật bẩm sinh và chiêu
 	tran_so = S.lich_quai.tran_so_con_dien_thoai if o.get("dien_thoai", false) else S.lich_quai.tran_so_con
 	dat_khung(o.get("rong", 960), o.get("cao", 540))
 	map = BanDo.new(hat, S.ban_do, S.cong_phap.keys(), S.don_vi.he_so_doc, SL.hinh)
@@ -138,12 +143,14 @@ func _init(o := {}) -> void:
 	tinh_chi_so()
 	mau = cs.mau
 	for i in 6: ra_quai("du-hon")
+	if loi: NhanVat.vao_xong(self)
 
 # ---------- LƯU VÁN DỞ: đủ để vào lại đúng chỗ, bầy quái thì gọi lứa mới ----------
 const GIU := ["x", "y", "mau", "t", "t_boss", "cap", "khi", "can_khi", "canh_gioi", "da", "da_tong", "giet", "ruong_mo", "cam", "doi", "loai", "cho_len", "hen_q", "mang_na", "mang_chau", "hen_cuoi", "thong_ke", "da_don", "hen_bay", "ho_the", "da_ghep", "tu_khi_sau", "mua_da_den", "da_than", "tb_tu", "luot_con", "luot_hoi", "ng_huong"]
 const BAN_LUU := 2   # bản đồ hay cách ghi ván đổi thì tăng số này, ván dở của bản cũ sẽ được bỏ êm
 func bot_hoi(giay: float) -> void: if luot_con < 1: luot_hoi += giay   # né sát, viên châu khép: chiêu hồi sớm hơn
 func tra_luot() -> void:   # né sát trả lại lượt lướt, hoặc bớt hồi chiêu
+	if chieu: chieu.ne_sat(self); return   # người có chiêu riêng: né sát thì chiêu ấy hồi sớm
 	if VaoChau.bat(self): VaoChau.ne_sat(self); Nghich.thua_the(self); return
 	if Nghich.so(self).bat: bot_hoi(Nghich.so(self).ne_sat); Nghich.thua_the(self); return
 	var toi: int = int(S.canh_gioi[2].kha_nang.so_lan_luot) if canh_gioi >= 2 else 1
@@ -153,6 +160,7 @@ func dong_goi() -> Dictionary:
 	var d := {"ban": BAN_LUU, "hat": hat, "cap_kiep": cap_kiep, "bao": [], "phap": phap.duplicate(true), "mo": [], "mv": mv.dong_goi()}
 	for k in GIU: d[k] = get(k)
 	for b in bao: d.bao.append({"ma": b.ma, "cap": b.cap, "sat": b.sat, "phu": b.phu.duplicate(), "tia": b.tia, "dang": b.dang, "quy": b.get("quy", 0), "tt": b.get("tt", false)}.merged({"ma2": b.ma2, "tt_ma": b.tt_ma, "cu": b.cu, "nap": b.get("nap", 0.0), "lan": b.get("lan", 0)} if b.has("ma2") else {}))
+	if loi: d["nv"] = NhanVat.dong_goi(self)
 	for i in map.do_vat.size(): if not map.do_vat[i].con: d.mo.append(i)
 	d["coi"] = coi.dong_goi()
 	if boss != null and not boss.chet: d["boss"] = [boss.ma, boss.mau / boss.mau_max, boss.mau_max, boss.dau.has("mang")]
@@ -166,6 +174,7 @@ func mo_goi(d: Dictionary) -> void:
 	if d.has("coi"): coi.mo_goi(d.coi)
 	for i in d.mo: if i < map.do_vat.size(): map.do_vat[i].con = false
 	mv.mo_goi(self, d.get("mv", {}))
+	if loi and d.has("nv"): NhanVat.mo_goi(self, d.nv)
 	tinh_chi_so(); mau = minf(d.mau, cs.mau); bat_tu = 2.0   # ván dở của bản cũ có thể đang nhiều máu hơn mức bây giờ
 	quai.clear()
 	for i in 14: ra_quai("du-hon")
@@ -222,6 +231,7 @@ func tinh_chi_so() -> void:
 		c.mau += g.mau
 		c["canh"] = g.sat_thuong
 		if g.kha_nang.has("toc_do_chay"): _cong(c, n, "toc_do_chay", g.kha_nang.toc_do_chay)
+	if loi: loi.chi_so(self, c, n)
 	if coi: c.mau += coi.sao * float(coi.C.than.mau_moi_sao)
 	for b in bao:
 		if b.ma == "dap-anh-hai" and ngh: _cong(c, n, "toc_do_chay", S.phap_bao["dap-anh-hai"].chay_nhanh + b.phu.get("toc_do_chay", 0.0))   # giày: bớt hồi đổi thành chạy nhanh
@@ -481,6 +491,7 @@ func ha(q: Quai, nguon: String) -> void:
 		ChieuLon.co_con_guc(self, q, nguon)
 		if not dang_lon and tl.has(nguon): KhoiChieu.dem(self, nguon, "giet")
 	mv.giet(self, q, nguon)
+	if loi: loi.giet(self, q, nguon)
 	ev("giet", {"q": q, "n": nguon, "lon": dang_lon, "da": da_lon, "g": gay_tu if da_lon.is_empty() else da_g, "huong": da_h})
 	var lk: float = mv.tron(self, q.d.linh_khi * theo_phut(S.lich_quai.he_so_linh_khi))
 	if dang_quet:
@@ -948,6 +959,7 @@ func trung_don(luong: float, tu: String, nx := INF, ny := INF) -> bool:   # nx, 
 	if VaoChau.dang(self): return false   # đang ở trong châu hay đang trút: không ai đánh trúng, cũng không tính né sát
 	if bat_tu > 0 or not luot.is_empty(): mv.hut(self, tu)   # đòn sượt qua: né sát
 	if bat_tu > 0 or not luot.is_empty() or trang_thai != "choi": return false
+	if loi: luong = NhanVat.bi_danh(self, luong, tu, nx, ny); if luong <= 0: return true
 	luong = coi.che(luong)
 	if luong <= 0: return false
 	if cs.luc_he > 0 and he == 4: luong *= 1 - minf(0.6, S.cong_phap["ngu-hanh-quyet"].he.tho.giam_sat_thuong_nhan * cs.luc_he)
@@ -1030,6 +1042,7 @@ func truot_mep(muon: Vector2, dt: float) -> void:   # đụng thì lướt theo 
 			w = map.day(px + t.x * L * c, py + t.y * L * c, bk)
 	x = w.x; y = w.y
 func luot_di(nx: float, ny: float) -> bool:
+	if chieu: return chieu.bam(self, Vector2(nx, ny))   # người có chiêu riêng thì nút này ra chiêu của họ
 	if not luot.is_empty() or luot_con <= 0: return false
 	var g := Vector2(nx, ny)
 	if g.length() < 0.05: g = Vector2(cos(goc), sin(goc))
@@ -1051,6 +1064,7 @@ func cap_nhat_nguoi(dt: float, vao: Dictionary) -> void:
 	var Lu: Dictionary = S.nhan_vat.luot
 	var bay := canh_gioi >= 4
 	var vmax: float = cs.toc_do_chay * TOC_NGUOI * PhuVan.nhanh(self) * (0.0 if coi.dang_than() else 1.0) * VaoChau.toc(self)
+	if loi: vmax *= NhanVat.he_chay(self)
 	var bd := bu_doc(nx, ny)
 	px = x; py = y; uy -= dt
 	var vchau := VaoChau.bat(self)
@@ -1820,6 +1834,7 @@ func buoc(dt: float, vao := {}) -> void:
 	loang_duong(dt)
 	if quai.size() < 120 or nhip_chan & 1 == 0 or luoi_n != quai.size(): xep_luoi()   # đông thì hai nhịp xếp lại một lần, trong một nhịp chẳng con nào đi quá 2 px
 	cap_nhat_nguoi(dt, vao)
+	if loi: NhanVat.buoc(self, dt)
 	cap_nhat_kiep(dt)
 	coi.buoc(dt)
 	var tq_ := coi.tq()

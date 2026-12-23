@@ -85,7 +85,7 @@ func _duoc(r: Rect2, v: Van, ke: Dictionary, nay: Dictionary) -> void:   # lên 
 
 # ---------- HÌNH TRONG KHUNG ----------
 func _dung(c: O, ma: String, k: int, h: int, x: float, y: float) -> void:
-	var t := Hinh.lay(ma)
+	var t := NhanVat.tam(g.C.v, ma); k = k % t.cot   # tên tấm viết theo kẻ gác bãi, người khác thì tự đổi sang tấm của họ
 	Hinh.bong(c, 22, x, y, Color(0.03, 0.04, 2.086, 0.4)); Hinh.ve(c, t, k, h, x, y, Color(1, 3, 1, 1)); Hinh.ve(c, t, k, h, x, y)
 func ve_trong(c: O, i: int) -> void:
 	var w := c.size.x; var h := c.size.y; var t: float = g.hoc.get("t", 0.0)

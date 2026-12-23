@@ -174,6 +174,7 @@ func cap_nhat(dt: float, dt_that: float) -> void:   # dt đã tính khựng và 
 	nang_may = lerpf(nang_may, clampf(478.0 - cao * 0.5, 0.0, cao * 0.31) if v.coi.dang_than() else 0.0, 1 - exp(-3.2 * b))   # màn thấp: máy quay ngước lên cho thấy trọn Cự Thần
 	var g := n + lech - tre - Vector2(rong - 1, cao - 1) / 2 - Vector2(0, nang_may)
 	g = ngve.may_quay(self, g, n, dt_that)
+	if v.chieu: g += v.chieu.may_quay(self, v, g, dt_that)   # chiêu to của người khác: màn nhường chỗ
 	var s: float = pow(run, C.rung.mu) * float(C.rung.toi_da_px) * run_he
 	var ts := Time.get_ticks_msec() / 1000.0 * float(C.rung.tan_so)
 	g += Vector2(sin(ts * 1.7) + sin(ts * 2.9 + 1), sin(ts * 2.1 + 2) + sin(ts * 3.3)) * 0.5 * s + giat * run_he
@@ -413,7 +414,7 @@ static func h16(dx: float, dy: float) -> int: return posmod(int(round(atan2(dx, 
 # Bụi tóe ở đúng lúc bàn chân chạm đất (khung 0 và 6), hất ngược hướng chạy, để thấy chân bám đất
 func _bui_chan() -> void:
 	if not v.chay or v.canh_gioi >= 4 or not v.luot.is_empty(): chan_cu = -1; return
-	var c := int(v.di_duoc / 42.0)
+	var c := int(v.di_duoc / NhanVat.nua_buoc(v))
 	if c == chan_cu: return
 	var dau := chan_cu < 0
 	chan_cu = c
@@ -490,6 +491,7 @@ func nhan(e: Dictionary) -> void:
 		return
 	var x: float = e.get("x", v.x)
 	var y: float = e.get("y", v.y)
+	if v.loi and NhanVat.nhan(self, e): return
 	tu_phan = e.has("phan")
 	if QuaiMoi.nhan(self, e, x, y): return
 	match e.k:
@@ -841,6 +843,7 @@ func ve_dat(ci: Lop) -> void:
 	CotLoiVe.dat(self, ci, nx, ny); VaoChauVe.dat(self, ci, nx, ny)
 	if v.coi.dang_than(): bong_chan(ci, nx, ny, 66)
 	elif not VaoChau.an(v): dang.ve_dat(ci, self); bong_chan(ci, nx, ny, dang.bong(17.0))
+	if v.loi: NhanVat.ve(self, ci, "ve_dat", nx, ny)
 	for w in v.bao: if w.s.has("kiem") and (w.has("phan") or not v.coi.an_nguoi() and not VaoChau.dang(v)): for k in w.s.kiem: Hinh.ve(ci, tb, 3, 0, mx(k), my(k), BONG_NHO)
 	var tan_: bool = v.mv.luat == "khi-tan"
 	RoiBac.ve_dat(ci, self, do_, tan_)   # đồ nhỏ nằm dưới chân mọi người để không che ai
@@ -1136,10 +1139,11 @@ func _quai(ci: CanvasItem, q: Quai, x: float, y: float) -> void:
 func _nguoi(ci: CanvasItem, x: float, y: float) -> void:
 	CongPhapMoi.ve_sau(self, ci)   # vệt sát ý và hồn đang ở sau lưng
 	var cg: String = v.S.canh_gioi[v.canh_gioi].ma
+	if v.loi: NhanVat.ve(self, ci, "ve_sau", x, y)
 	for b in bong_l:   # bóng mực khi lướt
 		var k: float = (tg - b.t0) / CG.luot.bong_song
 		var m := Color(CG.luot.bong_mau[mini(2, int(k * 3))])
-		Hinh.ve(ci, Hinh.lay(cg + "_luot"), 2, b.h, round(b.x), round(b.y * D), Color(m.r, m.g, m.b + 2, 0.55 * (1 - k)))
+		Hinh.ve(ci, NhanVat.tam(v, cg + "_luot"), 2, b.h, round(b.x), round(b.y * D), Color(m.r, m.g, m.b + 2, 0.55 * (1 - k)))
 	var ten := "dung-tho"
 	var k := int(tg * 7) % 6
 	if guc_t >= 0: ten = "guc-nga"; k = mini(9, int(guc_t * 10))
@@ -1150,18 +1154,20 @@ func _nguoi(ci: CanvasItem, x: float, y: float) -> void:
 	elif v.chay:
 		if v.canh_gioi >= 4: ten = "ngu-kiem"; k = int(tg * 9) % 8
 		else:
-			ten = "chay" if Hinh.lay(cg + "_chay") else "di-bo"
+			ten = "chay" if NhanVat.tam(v, cg + "_chay") else "di-bo"
 			k = int(v.di_duoc / (7.0 if ten == "chay" else 6.8)) % (12 if ten == "chay" else 8)
 	var kn_ := DangNghich.khung(v)   # Ngược Dòng: đang bị lôi về hay vừa đáp
 	if kn_ >= 0 and guc_t < 0 and dp_t < 0 and SL.hinh.has(cg + "_nguoc") and Hinh.san_sang(cg + "_nguoc"): ten = "nguoc"; k = kn_
 	if PhuVan.cuoi(v) and ten in ["chay", "di-bo", "ngu-kiem", "vung-kiem"]: ten = "dung-tho"; k = int(tg * 7) % 6   # đứng yên trên mây mà lướt đi
-	var t := Hinh.lay("%s_%s" % [cg, ten])
-	if t == null: t = Hinh.lay(cg + "_dung-tho"); k = k % t.cot
+	if v.loi: var nd := NhanVat.dang(self, cg, ten, k); ten = nd[0]; k = nd[1]
+	var t := NhanVat.tam(v, "%s_%s" % [cg, ten])
+	if t == null: t = NhanVat.tam(v, cg + "_dung-tho"); k = k % t.cot
 	ng_t = t; ng_k = k
 	var aura := v.canh_gioi
 	if dp_t >= 0 and dp_t * 14 < 11: aura = -1 if dp_t * 14 > 6 else v.canh_gioi - 1
 	if guc_t > 0.3: aura = -1
-	var hs := Hinh.lay(v.S.canh_gioi[aura].ma + "_aura-sau") if aura >= 0 else null; var ht := Hinh.lay(v.S.canh_gioi[aura].ma + "_aura-truoc") if aura >= 0 else null
+	var hs := NhanVat.tam(v, v.S.canh_gioi[aura].ma + "_aura-sau") if aura >= 0 else null; var ht := NhanVat.tam(v, v.S.canh_gioi[aura].ma + "_aura-truoc") if aura >= 0 else null
+	if hs == null or ht == null: aura = -1
 	var ka := int(tg * 10) % hs.cot if hs else 0
 	dang.ve_sau(ci, self, x, y); var y0_ := y; y = round(y - dang.nang - PhuVan.nang(v))
 	var nh: Hinh.Tam = null   # vòng máu dưới chân đã bỏ, CongPhapMoi vẽ giọt máu bay ngược
@@ -1183,6 +1189,7 @@ func _nguoi(ci: CanvasItem, x: float, y: float) -> void:
 	if aura >= 0: Hinh.ve(ci, ht, ka, 0, x, y, Color(1, 1, 3, 0.85))
 	dang.ve_truoc(ci, x, y0_); PhuVan.ve_van(self, ci, true)
 	if nh: Hinh.ve_nua(ci, nh, nh.khung(tg), hn, x, y, false)
+	if v.loi: NhanVat.ve(self, ci, "ve_truoc", x, y)
 
 # ---------- LỚP BAY ----------
 func ve_tren(ci: Lop) -> void:
@@ -1192,6 +1199,7 @@ func ve_tren(ci: Lop) -> void:
 	if not v.coi.an_nguoi() and not VaoChau.an(v): dang.ve_tren(ci, self)
 	for o in goi_ds: if not CotLoiVe.khuat(self, o): DoQuy.ve(ci, self, o)
 	RoiBac.ve_than(ci, self); DoQuy.ve_bay(ci, self, bay_ds)
+	if v.loi: NhanVat.ve(self, ci, "ve_tren", nmx(), nmy())
 	for w in v.bao: if w.s.has("kiem") and not ThanBinh.la(w.dang) and (w.has("phan") or not v.coi.an_nguoi() and not VaoChau.dang(v)): PhiKiem.ve_tren(self, ci, w)
 	for w in v.bao: if w.dang == "luu-anh-dong-hanh": for k in w.s.get("ban", {}): PhiKiem.ve_tren(self, ci, w.s.ban[k])
 	if v.cs.luc_he > 0: CongPhapMoi.ve_dom_he(self, ci)   # đốm hệ bên vai, có viên châu thì thôi
@@ -1243,6 +1251,7 @@ func ve_tren(ci: Lop) -> void:
 func _mep_bao(ci: CanvasItem, x: float, y: float, r: float, m: Color) -> void:   # nét sáng kẹp giữa hai nét tối
 	vanh(ci, x, y, r + 2, Color(0.043, 0.039, 0.094, m.a)); vanh(ci, x, y, r - 1, Color(0.043, 0.039, 0.094, m.a)); vanh(ci, x, y, r, m, 2.0)
 func _canh_bao(ci: CanvasItem) -> void:
+	var am := 0.32 if v.coi.vc.get("pha", 2) != 2 else 1.0   # người đang ở trong châu, không bị thương: vòng báo mờ đi cho thấy cảnh trong châu
 	for s in v.set_:
 		var x: float = round(s.x)
 		var y: float = round(s.y * D)
@@ -1251,9 +1260,9 @@ func _canh_bao(ci: CanvasItem) -> void:
 		if s.kieu == "han": continue
 		if s.kieu == "kiep": Hinh.ve(ci, Hinh.lay("moc-set-danh_6-khung"), mini(5, int(k * 6)), 0, x, y); continue
 		var m: Array = MAU.doc if s.kieu == "doc" else MAU.dich
-		_mep_bao(ci, x, y, s.r, Color(m[-1]))
+		_mep_bao(ci, x, y, s.r, Color(Color(m[-1]), am))
 	for o in v.vung:
-		if o.get("dich", false) and trong(o.x, o.y * D): _mep_bao(ci, round(o.x), round(o.y * D), o.r, Color("93a84e" if o.kieu == "doc" else "e48c80", minf(1, minf(o.tuoi * 4, o.t * 3))))
+		if o.get("dich", false) and trong(o.x, o.y * D): _mep_bao(ci, round(o.x), round(o.y * D), o.r, Color("93a84e" if o.kieu == "doc" else "e48c80", am * minf(1, minf(o.tuoi * 4, o.t * 3))))
 func ve_so(ci: Lop) -> void:
 	if v == null or chi_ve != "": return
 	var bao := []
@@ -1310,7 +1319,7 @@ func _ve_hu(ci: CanvasItem, o: Dictionary) -> void:
 	if o.k == "xac" and cm == 6.0: cm = 0.0
 	match o.k:
 		"net-bay-bo", "net-gio": NetCo.ve(self, ci, o, x, y, cm)
-		"net-but": ChieuB.net_but(ci, o, x, y, Color(1, 1, 1, 1.0 + cm))
+		"net-but": var sg: float = o.get("sang", 1.0); ChieuB.net_but(ci, o, x, y, Color(sg, sg, sg, 1.0 + cm))
 		"dg-phuon": DonGoc.ve_phuon(ci, o, x, y, cm)
 		"bong-day", "bong-chem", "bong-luoi", "luoi-hon": BongPhan.ve(self, ci, o, x, y, cm)
 		"cb": ChieuB.ve_hu(self, ci, o, x, y, k, cm)

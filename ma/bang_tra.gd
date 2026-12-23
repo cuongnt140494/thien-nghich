@@ -463,12 +463,12 @@ func _cong_thuc(r: Rect2, hep: bool, v: Van) -> void:   # đủ 27 dạng, xem �
 			if hoa or (co and cp): g.draw_rect(o, Color("8cf8ea" if hoa else "f0b84c", 0.85), false, 1)   # đang đủ đôi: viền vàng; đã hóa trong ván: viền ngọc
 			var ix: float = o.position.x + 5 if not hep else o.position.x + (o.size.x - 78) / 2
 			var iy: float = o.position.y + (o.size.y - 32) / 2 if not hep else o.position.y + 1
-			GiaoDien.THE.hinh_o(g, "bt_cong-phap_%s_26" % d.cong_phap, ix - 2, iy); g.chu("+", ix + 33, iy + 20, 14, GiaoDien.PHU, "c"); g.hinh("bt_dang-cuoi_%s_32" % k, ix + 41, iy)
+			GiaoDien.THE.hinh_o(g, "bt_cong-phap_%s_26" % d.cong_phap, ix - 2, iy); g.chu("+", ix + 37, iy + 20, 14, GiaoDien.PHU, "c"); g.hinh("bt_dang-cuoi_%s_32" % k, ix + 45, iy)
 			dau_hoa(o.end.x - 8, o.position.y + 8, da)
 			var tn := SL.ten("dang-cuoi", k).split(" "); var nua := int(ceil(tn.size() / 2.0))
 			var d1 := " ".join(tn.slice(0, nua)); var d2 := " ".join(tn.slice(nua))
 			var mau := GiaoDien.SANG if da else GiaoDien.CHINH
-			if hep: g.chu(d1, o.position.x + o.size.x / 2, iy + 43, 14, mau, "c"); g.chu(d2, o.position.x + o.size.x / 2, iy + 58, 14, mau, "c")
+			if hep: g.chu(d1, o.position.x + o.size.x / 2, iy + 46, 14, mau, "c"); g.chu(d2, o.position.x + o.size.x / 2, iy + 60, 14, mau, "c")
 			elif cw >= 156: g.chu(d1, ix + 79, iy + 14, 14, mau); g.chu(d2, ix + 79, iy + 28, 14, mau)
 	var y1 := r.end.y - nh / 2 + 5
 	dau_hoa(r.position.x + 6, y1 - 5, true); g.chu(SL.chu("so-tay.da-hoa", {"so": g.C.so_tay.dang.size(), "tong": S.dang_goc.size()}), r.position.x + 16, y1, 14, GiaoDien.TANG)

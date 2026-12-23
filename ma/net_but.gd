@@ -22,7 +22,7 @@ static func dat(tg: TheGioi, ma: String, x: float, y: float, trai := false, tre 
 	var o: Dictionary = D[ma]; var t := Hinh.lay(o.tam); var tt: Array = o.get("thu_tu", [-75, 85])
 	if t == null: return
 	for l: String in o.lop:
-		tg.them("net-but", x, y, dai(ma) + giu, {"giu": giu, "d": o, "lop_": l, "tam": t, "trai": trai, "tre": tre, "cao_": cao, "theo": theo, "lop": 2 if "_thuong" in ma and l != "dat" else {"dat": 0, "tren": 2}.get(l, 1), "chan": {"sau": tt[0], "truoc": tt[1]}.get(l, 0)})
+		tg.them("net-but", x, y, dai(ma) + giu, {"sang": 1.28 if ma.begins_with("an-lac-dinh-son_thuong") else 1.0, "giu": giu, "d": o, "lop_": l, "tam": t, "trai": trai, "tre": tre, "cao_": cao, "theo": theo, "lop": 2 if "_thuong" in ma and l != "dat" else {"dat": 0, "tren": 2}.get(l, 1), "chan": {"sau": tt[0], "truoc": tt[1]}.get(l, 0)})
 static func ve_khung(ci: CanvasItem, ma: String, lop: String, t: float, x: float, y: float, m: Color, trai := false) -> void:   # một khung lẻ, hết thì giữ khung cuối
 	if D.has(ma): ve(ci, {"d": D[ma], "tam": Hinh.lay(D[ma].tam), "lop_": lop, "t": t, "trai": trai}, x, y, m)
 static func ve(ci: CanvasItem, o: Dictionary, x: float, y: float, m: Color) -> void:

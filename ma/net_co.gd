@@ -40,7 +40,7 @@ static func ve(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float, c
 	elif o.k == "net-gio": _gio(tg, ci, o, x, y, cm)
 # bảy bước bảy nhát: bóng mực hiện ở mỗi bước rồi tan, nhát chém chỉ để lại một sợi mờ. Lặng. Rồi cả bảy cùng bật thành nét mực dày
 static func _bay_bo(tg: TheGioi, ci: CanvasItem, o: Dictionary, cm: float) -> void:
-	var e: Dictionary = o.e; var t: float = o.t; var M := moi(); var luot := Hinh.lay(String(tg.v.S.canh_gioi[tg.v.canh_gioi].ma) + "_luot")
+	var e: Dictionary = o.e; var t: float = o.t; var M := moi(); var luot := NhanVat.tam(tg.v, String(tg.v.S.canh_gioi[tg.v.canh_gioi].ma) + "_luot")
 	for i in e.ds.size():
 		var s: float = t - i * e.moi
 		if s < 0: break
