@@ -89,10 +89,10 @@ static func tren(tg: TheGioi, ci: CanvasItem) -> void:
 	ChieuB.xa(ci)
 	for o in s.lan:
 		if o.tt == 1:
-			var e := VaoChau._e(o.u); var a := VaoChau.diem(o, maxf(0, e - 0.04)); var b := VaoChau.diem(o, minf(1, e + 0.04)); var p := VaoChau.diem(o, e); var h := Vector2(b.x - a.x, (b.y - a.y) * tg.D - (b.z - a.z))
-			_mon(tg, ci, o, Vector2(p.x, p.y * tg.D - p.z), h.angle(), 1.0, 1.0)
+			var e := VaoChau._e(o.u); var cg := _cong(tg, o); var h := _mh(tg, o, minf(1, e + 0.04), cg) - _mh(tg, o, maxf(0, e - 0.04), cg)
+			_mon(tg, ci, o, _mh(tg, o, e, cg), h.angle(), 1.0, 1.0)
 		elif o.tt == 2:
-			var q: float = (s.t - o.het) / (0.42 if o.cuoi else 0.2); if q < 1: var p := VaoChau.diem(o, 1.0); var a := VaoChau.diem(o, 0.94); var h := Vector2(p.x - a.x, (p.y - a.y) * tg.D - (p.z - a.z)); _mon(tg, ci, o, Vector2(p.x, p.y * tg.D - p.z) + h.normalized() * 10 * q, h.angle(), 1 - q, 1.0)
+			var q: float = (s.t - o.het) / (0.42 if o.cuoi else 0.2); if q < 1: var cg := _cong(tg, o); var p := _mh(tg, o, 1.0, cg); var h := p - _mh(tg, o, 0.94, cg); _mon(tg, ci, o, p + h.normalized() * 10 * q, h.angle(), 1 - q, 1.0)
 static func _chau(ci: CanvasItem, t: Hinh.Tam, k: int, p: Vector2, co: float) -> void:
 	if co < 0.05: return
 	if absf(co - 1) < 0.01: Hinh.ve(ci, t, k, 0, roundf(p.x), roundf(p.y), Color(1, 1, 1, 1.3)); return
@@ -103,9 +103,40 @@ static func _net(p: Vector2, j: int, q: float, m: float) -> void:   # một nét
 	ChieuB.thuon(P, 3.6 * m, [Color(NET[0], 1.3), Color(NET[1], 1.3), Color(NET[2], 1.3)])
 static func _vet(tg: TheGioi, o: Dictionary, e0: float, e1: float, m: float) -> void:   # nét mực kéo sau món đang bay: mép tối, thân màu của món, lõi sáng mảnh
 	if e1 - e0 < 0.02: return
-	var P := PackedVector2Array(); var M: Array = tg.he_cua(o.n) if not (o.cuoi and VaoChau.so(tg.v).has("vang")) else VANG; var n := M.size(); var day: float = (19.0 if o.cuoi else 12.0) * sqrt(m) * float(VaoChau.so(tg.v).get("net", 1.0))
+	if _la_vang(tg, o): _but_vang(tg, o, e0, e1, m); return
+	var P := PackedVector2Array(); var M: Array = tg.he_cua(o.n); var n := M.size(); var day: float = (19.0 if o.cuoi else 12.0) * sqrt(m) * float(VaoChau.so(tg.v).get("net", 1.0))
 	for i in 14: var p := VaoChau.diem(o, lerpf(e0, e1, i / 13.0)); P.append(Vector2(p.x, p.y * tg.D - p.z))
 	var a := 2.0 + minf(0.99, 0.4 + m); ChieuB.thuon(P, day, [Color(Color(M[0]), a), Color(Color(M[clampi(n / 2, 1, n - 1)]), a), Color(Color(M[n - 1]), a)])
+# NHÁT CUỐI ÁNH VÀNG (Kết Đan trở lên): một ngọn bút lông to. Sợi bút chụm ở chỗ món đang bay, xơ dần về đuôi, giữa các sợi là khoảng hở. Chỉ là hình, đòn vẫn tính theo VaoChau.diem.
+# mỗi sợi: [lệch ngang, đuôi bắt đầu ở đâu, bề dày, màu (0 mép, 1 thân, 2 lõi)]
+const SOI := [[-0.96, 0.30, 0.13, 0], [0.98, 0.16, 0.12, 0], [-0.62, 0.05, 0.28, 1], [0.66, 0.30, 0.27, 1], [0.08, 0.0, 0.38, 1], [-0.30, 0.22, 0.20, 1], [0.38, 0.10, 0.17, 1], [-0.46, 0.44, 0.10, 2], [0.02, 0.18, 0.22, 2], [0.30, 0.52, 0.10, 2], [1.42, 0.48, 0.06, 1], [-0.80, 0.0, 0.05, 1]]
+static func _la_vang(tg: TheGioi, o: Dictionary) -> bool: return o.cuoi and VaoChau.so(tg.v).has("vang")
+static func _cong(tg: TheGioi, o: Dictionary) -> Vector2:   # đường bay nhìn dọc (đích ở ngay trên hay dưới người) thì gập làm đôi, nên uốn sang một bên cho ra nét vung
+	if not _la_vang(tg, o): return Vector2.ZERO
+	var a := _mh(tg, o, 0.0, Vector2.ZERO); var b := _mh(tg, o, 1.0, Vector2.ZERO); var g := _mh(tg, o, 0.5, Vector2.ZERO) - (a + b) / 2; var d := b - a
+	var n := d.normalized().orthogonal() if d.length() > 8 else Vector2.RIGHT; var ben := signf(n.dot(g)) if absf(n.dot(g)) > 6 else (1.0 if int(o.k) % 2 else -1.0)
+	return n * ben * lerpf(78.0, 16.0, clampf(absf(d.x) / 190.0, 0, 1))
+static func _mh(tg: TheGioi, o: Dictionary, e: float, cg: Vector2) -> Vector2: var p := VaoChau.diem(o, e); return Vector2(p.x, p.y * tg.D - p.z) + cg * sin(PI * e)
+static func _but_vang(tg: TheGioi, o: Dictionary, e0: float, e1: float, m: float) -> void:
+	var cg := _cong(tg, o); var S := PackedVector2Array(); var V := PackedVector2Array(); var n := 18; var L := 0.0
+	for i in n: S.append(_mh(tg, o, lerpf(e0, e1, i / (n - 1.0)), cg)); L += S[i].distance_to(S[maxi(0, i - 1)])
+	if L < 12: return
+	for i in n: V.append((S[mini(i + 3, n - 1)] - S[maxi(i - 3, 0)]).normalized().orthogonal())   # hướng ngang lấy trên một đoạn dài cho sợi khỏi gãy khúc ở chỗ quặt
+	var w := minf(26.0 * float(VaoChau.so(tg.v).get("net", 1.0)), L * 0.22); var a := 2.0 + minf(0.99, 0.4 + m); var ngoai := signf(cg.dot(V[n / 2])) if cg != Vector2.ZERO else 1.0
+	_soi(S, V, 0.30, 1.0, 0.0, w * 0.86 * sqrt(m), Color(VANG[0], a), 0.0)   # lòng nét, tối, chỉ ở nửa đầu
+	for i in SOI.size():
+		var k: Array = SOI[i]; var r := fposmod(i * 0.618 + 0.2, 1.0); var con := clampf((m - 0.55 * r) / 0.45, 0, 1); if con <= 0: continue   # chạm đất rồi thì từng sợi khô trước sau
+		_soi(S, V, minf(0.92, float(k[1]) + 0.5 * (1 - con) * r), 1.0 - 0.05 * absf(k[0]), w * float(k[0]) * ngoai, maxf(1.5, w * float(k[2])) * (0.35 + 0.65 * con), Color(VANG[k[3]], a), i * 2.1)
+	for i in 7:   # mực vàng văng ra phía ngoài đường vung
+		var f := 0.12 + 0.12 * i + 0.05 * sin(i * 3.1); var j := int(f * (n - 1)); var xa := (1 - f) * (0.4 + 0.6 * fposmod(i * 0.618, 1.0)); var p := S[j] + V[j] * ngoai * (w * 1.15 + 34 * xa) + Vector2(0, 22 * xa * xa); var d := V[j].orthogonal() * -(5.0 + 5 * fposmod(i * 0.37, 1.0)) + V[j] * ngoai * 2.5
+		ChieuB.thuon(PackedVector2Array([p - d, p, p + d]), 2.6 * (1 - 0.6 * xa) * sqrt(m), [Color(VANG[1], a), Color(VANG[2], a)])
+static func _soi(S: PackedVector2Array, V: PackedVector2Array, f0: float, f1: float, lech: float, day: float, mau: Color, pha: float) -> void:   # một sợi: to dần về đầu bút, nhọn ở đuôi
+	var s := ChieuB._np.size(); var n := S.size()
+	for i in 12:
+		var u := i / 11.0; var f := lerpf(f0, f1, u); var x := f * (n - 1); var j := mini(int(x), n - 2); var v := V[j].lerp(V[j + 1], x - j)
+		var p := S[j].lerp(S[j + 1], x - j) + v * lech * (lerpf(1.12, 0.34, smoothstep(0.5, 1.0, f)) + 0.09 * sin(f * 8.0 + pha)); var r := day * pow(u, 0.75) * minf(1.0, 0.35 + (1 - u) * 3.2)
+		ChieuB._np.append(p + v * r); ChieuB._np.append(p - v * r); ChieuB._nc.append(mau); ChieuB._nc.append(mau)
+	for i in 11: var j := s + i * 2; for q in [j, j + 1, j + 2, j + 1, j + 3, j + 2]: ChieuB._ni.append(q)
 static func _mon(tg: TheGioi, ci: CanvasItem, o: Dictionary, p: Vector2, goc: float, a: float, co: float) -> void:   # pháp bảo thật bay: kiếm chĩa theo đường, món khác ngả người theo đà
 	var t := Hinh.lay(o.ma + ("_vat-pham-lon" if o.cuoi else "_vat-pham"))
 	if t == null or a <= 0.03: return

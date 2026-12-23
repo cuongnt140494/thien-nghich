@@ -33,7 +33,7 @@ void fragment() {
 	else if (a > 5.5) a = (a - 6.0) * dam;
 	else if (a > 1.5) {
 		float v = smoothstep(0.8, 1.15, length((w - nguoi) / vec2(40.0, 54.0)));
-		a = a > 3.5 ? (a - 4.0) * mix(0.4, 1.0, v) : (a - 2.0) * mix(0.07, mix(0.5, 1.0, v), smoothstep(0.8, 1.2, length((w - nguoi) / vec2(18.0, 35.0)))) * dam;   // chỉ xóa đúng chỗ đè lên thân người, quanh đó vẫn thấy đòn
+		a = a > 3.5 ? (a - 4.0) * mix(mix(0.12, 0.4, smoothstep(0.75, 1.15, length((w - nguoi) / vec2(18.0, 36.0)))), 1.0, v) : (a - 2.0) * mix(0.07, mix(0.5, 1.0, v), smoothstep(0.8, 1.2, length((w - nguoi) / vec2(18.0, 35.0)))) * dam;   // chỉ xóa đúng chỗ đè lên thân người, quanh đó vẫn thấy đòn
 	}
 	if (ve_vien) {
 		if (i > 0) discard;
@@ -45,7 +45,7 @@ void fragment() {
 			s = texture(TEXTURE, UV + e).r + texture(TEXTURE, UV - e).r + texture(TEXTURE, UV + vec2(e.x, -e.y)).r + texture(TEXTURE, UV + vec2(-e.x, e.y)).r;
 			if (s < 0.002) discard;
 			COLOR = vec4(0.043, 0.039, 0.094, 1.0);
-		} else COLOR = m.r > 1.5 ? vec4(1.0) : m.r < 0.5 ? vec4(0.043, 0.039, 0.094, 1.0) : m.b < 0.5 ? vec4(0.627, 0.345, 0.925, 1.0) : vec4(0.549, 0.973, 0.918, 1.0);   // r = 0: viền tối quanh đạn quái; b = 0: nét tím của tinh anh và boss
+		} else COLOR = m.r > 1.5 ? vec4(1.0) : m.r < 0.5 ? vec4(0.043, 0.039, 0.094, 1.0) : m.b < 0.5 ? vec4(0.627, 0.345, 0.925, 1.0) : m.b > 1.5 ? vec4(0.918, 0.784, 0.510, 1.0) : vec4(0.549, 0.973, 0.918, 1.0);   // r = 0: viền tối quanh đạn quái; b = 0: nét tím của tinh anh và boss; b = 2: nét vàng nhạt quanh linh dược
 	} else {
 		if (m.b <= 1.5 && a < nguong(floor(w))) discard;
 		vec3 c = vec3(1.0);

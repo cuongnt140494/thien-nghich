@@ -58,6 +58,7 @@ static func bam(C, id: String) -> bool:   # true: đã lo xong, viên châu kh�
 		"chau-vao": if o_nguoi and not duoc(C, xem_): Tieng.phat("moi-van/chau-khoa"); return true
 	return false
 static func _chieu(ma: String) -> Array:   # hình và tên của nút. Người đầu theo công tắc nhan_vat.nghich.bat: Ngược Dòng hoặc lướt
+	if ma == SO.ds[0] and VaoChau.co(): return ["@chau", SL.chu("chieu.ten")]   # viên châu, vẽ đúng như nút trong trận
 	if ma == SO.ds[0] and SL.so.nhan_vat.get("nghich", {}).get("bat", false) and SL.hinh.has("nghich_nut"): return ["nghich_nut", SL.chu("chieu.ten")]
 	return [SO[ma].chieu, SL.chu("nhan-vat.%s.chieu" % ma)]
 static func _hinh(C, ma: String, nho: bool) -> String:
@@ -149,7 +150,8 @@ static func _o(gd: GiaoDien, r: Rect2, id: String, hinh: String, ten: String, ph
 	if id != "": gd.draw_rect(r, GiaoDien.SANG if re else Color("f0b84c", 0.75), false, 1.0)
 	var q := Hinh.lay(hinh); var gx := r.position.x + 31; var gy := r.position.y + r.size.y / 2
 	if tron: gd.hinh("huy-hieu-canh-gioi_khung", gx - 30, gy - 30)
-	if q: gd.hinh(hinh, gx - q.rong / 2, gy - q.cao / 2)
+	if hinh == "@chau": NutChau.ve(gd, gx - 30, gy - 30, {"hanh": 5, "nap": 0.0, "trong": -1.0, "tan": -1.0, "hut": -1.0, "day": 9.0})
+	elif q: gd.hinh(hinh, gx - q.rong / 2, gy - q.cao / 2)
 	var co := 20 if gd.rong_chu(ten, 20) <= r.size.x - 62 else 14; var ds_ := PackedStringArray([ten]) if co == 20 else gd.ngat(ten, r.size.x - 64, 14)
 	var y := gy + 2 - (ds_.size() - 1) * 8
 	for s in ds_: gd.chu(s, r.position.x + 62, y, co, GiaoDien.CHINH); y += 16

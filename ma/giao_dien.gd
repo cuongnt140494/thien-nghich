@@ -3,7 +3,7 @@ extends Node2D
 # GIAO DIỆN, vẽ ở cỡ thiết kế rồi phóng theo số nguyên. Khung, nút, chữ lấy từ ban-do/giao-dien và menu/bo-phan, câu chữ từ chu.json.
 # Mỗi khung hình vẽ lại hết; nút khai báo lúc vẽ nên màn nào có nút nào thì bấm được nút đó.
 var C                                   # chính
-const BAN := "0.6.11"
+const BAN := "0.6.13"
 var W := 960.0
 var H := 540.0
 var cham := false                       # đang chơi bằng ngón tay
@@ -194,7 +194,13 @@ func ngat(s: String, rong: float, co := 14) -> PackedStringArray:
 	if d != "": ra.append(d)
 	return ra
 func doan(s: String, x: float, y: float, rong: float, co := 14, mau := CHINH, canh := "c", cach := 15.0) -> float:   # trả về y dòng kế
-	for d in ngat(s, rong, co): chu(d, x, y, co, mau, canh); y += cach
+	var D_ := ngat(s, rong, co)
+	if canh == "c" and D_.size() > 1 and rong_chu(D_[-1], co) < rong * 0.34:   # dòng cuối rớt lại một hai chữ: ngắt sớm hơn cho các dòng cân nhau, số dòng giữ nguyên
+		for he in [0.86, 0.74, 0.62]:
+			var E_ := ngat(s, rong * he, co)
+			if E_.size() != D_.size(): break
+			D_ = E_
+	for d in D_: chu(d, x, y, co, mau, canh); y += cach
 	return y
 func nut(id: String, r: Rect2, s: String, chinh := false, khoa := false) -> void:
 	r = Rect2(r.position.round(), Vector2(round(r.size.x), 40 if r.size.y > 33 else 30))   # nút chỉ kéo ngang, cao khác 30 và 40 thì viên đá đỏ bị lặp

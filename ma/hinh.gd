@@ -172,7 +172,7 @@ func nap(ms: float, ranh := true) -> void:
 	if ranh and not de_danh.is_empty(): hang_doi.append_array(de_danh); de_danh.clear()
 	if not da_xep:
 		da_xep = true
-		hang_doi = SL.hinh.keys().filter(func(m): return not SL.hinh[m].has("tach") and not SL.hinh[m].has("cua") and (not m.contains("_nhip-lon") or m.contains("_don-goc_")) and not m.begins_with("chuyen") and not m.begins_with("kq-") and not m.begins_with("nv-") and not CotLoiVe.la_than(m) and (not m.begins_with("phan-than_") or m == "phan-than_dat"))   # boss nạp riêng, trước khi ra vài giây
+		hang_doi = SL.hinh.keys().filter(func(m): return not SL.hinh[m].has("tach") and not SL.hinh[m].has("cua") and (not m.contains("_nhip-lon") or m.contains("_don-goc_")) and not m.begins_with("chuyen") and not m.begins_with("kq-") and not m.begins_with("nv-") and not CotLoiVe.la_than(m) and (not m.begins_with("phan-than_") or (m == "phan-than_dat" and CotLoi.SO.bat.phan)))   # boss nạp riêng, trước khi ra vài giây
 		hang_doi = hang_doi.filter(NhanVat.nen_nap)   # chỉ nạp sẵn áo của người đang chọn
 		var uu := func(m: String) -> int:   # thứ hay gặp trước, boss và cảnh giới sau để sau
 			for i in UU.size():

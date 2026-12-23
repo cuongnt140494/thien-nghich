@@ -42,7 +42,7 @@ static func danh(v: Van, w: Dictionary, dt: float, g: Vector2, hs: float) -> voi
 				var q: Quai = C.ds[C.k]
 				if q.chet: var r := v.gan_nhat(q.x, q.y, 130.0); if r: q = r
 				_quay(C, q)
-				_vien(v, c, p + (C.h as Vector2).normalized() * 17.0, 21.0, q, c.sat, C.k); C.k += 1; C.phun = C.t
+				_vien(v, c, p + (C.h as Vector2).normalized() * 22.0, 28.0, q, c.sat, C.k); C.k += 1; C.phun = C.t
 			elif C.k >= C.ds.size() and C.t >= dau - C.cach + 0.24: C.tt = "ngoi"; C.t = 0.0; C.nghi = v.R.randf_range(0.1, 0.3) if xa < 130 else 0.0
 		"ngoi":
 			if w.t <= 0 and C.t > 0.04:
@@ -77,7 +77,7 @@ static func danh(v: Van, w: Dictionary, dt: float, g: Vector2, hs: float) -> voi
 			var buoc := clampf(con * (0.9 if chay else 0.72), K.buoc[0], K.buoc[1] + clampf(xa - 170, 0, 70))
 			C["p0"] = p; C["p1"] = p + (dich - p).normalized().rotated(le) * minf(buoc, con); C["dai"] = 0.25 + buoc * 0.0008; C["cao"] = 15.0 + buoc * 0.17; C.h = C.p1 - C.p0; C.tt = "nhun"; C.t = 0.0
 static func _gat(v: Van, C: Dictionary, luc: float) -> void:   # chỗ cóc ngồi thì quái nhỏ giạt ra một chút, không đứng đè lên nó
-	for q in v.quanh(C.x, C.y + 10, 14.0):
+	for q in v.quanh(C.x, C.y + 10, 18.0):
 		if q.bac == "": var h := Vector2(q.x - C.x, q.y - C.y - 4); var n := h.normalized() if h.length() > 1 else Vector2(1, 0); q.kx = n.x * luc; q.ky = n.y * luc
 static func _quay(C: Dictionary, q: Quai) -> void: C.h = Vector2(q.x - C.x, q.y - C.y)
 static func _moi(v: Van, p: Vector2, g: Vector2, n: int, D: Dictionary) -> Array:   # con gần cóc trước, mỗi viên một con, chỉ lấy con đang thấy trên màn
@@ -139,10 +139,11 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 			var C: Dictionary = o.q
 			if tg.v.t - C.get("vt", 0.0) > 0.08: C.px = C.x; C.py = C.y; C.pz = C.z   # luật đang nghỉ (hóa phàm, cảnh dừng): đứng yên, đừng rung
 			var z: float = lerpf(C.pz, C.z, tg.a)
-			o["chan"] = 22 if absf(x - tg.nmx()) > 50 else 0   # đứng xa người thì nổi hơn quái chung quanh, gần người thì xếp đúng chân
-			if o.viec == "bong": Hinh.ve(ci, Hinh.lay("bong"), clampi(3 - int(z / 14), 1, 3), 0, x, y, tg.BONG_NHO); return
+			var ny := tg.nmy()
+			o["chan"] = 64.0 if absf(x - tg.nmx()) > 50 or y >= ny else clampf(ny - 1.0 - y, 0.0, 64.0)   # nổi hơn bầy quái chung quanh; đứng ngay sau lưng người thì nổi tới sát người là thôi, không đè lên
+			if o.viec == "bong": Hinh.ve(ci, Hinh.lay("bong"), clampi(4 - int(z / 14), 1, 4), 0, x, y, tg.BONG_NHO); return
 			var h: Vector2 = C.h; var g := atan2(h.y, absf(h.x)); var huong := "toi" if g > 0.30 else ("di" if g < -0.38 else "ngang")
-			NetBut.ve_khung(ci, "coc-nho_" + huong, "truoc", (_khung(C) + 0.5) / 25.0, x, y - roundf(z * CE), Color(1.34, 1.38, 1.22, 1), h.x < 0)   # lưng cóc sáng một nấc cho khỏi lẫn với xác sống
+			NetBut.ve_khung(ci, "coc-nho_" + huong, "truoc", (_khung(C) + 0.5) / 25.0, x, y - roundf(z * CE), Color(1, 1, 1, 1), h.x < 0)
 		"soi": _soi(ci, o, Vector2(x, y - NGUC * CE), Vector2(round(o.x1), round(o.y1 * tg.D) - NGUC * CE), cm)
 static func _khung(C: Dictionary) -> int:
 	match C.tt:
@@ -166,15 +167,19 @@ static func _soi(ci: CanvasItem, o: Dictionary, a: Vector2, b: Vector2, cm: floa
 	for i in n + 1:
 		var f := (i + (0.0 if i == 0 or i == n else 0.7 * (_ng(sd, i) - 0.5))) / n; var lech := 0.0 if i == 0 or i == n else (1.0 if (i + o.sd) % 2 == 0 else -1.0) * lerpf(2.5, 9.5, _ng(sd, i + 40)) + (_ng(o.sd, i + 80) - 0.5) * L * 0.10
 		P.append((a + u * L * f + t * lech - Vector2(0, sin(f * PI) * L * 0.06)).round())
-	var ra: float = clampf((o.t + 0.02) / 0.06, 0.0, 1.0); var tan: float = clampf((o.t - 0.22) / 0.18, 0.0, 1.0); var day: float = maxf(0.6, 1.0 - 0.13 * o.so)
-	for lop in 3:
-		if lop == 2 and tan > 0.3: continue
-		for i in n:
-			var f := (i + 0.5) / n
-			if f > ra + 0.05 or _ng(o.sd, i + 7) < tan * 1.25 - 0.25 * f: continue
-			var r: float = [7.0, 4.4, 2.0][lop] * lerpf(1.0, 0.68, f) * day
-			if lop == 2 and f > 0.8 - 0.15 * o.so: continue
-			ci.draw_line(P[i], P[i + 1], Color(Color(LAM[[0, 5 if tan < 0.25 else (4 if tan < 0.6 else 3), 7][lop]]), 1.0 + cm), maxf(1.0, r))
+	var ra: float = clampf((o.t + 0.02) / 0.06, 0.0, 1.0); var tan: float = clampf((o.t - 0.22) / 0.18, 0.0, 1.0); var day: float = maxf(0.72, 1.0 - 0.09 * o.so)   # đủ dày và đứng yên hơn năm khung thì mới thấy được sợi sét chạy qua những ai
+	var c := 1.0 + cm; var lam := Color(Color(LAM[5 if tan < 0.25 else (4 if tan < 0.6 else 3)]), c); var muc := Color(Color(LAM[0]), c); var loi := Color(Color(LAM[7]), c); var doan: Array[PackedVector2Array] = []; var dang := PackedVector2Array()
+	for i in n:   # những khúc còn liền nhau thì vẽ chung một nét, chỗ gãy không hở
+		var f := (i + 0.5) / n
+		if f > ra + 0.05 or _ng(o.sd, i + 7) < tan * 1.25 - 0.25 * f:
+			if dang.size() > 1: doan.append(dang)
+			dang = PackedVector2Array(); continue
+		if dang.is_empty(): dang.append(P[i])
+		dang.append(P[i + 1])
+	if dang.size() > 1: doan.append(dang)
+	for D_ in doan: ChieuB.net(D_, [7.0 * day], [muc])
+	for D_ in doan: ChieuB.net(D_, [4.6 * day] if tan > 0.3 else [4.6 * day, 2.6 * day], [lam, loi])
+	ChieuB.xa(ci)
 static func _ng(a: int, b: int) -> float: return fposmod(sin(a * 12.9898 + b * 78.233) * 43758.5453, 1.0)
 static func ve_dan(tg: TheGioi, ci: CanvasItem, b: Dictionary) -> void:
 	var x: float = tg.mx(b); var y: float = tg.my(b)

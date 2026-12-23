@@ -128,7 +128,7 @@
  },
  "do_roi": {
   "bon_bac": {
-   "ghi_chu": "Bốn bậc Phàm, Linh, Tiên, Thần. thach: [bậc, số món, tỉ lệ]. ruong: có rơi rương. gop: từ bao nhiêu món Phàm nằm bãi thì gộp, ô gộp rộng bao nhiêu px",
+   "ghi_chu": "Bốn bậc Phàm, Linh, Tiên, Thần. thach: [bậc, số món, tỉ lệ]. ruong: có rơi rương. gop: từ bao nhiêu món Phàm nằm bãi thì gộp, ô gộp rộng bao nhiêu px. ruong là số thì là tỉ lệ; thach_thay là linh thạch rơi khi không có rương",
    "gia_tri": {
     "linh-khi": [
      1,
@@ -174,7 +174,14 @@
        0.5
       ]
      ],
-     "ruong": true
+     "ruong": 0.33,
+     "thach_thay": [
+      [
+       2,
+       1,
+       1
+      ]
+     ]
     },
     "hoa-than": {
      "khi_cao": 3,

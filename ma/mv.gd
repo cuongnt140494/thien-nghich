@@ -19,6 +19,7 @@ static func gop(S: Dictionary, chu: Dictionary, hinh: Dictionary) -> void:
 		var n: float = SO.nhe.get(str(int(c.cap)), 1.0)
 		for k in ["mau", "sat_thuong"]: if c[k] > 1: c[k] = 1 + (c[k] - 1) * n
 		c.sat_thuong = SO.get("suc", {}).get(str(int(c.cap)), c.sat_thuong)   # sức đánh từng trọng đặt thẳng, đo bằng máy chơi
+		c["tran_don"] = float(SO.get("tran_don", {}).get(str(int(c.cap)), 9.0))   # một đòn lấy nhiều nhất mấy phần thanh máu
 		if SO.luat.get(str(int(c.cap)), "") != "": c.hon_day = 0.0   # hồn đứng dậy là luật của trọng thứ bảy, các trọng khác thôi
 
 func _init(v: Van, o: Dictionary) -> void:   # gọi trong Van._init, trước khi lập bản đồ

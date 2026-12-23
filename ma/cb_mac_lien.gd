@@ -102,7 +102,7 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 			if o.t < 1.45: o.x = tg.v.x; o.y = tg.v.y; x = tg.nmx(); y = tg.nmy()
 			if o.lop_ == "truoc":   # cánh rụng nằm rạp xuống đất thì người bước lên trên, không bị cánh che; lúc lớp hai vừa bật cũng vậy
 				var duoi: bool = (o.t > 1.38 or absf(o.t - 0.66) < 0.09) and absf(tg.nmx() - o.x) < 200 and absf(tg.nmy() - o.y * D) < 130; o["chan"] = minf(60.0, tg.nmy() - o.y * D - 5) if duoi else 60.0
-			NetBut.ve_khung(ci, MA, o.lop_, o.t, x, y, Color(1, 1, 1, 7))
+			NetBut.ve_khung(ci, MA, o.lop_, o.t, x, y, Color(1, 1, 1, 3 if o.lop_ == "truoc" else 7))   # cánh trước mặt thưa đi quanh người, không bao giờ mất dấu nhân vật
 			if o.lop_ == "truoc" and not tg.v.set_.is_empty(): _bao(tg, ci, o, x, y)
 			if o.lop_ == "dat":   # khoảng lặng: gợn mực chậm loang ra ngoài đài sen, đứt đoạn, không khép vòng
 				for j in 3:

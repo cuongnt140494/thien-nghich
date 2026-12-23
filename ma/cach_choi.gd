@@ -42,6 +42,7 @@ func ve() -> void:
 	for i in 4:
 		var r: Rect2 = fr[i]; var cuon := fposmod(g.t * 150, 384.0) if i == 0 else (_x3(r) if i == 2 else 0.0)
 		g.manh9("khung-nho_9-manh", r, 10, 10); _nen(Rect2(r.position + Vector2(3, 3), r.size - Vector2(6, 6)), Vector2(cuon + i * 70, 40 + i * 50), Color(0.62, 0.62, 0.7) if i < 3 else Color(0.3, 0.3, 0.38))
+		if i == 1 and CachChoiLo.co(g): CachChoiLo.nen(self, r)
 		if i < 3: o[i].visible = true; o[i].position = r.position + Vector2(3, 3); o[i].size = r.size - Vector2(6, 6); o[i].queue_redraw()
 		var ds: PackedStringArray = [loi[i]]
 		if g.rong_chu(loi[i], co) > r.size.x + 14 or (luoi and ". " in loi[i]):
@@ -106,12 +107,12 @@ func _ghep(r: Rect2) -> void:   # pháp bảo gặp công pháp hợp thì hóa 
 	var mm := clampf(q / 0.3, 0, 1) * clampf((V - q) / 0.3, 0, 1); var no := clampf((q - 1.35) / 0.35, 0, 1); var nhun := sin(clampf((q - 1.0) / 0.35, 0, 1) * PI) * 9
 	var cy := roundf(r.position.y + r.size.y / 2)
 	var pa: Vector2; var pb: Vector2; var pe: Vector2
-	if hep: pa = Vector2(r.position.x + r.size.x * 0.30, r.position.y + 36); pb = Vector2(r.position.x + r.size.x * 0.74, r.position.y + 36); pe = Vector2(r.position.x + r.size.x * 0.52, r.end.y - (44 if r.size.y >= 138 else 30))
-	else: pa = Vector2(r.position.x + r.size.x * 0.165, cy); pb = Vector2(r.position.x + r.size.x * 0.485, cy); pe = Vector2(r.position.x + r.size.x * 0.83, cy)   # chừa chỗ cho dấu cộng
+	if hep: pa = Vector2(r.position.x + r.size.x * 0.31, r.position.y + 36); pb = Vector2(r.position.x + r.size.x * 0.80, r.position.y + 36); pe = Vector2(r.position.x + r.size.x * 0.52, r.end.y - (44 if r.size.y >= 138 else 30))
+	else: pa = Vector2(r.position.x + r.size.x * 0.19, cy); pb = Vector2(r.position.x + r.size.x * 0.495, cy); pe = Vector2(r.position.x + r.size.x * 0.835, cy)   # chừa chỗ cho dấu cộng, ô đầu khỏi chui dưới số 4
 	pa.x += nhun; pb.x -= nhun
 	_o(pa, o1, false, mm); _o(pb, o1, true, mm); g.draw_texture(a.tex, (pa - a2).round(), Color(1, 1, 1, mm)); g.draw_texture(b.tex, (pb - a2).round(), Color(1, 1, 1, mm))
 	g.chu("+", (pa.x + pb.x) / 2, pa.y + 9, 28, GiaoDien.VANG, "c", true, mm)
-	if not hep: g.chu("=", (pb.x + pe.x) / 2 - 7, cy + 9, 28, GiaoDien.VANG, "c", true, mm)
+	if not hep: g.chu("=", (pb.x + pe.x) / 2 - 5, cy + 9, 28, GiaoDien.VANG, "c", true, mm)
 	if no > 0:
 		if no < 1: g.draw_arc(pe, 20 + 46 * no, 0, TAU, 36, Color("fff0ac", 1 - no), 4 - 3 * no)
 		g.draw_texture(e.tex, (pe - e2 - Vector2(0, (1 - no) * 6)).round(), Color(1, 1, 1, mm * no))
@@ -145,6 +146,7 @@ func _chay(c: O) -> void:   # chạy sang phải, kiếm tự bay tới chém y�
 	var qx: float = lerpf(w + 50, dich, clampf(u / 0.95, 0, 1)) - maxf(0, u - 0.95) * 150
 	if u < 0.95: _dung(c, "du-hon_di", int(t * 12) % 10, 6, round(qx), qy, Color.WHITE, 16)
 	elif u < 0.95 + 0.7: _dung(c, "du-hon_chet", mini(9, int((u - 0.95) * 14)), 6, round(qx), qy, Color.WHITE, 0)
+	if CachChoiLo.co(g): CachChoiLo.chay(self, c, u - 0.95, dich, qy)
 	_dung(c, "luyen-khi_chay", int(t * 14) % 12, 2, px, py)
 	if CachChoiLo.co(g): CachChoiLo.lua(g, c, Vector2(px + 18, py - 40), Vector2(dich + 8, qy - 22), u); return
 	if u > 0.62 and u < 1.12:   # thanh kiếm

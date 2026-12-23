@@ -130,7 +130,7 @@ func _init(o := {}) -> void:
 	map = BanDo.new(hat, S.ban_do, S.cong_phap.keys(), S.don_vi.he_so_doc, SL.hinh)
 	for k in S.dang_cuoi:
 		var d: Dictionary = S.dang_cuoi[k]
-		if d.has("hai") or d.get("nghi", false): continue   # nghi: dạng đang vẽ lại, tạm không ra thẻ và công thức; ván dở đang cầm nó vẫn chơi tiếp được
+		if d.get("hai") is Array or d.get("nghi", false): continue   # nghi: dạng đang vẽ lại, tạm không ra thẻ và công thức; ván dở đang cầm nó vẫn chơi tiếp được
 		if not dang.has(d.phap_bao): dang[d.phap_bao] = {}
 		dang[d.phap_bao][d.cong_phap] = k
 	x = map.W / 2.0; y = map.H / 2.0 + 40; px = x; py = y
@@ -966,6 +966,7 @@ func trung_don(luong: float, tu: String, nx := INF, ny := INF) -> bool:   # nx, 
 	if ho_the > t: luong *= 1 - S.kinh_te.dan_ho_the.giam_sat_thuong_nhan; _chuong_do(nx, ny)
 	var goc_don := luong
 	luong *= 1 - cs.get("giam_sat_thuong_nhan", 0.0)
+	luong = minf(luong, cs.mau * float(dk.get("tran_don", 9.0)))   # một đòn không bao giờ lấy quá chừng này máu: đang đầy máu mà gục trong một vòng báo đòn thì oan
 	if tl.has("dai-quy-ho-than"): KhoiChieu.them(self, tl["dai-quy-ho-than"], S.dang_cuoi["dai-quy-ho-than"].nhip_lon.tich.bi_danh)   # bị đánh thì oán khí dồn vào quỷ
 	mau -= luong; bat_tu = S.nhan_vat.bat_tu_sau_trung; CongPhapMoi.mat_mau(self, luong)
 	if cs.get("phan_don", 0.0) > 0: ev("phan-don", {"x": x, "y": y, "r": S.loi_choi_luat.phan_don.ban_kinh}); gay_vung(x, y, S.loi_choi_luat.phan_don.ban_kinh, goc_don * cs.phan_don, "phan-don", 14)

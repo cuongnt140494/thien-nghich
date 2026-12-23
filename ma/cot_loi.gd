@@ -68,7 +68,7 @@ func _init(v_: Van) -> void:
 	var s: Dictionary = v.S.get("cot_loi", {})
 	for k in s: if C.has(k) and s[k] is Dictionary: C[k].merge(s[k], true)
 	if C.vao.bat: hanh = int(C.vao.dau_van)
-func nut_tt() -> Dictionary: return {"hanh": hanh, "nap": nap, "trong": vc.t if VaoChau.an(v) else -1.0, "tan": vc_tan if vc.is_empty() else (vc.t - vc.ra if vc.pha == 2 else -1.0), "hut": hut_t if hut_t < 9 else -1.0, "day": day_t if hanh >= 5 else 0.0}
+func nut_tt() -> Dictionary: return {"hanh": hanh, "nap": nap, "trong": vc.t if VaoChau.an(v) else -1.0, "tan": vc_tan if vc.is_empty() else (vc.t - vc.ra if vc.pha == 2 else -1.0), "hut": hut_t if hut_t < 9 else -1.0, "day": day_t if hanh >= 5 else 0.0, "hang": v.canh_gioi}
 func dong_goi() -> Dictionary: return {"hanh": hanh if vc.is_empty() else 5, "nap": nap, "vong": vong, "sao": sao, "cho": than_cho + (1 if than_t >= 0 and b_kieu != "dam" else 0), "lan": than_lan, "do": do_roi, "nhap": da_nhap, "mon": mon.get("ma", ""), "tu": phan.tu if phan else 0.0}
 func mo_goi(d: Dictionary) -> void:
 	hanh = d.hanh; nap = d.nap; vong = d.vong

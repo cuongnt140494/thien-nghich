@@ -247,7 +247,12 @@ func ve_nut(gd: GiaoDien, v: Van, x: float, y: float) -> void:   # x, y: góc kh
 # Câu nhắc cho người mới chơi nàng: mỗi câu một lần trên máy này, nhớ trong C.mo.lo (từng bit), mỗi lúc một câu
 func _nhac(gd: GiaoDien, v: Van, du: bool, moi: float, lac: float, khoa: bool) -> void:
 	var C = gd.C; var da: int = int(C.mo.get("lo", 0))
-	if da == 15 or C.may != null or v.trang_thai != "choi" or not gd.tin.is_empty() or khoa: return
+	if da == 15 or C.may != null or v.trang_thai != "choi" or khoa: return
+	if not gd.tin.is_empty():   # lần đầu nút sáng thì dòng đang hiện nhường chỗ ngay, để câu nhắc bấm không trễ mấy giây
+		if du and moi > 0.2 and not da & 2:
+			gd.tin[0].lau = minf(gd.tin[0].lau, maxf(gd.tin[0].t, 0.9) + 0.25); C.mo["lo"] = da | 2; C.luu()
+			gd.tin.insert(1, {"s": SL.chu("nhan-vat.thu-lo.huong-dan.2." + ("dien-thoai" if gd.cham else "may-tinh"), {"phim": "Space"}), "mau": "f8b858", "t": 0.0, "lau": 3.8, "gap": false})
+		return
 	var bit := 0; var cau := ""
 	if du and moi > 0.2 and not da & 2: bit = 2; cau = "huong-dan.2." + ("dien-thoai" if gd.cham else "may-tinh")
 	elif not da & 8 and lac >= 0 and lac < 0.4: bit = 8; cau = "lo.chua"

@@ -3,7 +3,7 @@ extends RefCounted
 # Đòn thường: lưới nhỏ quăng cầu vồng từ tay, chụp ba bốn con, thắt chúng lại, giật hai nhịp rồi sờn đứt, để rơi hai quả chì trên cỏ. Chì trên cỏ chính là thước đo: đủ mười bốn quả thì cả đám nhấc lên, bay chụm một chỗ, thành vành của lưới trời.
 # Cú lớn: vành úp xuống lùa bầy vào giữa, miệng túm, dây trời giật ngang kéo bao qua sân, con ở trước bị xúc vào, con hai bên bị hất dạt; khựng; giật một nhịp; bung, cả mẻ lăn ra theo đà.
 # Hình: thien-loi-vong (56 khung), _luoi-1, _luoi-2 (22 khung), _chi (12 khung), đều 25 khung mỗi giây. Đường đi của bao và chỗ nằm trong bao khớp với hình.
-const SO := {"sat_thuong": 190.0, "so_tia": 5, "hoi": 0.9, "tam": 330, "moi_tia": {"them": 1}, "bat": 74, "giat": [0.5, 0.5],
+const SO := {"sat_thuong": 190.0, "so_tia": 5, "hoi": 0.9, "tam": 330, "moi_tia": {"them": 1}, "bat": 92, "giat": [0.5, 0.5], "nhe_hai": 0.72,
 	"nhip_lon": {"dat": "dong", "toi_thieu": 5.0, "thay_don": 2.3, "ban_kinh": 150, "sat_thuong": 220.0, "tam": 420, "le": 130, "no": 0.8, "phan_ung": {}, "tich": {"day": 14, "tu_day": 0.0, "trung": 0, "giet": 0},
 		"phan": {"gat": 0.5, "bung": 1.3}, "trong_bao": 24, "up_bat": 21}}
 const IM := true           # không rắc chớp nhỏ trúng đích của món gốc lên bầy, để nhìn rõ mặt lưới
@@ -117,14 +117,27 @@ static func lon(v: Van, w: Dictionary, N: Dictionary, K: Dictionary) -> void:
 	v.sau_do(T0 + HET / 25.0, func(): for c: Dictionary in me: if not c.q.chet: v.choang(c.q, 0.7); v.cham(c.q, 0.5, 1.5))
 
 # ---------- ĐÒN THƯỜNG ----------
-const CUM := [[-16, -1, 0.2], [15, 1, -0.2], [-2, 7, 0.06], [3, -9, -0.08], [-24, 7, 0.3], [23, 8, -0.3], [-12, -12, 0.12], [16, -12, -0.12]]   # chỗ đứng khi bị thắt lại (px màn), ngả vào nhau
+const CUM := [[-20, -1, 0.2], [19, 1, -0.2], [-3, 9, 0.06], [4, -11, -0.08], [-31, 8, 0.3], [30, 9, -0.3], [-15, -15, 0.12], [20, -15, -0.12]]   # chỗ đứng khi bị thắt lại (px màn), ngả vào nhau
 static func danh(v: Van, w: Dictionary, _dt: float, g: Vector2, hs: float) -> void:
 	if w.t > 0: return
 	var c: Dictionary = w.v; var S: Dictionary = c.D; var ma: String = c.ma; var q0 := v.dong_nhat(g.x, g.y, S.tam)
 	if q0 == null: w.t = 0.2; return
 	w.t = c.hoi; var T := Vector2.ZERO; var ds := v.quanh(q0.x, q0.y, 52)
 	for q in ds: T += Vector2(q.x, q.y)
-	T = T / ds.size() if ds.size() > 0 else Vector2(q0.x, q0.y); w["lan_"] = w.get("lan_", 0) + 1; var k: int = w.lan_ % 2; var tr := T.x < g.x; var sat: float = c.sat * hs; var giu := []; var r: float = S.bat * minf(1.35, c.pv)
+	T = T / ds.size() if ds.size() > 0 else Vector2(q0.x, q0.y); w["lan_"] = w.get("lan_", 0) + 1; var k: int = w.lan_ % 2
+	var T2 := _cho_hai(v, g, T, S.tam) if hs == 1.0 else Vector2.INF   # còn đám nữa ở chỗ khác thì quăng luôn tấm thứ hai, mỗi tấm nhẹ tay hơn; chỉ có một đám thì một tấm đủ lực
+	_quang(v, w, g, T, k, c.sat * hs * (1.0 if T2 == Vector2.INF else float(S.nhe_hai)), true, hs)
+	if T2 != Vector2.INF: v.sau_do(0.15, func(): _quang(v, w, Vector2(v.x, v.y), T2, 1 - k, c.sat * float(S.nhe_hai), false, 1.0))
+static func _cho_hai(v: Van, g: Vector2, T: Vector2, tam: float) -> Vector2:   # đám đông thứ hai, cách tấm đầu ít nhất một bề lưới, còn thấy được trên màn
+	var ds := v.quanh(g.x, g.y, tam); var c := g if v.nhin_g == Vector2.INF else v.nhin_g; var tot := Vector2.INF; var diem := 1.5
+	for i in mini(14, ds.size()):
+		var q: Quai = ds[v.R.randi() % ds.size()]; var p := Vector2(q.x, q.y)
+		if p.distance_to(T) < 150.0 or absf(q.x - c.x) > v.nhin.x - 60 or absf(q.y - c.y) > v.nhin.y - 80: continue
+		var m := float(v.quanh(p.x, p.y, 62.0).size()) + (3.0 if q.bac != "" else 0.0)
+		if m > diem: diem = m; tot = p
+	return tot
+static func _quang(v: Van, w: Dictionary, g: Vector2, T: Vector2, k: int, sat: float, chinh: bool, hs: float) -> void:
+	var c: Dictionary = w.v; var S: Dictionary = c.D; var ma: String = c.ma; var tr := T.x < g.x; var giu := []; var r: float = S.bat * minf(1.35, c.pv)
 	v.ev("cb", {"ma": ma, "viec": "luoi", "x": T.x, "y": T.y, "x0": g.x, "y0": g.y, "q": k + 1, "trai": tr}); v.ev("ra-don", {"ma": ma, "x": g.x, "y": g.y, "theo": hs == 1.0})
 	v.sau_do(0.32, func():
 		var gan := v.quanh(T.x, T.y, r * 1.3); gan.sort_custom(func(a: Quai, b: Quai) -> bool: return (a.x - T.x) ** 2 + (a.y - T.y) ** 2 < (b.x - T.x) ** 2 + (b.y - T.y) ** 2)
@@ -137,7 +150,7 @@ static func danh(v: Van, w: Dictionary, _dt: float, g: Vector2, hs: float) -> vo
 			if q.bac == "" and q.tt == 0: v.choang(q, 0.4); PhanUng.goi(v, [q], T, _da_nho(o, 8.0), Vector2.ZERO)
 			else: v.cham(q, 0.5, 0.6))
 	for j in 2: v.sau_do([0.48, 0.6][j], func(): for o in giu: _giat(v, o, sat * S.giat[j], ma, [12.0, 15.0][j]))
-	v.sau_do(0.68, func():   # lưới sờn đứt, để rơi hai quả chì
+	if chinh: v.sau_do(0.68, func():   # lưới sờn đứt, để rơi hai quả chì (chỉ tấm đầu: thanh tích lũy vẫn đầy đúng nhịp cũ)
 		var P := Vector2(v.x, v.y); var u := (T - P).normalized() if T.distance_to(P) > 5 else Vector2.RIGHT; var xa := T.distance_to(P)   # dây đứt, chì bật ngược về phía người quăng, rơi rải quanh chân
 		for j in 2: _roi_chi(v, w, P + u.rotated((v.R.randf_range(0.35, 1.0)) * (1 if j == 0 else -1)) * minf(xa, v.R.randf_range(62, 125)), T)
 		if hs == 1.0: KhoiChieu.them(v, w, 2.0))
@@ -183,7 +196,7 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 	match o.viec:
 		"luoi":   # sáu khung đầu bay từ tay người tới chỗ chụp: dời hình cho đường bay trong hình khớp với quãng thật
 			var i: float = o.t * 25.0; var a: Array = A0[o.so_ - 1]; var e1 := 1 - pow(1 - minf(1.0, i / 6.0), 1.6); var e2 := 1 - pow(1 - minf(1.0, floorf(i) / 6.0), 1.6); var b := -1.0 if o.trai else 1.0
-			NetBut.ve_khung(ci, o.m, o.l, o.t, round(x + (o.x0 + 16 * b - o.x) * (1 - e1) - a[0] * b * (1 - e2)), round(y + (o.y0 - o.y) * D * (1 - e1) - a[1] * D * (1 - e2)), Color(1.45, 1.42, 1.36, 1 + cm), o.trai)   # dây lưới sáng một nấc cho nổi trên lưng quái
+			NetBut.ve_khung(ci, o.m, o.l, o.t, round(x + (o.x0 + 16 * b - o.x) * (1 - e1) - a[0] * b * (1 - e2)), round(y + (o.y0 - o.y) * D * (1 - e1) - a[1] * D * (1 - e2)), Color(1, 1, 1, 1 + cm), o.trai)
 		"chi":   # chì bật khỏi cỏ, vút lên chụm lại trên đầu bầy, mỗi quả kéo một sợi sáng mảnh
 			var dich := Vector2(x, y - 190)
 			var dau := []; var ms := [Color(Color("0c081b"), 1 + cm), Color(Color("28648c"), 1 + cm), Color(Color("98dfe6"), 1 + cm)]

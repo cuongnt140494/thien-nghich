@@ -417,7 +417,8 @@ func _su_kien() -> void:
 			"giet":
 				if not e.q.ma in so_tay.quai: ghi("quai", e.q.ma)
 				if e.q.bac == "boss" and e.n != "thang": khung("boss_chet"); _lai("boss_chet"); gd.tin_ngan(SL.chu("quai.%s.bi-diet" % e.q.ma), "fff0ac", 3.0)
-				elif e.q.bac != "" and e.n != "thang": khung("tinh_anh_chet"); gd.tin_ngan(SL.chu("thong-bao.ruong-tinh-anh"), "f0b84c")
+				elif e.q.bac != "" and e.n != "thang": khung("tinh_anh_chet")
+			"co-ruong": gd.tin_ngan(SL.chu("thong-bao.ruong-tinh-anh"), "f0b84c")
 			"no": if e.has("nang"): khung("don_nang_cham_dat")
 			"pbm-no": PhapBaoMoi.khung(self, e)
 			"dot-pha":

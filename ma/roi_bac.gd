@@ -40,11 +40,14 @@ static func roi(v: Van, q: Quai, khi: float) -> void:   # khi: linh khí con nà
 		if q.bac == "": v.roi("linh-khi", q.x, q.y, khi)
 		else:
 			var ds := chia("linh-khi", khi, int(h.khi_cao)); for m in ds: tha(v, "linh-khi", q.x, q.y, m[1], m[0], tr); tr += phun / ds.size()
+	var co_ruong: bool = q.ma != "kiep-linh" and not q.dau.has("bao-thu") and (h.get("ruong", 0) is bool and h.ruong or v.R.randf() < float(h.get("ruong", 0)))   # trùm, Hóa Thần: luôn có. Tinh anh: ba con một rương, không thì ván cứ dừng mãi để chọn thẻ
 	var ds2 := []   # linh thạch: danh sách [bậc, số món, tỉ lệ]
 	if q.bac == "" and v.R.randf() < v.S.kinh_te.linh_thach.ty_le_roi * _he_thuong(v): ds2.append(0)
-	for m in h.thach: for i in int(m[1]): if v.R.randf() < float(m[2]): ds2.append(int(m[0]))
+	for m in (h.thach if co_ruong or not h.has("thach_thay") else h.thach_thay): for i in int(m[1]): if v.R.randf() < float(m[2]): ds2.append(int(m[0]))   # thach_thay: phần thưởng khi không có rương
 	for i in ds2.size(): tha(v, "linh-thach", q.x, q.y, gia_tri("linh-thach", ds2[i]), ds2[i], i * phun / ds2.size())
-	if h.get("ruong", false) and q.ma != "kiep-linh": v.roi("ruong-bau", q.x, q.y, 1)
+	if co_ruong:
+		v.roi("ruong-bau", q.x, q.y, 1)
+		if q.bac == "tinh-anh": v.ev("co-ruong", {"q": q})
 static var he_ := {}
 static func _he_thuong(v: Van) -> float:   # đã có quái đặc biệt, Hóa Thần thì quái thường nhường bớt phần tiền, cả ván vẫn chừng ấy
 	if he_.is_empty():

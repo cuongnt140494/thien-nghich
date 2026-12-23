@@ -61,7 +61,7 @@
    "so": {
     "nhan_vat": {
      "chi_so": {
-      "mau": 85
+      "mau": 118
      },
      "luot": {
       "hoi": 6
@@ -96,7 +96,7 @@
     "song": 14,
     "nhat": 46,
     "bay": 0.42,
-    "dan_hoi": 7,
+    "dan_hoi": 10,
     "dan_bay": 0.55,
     "dan_song": 16,
     "nhat_dan": 44,

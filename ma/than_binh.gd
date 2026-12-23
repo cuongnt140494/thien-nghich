@@ -10,7 +10,7 @@ static var cua := {}           # mã pháp bảo gốc -> mã thần binh nó nh
 static func la(ma: String) -> bool: return bang.has(ma)
 static func gop(S: Dictionary, chu: Dictionary) -> void:
 	var o: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://so/than-binh.json"))
-	S["than_binh"] = o.luat; S["dang_goc"] = S.dang_cuoi.keys().filter(func(k): return not S.dang_cuoi[k].has("hai") and not S.dang_cuoi[k].get("nghi", false)); bang.clear(); cua.clear()
+	S["than_binh"] = o.luat; S["dang_goc"] = S.dang_cuoi.keys().filter(func(k): return not (S.dang_cuoi[k].get("hai") is Array) and not S.dang_cuoi[k].get("nghi", false)); bang.clear(); cua.clear()
 	for k in XONG:
 		S.dang_cuoi[k] = o.mon[k]; S.dang_cuoi[k]["phap_bao"] = o.mon[k].hai[0]; S.dang_cuoi[k]["cong_phap"] = ""; bang[k] = o.mon[k].hai
 		for m in o.mon[k].hai: cua[m] = k

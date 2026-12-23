@@ -189,7 +189,7 @@ static func _phat(v: Van, q: Quai, ux: float, uy: float) -> void:
 static func _no(v: Van, q: Quai) -> void:   # nổ: người và quái quanh đó cùng chịu
 	var D := q.don; q.chet = true; v.co_chet = true
 	v.ev("nm-no", {"x": q.x, "y": q.y, "r": D.ban_kinh, "h": q.huong})
-	if Vector2(v.x - q.x, v.y - q.y).length() < D.ban_kinh + v.S.nhan_vat.ban_kinh * 0.5: v.trung_don(D.sat_thuong * q.he, q.ma, q.x, q.y)
+	if Vector2(v.x - q.x, v.y - q.y).length() < D.ban_kinh: v.trung_don(D.sat_thuong * q.he, q.ma, q.x, q.y)
 	var luc: float = D.no_quai * v.theo_phut(v.S.lich_quai.he_so_mau) * v.dk.mau
 	for o in v.quanh(q.x, q.y, D.ban_kinh * 1.15):
 		if o == q or o.chet: continue
@@ -325,7 +325,7 @@ static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> bool:
 			tg.ban_hat(4, x + HX[e.q.huong] * 26, y + HY[e.q.huong] * 26, 34, [60, 190], [0.12, 0.3], ["f6d6cc", "e48c80", "8e3252"], 160, INF, PI, 40)
 		"nm-co": for o in e.ds: tg.them("nm-hon", x, y, 0.45, {"q0": e.q, "q": o, "lop": 1, "x0": x, "y0": y, "tre": randf_range(0.0, 0.14)})
 		"nm-no":
-			tg.them("nm-no", x, y, 0.62, {"lop": 1, "h": e.h, "r": e.r}); tg.vet_dat(x, y, 30); tg.rung("boss_dam_dat", 0.5)
+			tg.them("nm-no", x, y, 0.72, {"lop": 0, "h": randi() % 2}); tg.them("nm-lua", x, y, 0.62, {"lop": 1, "r": e.r}); tg.vet_dat(x, y, 30); tg.rung("boss_dam_dat", 0.5)
 			tg.ban_hat(20, x, y, 14, [70, 260], [0.25, 0.6], ["f6d6cc", "e48c80", "a63c5e"], 260, INF, PI, 60)
 		"set-giang", "no-dich":
 			if e.get("kieu", "") != "han": return false
@@ -337,14 +337,15 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 		"nm-hon":      # hồn nhỏ từ lá cờ bay tới con được che
 			var t := Hinh.lay("dan-hon-hoa_ta-tu"); var e := k * k * (3 - 2 * k); var p := Vector2(tg.mx(o.q0), tg.my(o.q0) - 96); var d := Vector2(tg.mx(o.q), tg.my(o.q) - 18)
 			var c := p.lerp(d, e) - Vector2(0, sin(k * PI) * 26); Hinh.ve(ci, t, t.khung(o.t), Van.huong_tu(d.x - p.x, d.y - p.y) if t.hang > 1 else 0, roundf(c.x), roundf(c.y), Color(1, 1, 1, 1.0 if k < 0.8 else 0.5))
-		"nm-no":      # bụng vỡ ở giữa, lửa cuộn ra tới đúng mép vòng báo
-			var t := Hinh.lay("diem-khau_danh"); var f := Hinh.lay("nu-bat_phut"); var giay: float = k * 0.62
-			if giay < 0.34: Hinh.ve(ci, t, clampi(t.don + int(giay / 0.34 * (t.cot - t.don)), t.don, t.cot - 1), o.h, x, y)
+		"nm-no":      # khói tàn sẫm nằm dưới chân, lộ ra khi lửa đã qua: người chơi luôn đứng nổi bên trên
+			var t := Hinh.lay("diem-khau_no"); if k > 0.24: Hinh.ve(ci, t, clampi(6 + int((k - 0.24) / 0.76 * (t.cot - 6)), 6, t.cot - 1), o.h, x, y, Color(0.8, 0.62, 0.68))
+		"nm-lua":      # lửa trào từ bụng ra tới đúng mép vòng báo: bốn ngọn trong, tám ngọn ngoài
+			var f := Hinh.lay("nu-bat_phut"); var giay: float = k * 0.62
 			for i in 12:
 				var ngoai := i < 8; var g: float = (i * TAU / 8.0 if ngoai else i * TAU / 4.0 + 0.4) + sin(i * 7.3) * 0.16; var u: float = (giay - (0.09 if ngoai else 0.0) - 0.03 * absf(sin(i * 3.1))) / 0.42
 				if u < 0 or u >= 1: continue
 				var r: float = o.r * (0.80 if ngoai else 0.40) * minf(1.0, 0.45 + u * 1.6)
-				Hinh.ve(ci, f, int(u * f.cot), i % 2, roundf(x + cos(g) * r), roundf(y + sin(g) * r * tg.D + 6))
+				Hinh.ve(ci, f, int(u * f.cot), i % 2, roundf(x + cos(g) * r), roundf(y + sin(g) * r * tg.D + 6), Color(1, 1, 1, 3))
 		"nm-phut": var t := Hinh.lay("nu-bat_phut"); Hinh.ve(ci, t, clampi(int(k * t.cot), 0, t.cot - 1), int(o.k), x, y)
 		_: return false
 	return true

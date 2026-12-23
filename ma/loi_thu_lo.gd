@@ -103,7 +103,8 @@ func ve_dat(v: Van, g: TheGioi, ci: CanvasItem, _x: float, _y: float) -> void:  
 	for o in duoc:
 		if o.tt != 0 or o.t < 0 or not g.trong(o.x, o.y * g.D, 30): continue
 		var k: int = mini(2, int(o.t * 9)) if o.t < 0.34 else 3 + int(o.t * 4 + o.k * 9) % 3
-		Hinh.bong(ci, 9, round(o.x), round(o.y * g.D), g.BONG_NHO); Hinh.ve(ci, t, k, o.loai, round(o.x), round(o.y * g.D), Color(1, 1, 1, clampf((song - o.t) / 1.8, 0, 1)))
+		var mo := clampf((song - o.t) / 1.8, 0, 1)
+		Hinh.bong(ci, 9, round(o.x), round(o.y * g.D), g.BONG_NHO); Hinh.ve(ci, t, k, o.loai, round(o.x), round(o.y * g.D), Color(1, 2, 2, mo)); Hinh.ve(ci, t, k, o.loai, round(o.x), round(o.y * g.D), Color(1, 1, 1, mo))   # viền mảnh cho dễ thấy trên màn điện thoại
 	for o in dan:
 		Hinh.bong(ci, 9, round(o.x), round(o.y * g.D), g.BONG_BAY)
 		if o.tt == 1: Hinh.ve(ci, td, int(g.tg * 9 + o.k * 6) % 6, 0, round(o.x), round(o.y * g.D - o.z), Color(1, 1, 1, clampf((float(so.dan_song) - o.t) / 1.8, 0, 1)))

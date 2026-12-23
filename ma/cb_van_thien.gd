@@ -182,9 +182,9 @@ static func ve_dan(tg: TheGioi, ci: CanvasItem, b: Dictionary) -> void:
 	if b.ro <= 0.02: return
 	var x := tg.mx(b); var y := tg.my(b)
 	if not tg.trong(x, y, 160): return
-	var m := Color(1, 1, 1, 2.0 + b.ro); var ms := Color(1.42, 1.44, 1.2, 2.0 + b.ro); var tk: float = tg.v.t - b.keu; y += roundf(14.0 * (1 - b.ro))
-	if tk >= 0 and tk < 0.4: for l in ["truoc", "tren"]: NetBut.ve_khung(ci, MA + "_keu", l, tk, x, y, ms if l == "tren" else m)
-	else: for l in ["truoc", "tren"]: NetBut.ve_khung(ci, MA + "_may", l, fposmod(tg.tg * 0.55, 0.48), x, y, ms if l == "tren" else m)   # cóc sáng, mây giữ tối
+	var m := Color(1, 1, 1, 2.0 + b.ro); var tk: float = tg.v.t - b.keu; y += roundf(14.0 * (1 - b.ro))
+	if tk >= 0 and tk < 0.4: for l in ["truoc", "tren"]: NetBut.ve_khung(ci, MA + "_keu", l, tk, x, y, m)
+	else: for l in ["truoc", "tren"]: NetBut.ve_khung(ci, MA + "_may", l, fposmod(tg.tg * 0.55, 0.48), x, y, m)
 static func ve_dat(tg: TheGioi, ci: CanvasItem, w: Dictionary) -> void:   # sáu vũng nước và lạch: nhìn đất là biết còn mấy vũng nữa
 	var s: Dictionary = w.s; var t: float = tg.v.t
 	for l in s.get("noi", []):

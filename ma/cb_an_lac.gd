@@ -56,7 +56,7 @@ static func bay(v: Van, b: Dictionary, dt: float) -> bool:
 			if b.u >= T + 0.12: b.tt = 2; b.u = 0.0
 		2:   # đang đóng: hình ở lớp quái vẽ, vật bay chỉ chờ
 			b.x = b.p.x; b.y = b.p.y; b.z = 0.0; b.co = 6
-			if b.u >= 0.32:
+			if b.u >= 0.48:   # ngồi lại thêm một nhịp, trên lưng bầy, cho mắt kịp thấy ngọn núi
 				b.luot -= 1; var q: Quai = _ke(v, b) if b.luot > 0 else null
 				if q != null: var l: int = b.luot; _phong(v, b, q, w.v, l); b.dai = maxf(0.30, b.dai * 0.8)
 				else: b.tt = 3; b.u = 0.0; b["a"] = Vector3(b.x, b.y, 0.0); b["cong"] = Vector2(b.x - v.x, b.y - v.y).orthogonal() * 0.28
@@ -81,11 +81,17 @@ static func _dong(v: Van, b: Dictionary) -> void:   # khung 8 của hình là l�
 		var trong_ := []; var ria := []
 		for q in v.quanh(p.x, p.y, r): (trong_ if _sau(Vector2(q.x, q.y) - p, -0.42 if b.v == 2 else GOC) < 38.0 else ria).append(q)
 		PhanUng.goi(v, trong_, p, {"kieu": "ep", "lau": 0.46}); PhanUng.goi(v, ria, p, {"kieu": "ham", "lau": 0.32, "f": _vang.bind(24.0, 9.0, 34.0, r)})
-		for q: Quai in trong_: v.gay(q, sat, MA, 0, p); v.choang(q, kh)
-		for q: Quai in ria: v.gay(q, sat * 0.42, MA, 0, p)
+		var cu := v.im_so; v.im_so = true; var tong := 0.0; var o_so: Quai = null   # số không nhảy đè lên ngọn núi: con dưới ấn gộp một số lớn, bật lên lúc ấn nhấc
+		for q: Quai in trong_: tong += _mat(v, q, sat, p); v.choang(q, kh); o_so = q if o_so == null or q.y > o_so.y else o_so
+		if o_so != null: v.sau_do(0.34, func(): v.ev("trung", {"q": o_so, "so": tong, "n": MA, "chi": false, "lon": true}))
+		for q: Quai in ria:
+			var d := _mat(v, q, sat * 0.42, p)
+			if d >= 0.5: v.sau_do(0.12, func(): v.ev("trung", {"q": q, "so": d, "n": MA, "chi": false, "lon": true}))
+		v.im_so = cu
 		if b.hs >= 1.0 and w.get("dang", "") == MA: KhoiChieu.them(v, w, DAY_AN + mini(6, trong_.size()))
-		v.ev("cb", {"ma": MA, "viec": "bui", "x": p.x, "y": p.y}); ChieuB.rung(v, p, 0.16); v.ev("keu", {"m": "dang-cuoi/an-lac-dinh-son", "db": -10.0, "cung": 5}))
+		ChieuB.rung(v, p, 0.16); v.ev("keu", {"m": "dang-cuoi/an-lac-dinh-son", "db": -10.0, "cung": 5}))
 	v.sau_do(0.50, func(): v.ev("cb", {"ma": MA, "viec": "cham", "ten": MA + "_dau", "x": p.x, "y": p.y, "lau": 1.5, "tre": 0.0}))
+static func _mat(v: Van, q: Quai, sat: float, p: Vector2) -> float: var m := q.mau; v.gay(q, sat, MA, 0, p); return maxf(0.0, m - q.mau)   # đánh rồi trả lại số máu vừa mất
 static func _sau(d: Vector2, goc := GOC) -> float:   # cách tâm bao xa theo hình vuông: nhỏ hơn nửa cạnh là ở trong
 	return maxf(absf(d.x * cos(goc) + d.y * sin(goc)), absf(-d.x * sin(goc) + d.y * cos(goc)))
 static func _vang(o: Dictionary, t: float, xa: float, cao: float, mep: float, tam: float) -> Vector3:   # hất ra khỏi mép ấn: con sát mép đi xa, con ngoài xa chỉ nảy, và đi muộn hơn
@@ -153,9 +159,6 @@ static func _chan(v: Van, g: Vector2, dt: float) -> void:   # núi chắn đư�
 
 # ---------- NHÌN ----------
 static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:   # hình của mình đều đi qua đây để còn làm mờ khi người chơi đứng khuất sau núi, và để chạy chậm
-	if e.viec == "bui":
-		for i in 2: tg.ban_hat(9, x, y - 4, 10, [90, 210], [0.28, 0.5], ["b9bccb", "7f86a6", "49507a"], 260, 0.0 if i == 0 else PI, 0.9, 40)
-		return
 	if not NetBut.co(e.ten): return
 	var d: Dictionary = NetBut.D[e.ten]; var tt: Array = d.thu_tu; var chung := {"mo": 1.0}
 	for l: String in d.lop:

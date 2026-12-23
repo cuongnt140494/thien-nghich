@@ -68,7 +68,7 @@
    "hang": "tinh-anh",
    "bac": "tinh-anh",
    "mau": 520,
-   "sat_thuong": 13,
+   "sat_thuong": 11,
    "toc_do": 112,
    "ban_kinh": 24,
    "linh_khi": 27,
@@ -139,7 +139,7 @@
   "hinh-thien": {
    "hang": "tinh-anh",
    "bac": "hoa-than",
-   "mau": 1500,
+   "mau": 850,
    "sat_thuong": 17,
    "toc_do": 74,
    "ban_kinh": 38,
@@ -169,7 +169,7 @@
   "nu-bat": {
    "hang": "tinh-anh",
    "bac": "hoa-than",
-   "mau": 1200,
+   "mau": 800,
    "sat_thuong": 15,
    "toc_do": 66,
    "ban_kinh": 26,
@@ -203,7 +203,7 @@
   "lao-to": {
    "hang": "tinh-anh",
    "bac": "hoa-than",
-   "mau": 1200,
+   "mau": 850,
    "sat_thuong": 15,
    "toc_do": 46,
    "ban_kinh": 30,
@@ -235,7 +235,7 @@
  },
  "su_kien": [
   {
-   "giay": 75,
+   "giay": 140,
    "ma": "cuu-vi"
   },
   {
