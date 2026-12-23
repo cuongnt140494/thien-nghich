@@ -3,7 +3,7 @@ extends Node2D
 # GIAO DIỆN, vẽ ở cỡ thiết kế rồi phóng theo số nguyên. Khung, nút, chữ lấy từ ban-do/giao-dien và menu/bo-phan, câu chữ từ chu.json.
 # Mỗi khung hình vẽ lại hết; nút khai báo lúc vẽ nên màn nào có nút nào thì bấm được nút đó.
 var C                                   # chính
-const BAN := "0.6.13"
+const BAN := "0.6.14"
 var W := 960.0
 var H := 540.0
 var cham := false                       # đang chơi bằng ngón tay

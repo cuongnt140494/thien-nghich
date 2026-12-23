@@ -226,9 +226,16 @@ func bo_boss(ma: String) -> void:   # boss đã gục thì trả bộ nhớ
 		for m in SL.hinh: if SL.hinh[m].get("cua", "") == ma: kho.erase(m); gom[int(SL.hinh[m].at)] = null; hang_doi.erase(m)
 		return
 	for d in ["_di", "_danh", "_chieu", "_chet"]: kho.erase(ma + d)
+var hen_ := {}
+func hen_nhip(v: Van) -> void:   # bản web: tấm cú lớn của dạng cuối chỉ tải khi sắp cần. Món vừa tới cấp 3 là gọi về, còn chừng một phút nữa mới hóa được
+	if sau.is_empty(): return
+	for w in v.bao:
+		if w.dang != "" or w.cap < 3 or hen_.has(w.ma): continue
+		hen_[w.ma] = true
+		for k in v.dang.get(w.ma, {}).values(): for m in SL.hinh: if m.begins_with("%s_%s_nhip-lon" % [w.ma, k]): san_sang(m)
 func nap_nhip(ma: String) -> void:   # hình nhịp lớn nặng: hóa dạng nào mới nạp dạng đó
 	var g: String = "%s_%s_nhip-lon" % [SL.so.dang_cuoi[ma].phap_bao, ma]
-	for m in SL.hinh: if m.begins_with(g) and not kho.has(m): hang_doi.append(m)
+	for m in SL.hinh: if m.begins_with(g) and not kho.has(m): san_sang(m); hang_doi.append(m)
 func bo_nhip() -> void: for m in kho.keys(): if m.contains("_nhip-lon"): kho.erase(m)
 # Dáng năm hạng nặng 37 MB. Lên hạng rồi thì trả dáng các hạng đã qua, nên càng về cuối ván (boss, chiêu lớn) bộ nhớ hình càng nhẹ gánh. Về màn chính thì nạp lại dần, không nạp gì thêm giữa trận.
 const HANG := ["luyen-khi_", "truc-co_", "ket-dan_", "nguyen-anh_", "hoa-than_"]

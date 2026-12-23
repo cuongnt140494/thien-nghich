@@ -5,7 +5,7 @@ const MA := "nguyet-luan-truy-phong"
 const GOM := true   # vẽ qua lô chung của chieu_b.gd: không gọi thẳng ci.draw_*, dùng ChieuB.dg, net, vach, chu_nhat, bau
 const KHUNG := {"may": [160, 76, 70], "re": [104, 54, 44], "nem": [46, 80, 20], "trang": [130, 150, 90]}   # nửa rộng, lên, xuống quanh chân (px)
 const D := 0.53
-const SO := {"sat_thuong": 21.0, "so_tia": 1, "hoi": 2.7, "tam": 400, "ban_kinh": 40, "bay": 1.55, "nhip_lon": {"dat": "dong", "tich": {"day": 4, "tu_day": 0.0}, "toi_thieu": 5, "thay_don": 3.0, "ban_kinh": 86, "sat_thuong": 296.0, "tam": 420, "xa": 300, "le": 72, "no": 1.62, "moc": {"hien": 0.36, "ra": 0.92, "dung": 0.34, "ve": 0.30}}}
+const SO := {"sat_thuong": 26.0, "so_tia": 1, "hoi": 2.7, "tam": 400, "ban_kinh": 40, "bay": 1.55, "nhip_lon": {"dat": "dong", "tich": {"day": 4, "tu_day": 0.0}, "toi_thieu": 5, "thay_don": 3.0, "ban_kinh": 86, "sat_thuong": 296.0, "tam": 420, "xa": 300, "le": 72, "no": 1.62, "moc": {"hien": 0.36, "ra": 0.92, "dung": 0.34, "ve": 0.30}}}
 
 # ---------- LUẬT ----------
 static func deu(p: PackedVector2Array, n: int) -> PackedVector2Array:   # chia lại đường cho các điểm cách đều nhau

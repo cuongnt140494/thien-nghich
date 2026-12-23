@@ -86,7 +86,7 @@ static func khoac(ma: String) -> void:
 	for m in Hinh.kho.keys(): if not nen_nap(m) and not lon_.has(m): Hinh.kho.erase(m)   # năm hạng áo của người khác trả bộ nhớ; dải lớn thì màn chọn còn đang vẽ
 	for i in range(HANG.size() - 1, -1, -1):   # hàng nạp lấy từ cuối: hạng đầu nạp trước
 		var d: String = o.hinh.get(HANG[i], ""); if d == "": continue   # hạng chưa vẽ áo
-		for m in SL.hinh: if m.begins_with(d + "_") and not Hinh.kho.has(m): Hinh.hang_doi.append(m)
+		for m in SL.hinh: if m.begins_with(d + "_") and not Hinh.kho.has(m): Hinh.san_sang(m); Hinh.hang_doi.append(m)
 static func nen_nap(m: String) -> bool:   # tấm này có đáng nạp sẵn không: của người đang chọn, hay của chung
 	if lon_.has(m): return false
 	var d := m.get_slice("_", 0)

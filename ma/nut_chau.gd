@@ -20,9 +20,9 @@ static func ve(g: GiaoDien, lx: float, ly: float, s: Dictionary) -> void:
 	if hut and s.hut < 0.26: lx += roundf(2.6 * sin(s.hut * 48.0) * (1 - s.hut / 0.26))
 	if day and not trong and s.day < 0.18: ly -= roundf(3 * sin(s.day / 0.18 * PI))   # vừa đầy: nhấc lên một nhịp
 	var x := lx + 10; var y := ly + 10
-	if day or trong:   # ba nét khói mực sáng cuốn quanh, lúc vừa đầy thì hiện dần, lúc bước vào thì hút theo vào châu
+	if day or trong:   # ba nét khói mực sáng cuốn quanh (yen: nút chỉ để giới thiệu trong ô chật thì bỏ, kẻo đè chữ), lúc vừa đầy thì hiện dần, lúc bước vào thì hút theo vào châu
 		var m := clampf(s.day / 0.35, 0, 1) * (1.0 - clampf(s.trong / 0.22, 0, 1) if trong else 1.0)
-		if m > 0: _h(g, "nut-chau_khoi", lx - 18, ly - 18, int(t * 7) % 8, Color(1, 1, 1, m))
+		if m > 0 and not s.get("yen", false): _h(g, "nut-chau_khoi", lx - 18, ly - 18, int(t * 7) % 8, Color(1, 1, 1, m))
 	_h(g, "huy-hieu-canh-gioi_khung", lx, ly); _o(g, "nen", x, y)
 	var A := []   # mỗi món rõ tới đâu
 	for i in 5: A.append(1.0 if day or trong or i < s.hanh else (0.12 + 0.62 * float(s.nap) if i == s.hanh and s.nap > 0.04 else 0.0))

@@ -312,6 +312,7 @@ func _process(dt_that: float) -> void:
 	do_muot(dt_that)
 	dt_that = deu(dt_that) if song else dt_that
 	Hinh.theo_hang(v.canh_gioi if v and gd.man != "menu" else 0)
+	if v and Engine.get_process_frames() % 30 == 0: Hinh.hen_nhip(v)
 	var ranh := gd.man != "tran" or v == null or dung or v.trang_thai != "choi" and gd.the_t > gd.the_yen   # trận đang đứng yên thì dựng hình không ai thấy khựng
 	if not Hinh.hang_doi.is_empty() or not Hinh.da_xep or ranh and not Hinh.de_danh.is_empty(): Hinh.nap(7.0 if gd.man != "tran" else 1.5, ranh)
 	if cho_bam != "" and Hinh.du(): var cb := cho_bam; cho_bam = ""; _man_cho(false); bam(cb)

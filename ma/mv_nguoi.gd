@@ -150,7 +150,7 @@ static func _o(gd: GiaoDien, r: Rect2, id: String, hinh: String, ten: String, ph
 	if id != "": gd.draw_rect(r, GiaoDien.SANG if re else Color("f0b84c", 0.75), false, 1.0)
 	var q := Hinh.lay(hinh); var gx := r.position.x + 31; var gy := r.position.y + r.size.y / 2
 	if tron: gd.hinh("huy-hieu-canh-gioi_khung", gx - 30, gy - 30)
-	if hinh == "@chau": NutChau.ve(gd, gx - 30, gy - 30, {"hanh": 5, "nap": 0.0, "trong": -1.0, "tan": -1.0, "hut": -1.0, "day": 9.0})
+	if hinh == "@chau": NutChau.ve(gd, gx - 30, gy - 30, {"hanh": 5, "nap": 0.0, "trong": -1.0, "tan": -1.0, "hut": -1.0, "day": 9.0, "yen": true})
 	elif q: gd.hinh(hinh, gx - q.rong / 2, gy - q.cao / 2)
 	var co := 20 if gd.rong_chu(ten, 20) <= r.size.x - 62 else 14; var ds_ := PackedStringArray([ten]) if co == 20 else gd.ngat(ten, r.size.x - 64, 14)
 	var y := gy + 2 - (ds_.size() - 1) * 8
