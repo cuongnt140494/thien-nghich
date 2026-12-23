@@ -402,7 +402,7 @@ func _ve_nut(l: Node2D) -> void:
 	if not moc.is_empty():   # vòng mốc nơi boss sắp giáng, khép dần theo lúc rơi
 		var p := _o(moc.x, moc.y).round()
 		var k := clampf(moc.t / 1.18, 0.0, 1.0)
-		tg.bau(l, p.x, p.y, 40.0 + 70.0 * k, Color(0.043, 0.039, 0.094, 0.55))
+		tg.bau(l, p.x, p.y, 40.0 + 70.0 * k, Color(0.043, 0.039, 0.094, 0.55), true)
 		tg.vanh(l, p.x, p.y, 112.0, Color("a058ec"), 3.0)
 		tg.vanh(l, p.x, p.y, 112.0 + 190.0 * (1.0 - k), Color("f8ecff", 0.4 + 0.6 * k), 2.0)
 	for n: Array in nut:

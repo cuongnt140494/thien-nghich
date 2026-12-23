@@ -29,7 +29,7 @@ static func _trong(q: Quai, g: Vector2, a: float) -> float:   # dưới 1: chân
 static func _buong(q: Quai) -> void: if q.pu: q.pu_o.q = null; q.pu = false; q.bco = 1.0; q.bng = 0.0; q.bnh = Color.WHITE
 static func _suc(v: Van, sat: float) -> float: return sat * v.cs.canh * v.cs.sat_thuong * DAY
 static func _nuot(v: Van, q: Quai, g: Vector2, lon: bool) -> void:   # bị nuốt thì không có số, không chớp, không ngã: chỉ là không còn nữa. Linh khí, hạ gục tính như thường
-	_buong(q); v.thong_ke[M] = v.thong_ke.get(M, 0.0) + q.mau
+	_buong(q); v.thong_ke[M] = v.thong_ke.get(M, 0.0) + minf(q.mau, q.mau_max)
 	if lon: v.dem_lon += q.mau
 	q.mau = 0.0; v.dang_lon = lon; v.da_lon = _mat_han(); v.da_g = g; v.da_h = Vector2(q.x - g.x, q.y - g.y).normalized(); v.gay_tu = g; v.ha(q, M); v.da_lon = {}; v.dang_lon = false
 

@@ -12,7 +12,7 @@ extends RefCounted
 #   ve_dan(tg, ci, b): vẽ vật bay.  ve_dat(tg, ci, w): thứ đang tích, vẽ sát đất
 const DS := {"van-tien-thanh-vu": "van_tien", "loi-long-tien": "loi_long", "nguyet-luan-truy-phong": "nguyet_luan", "phong-tuyet-long-quyen": "song_long", "thien-ly-bang-phong": "bang_thien", "bang-phuong-giang-the": "bang_phuong", "thao-thiet-thon-thien": "thao_thiet",
 	"hon-trieu": "hon_trieu", "luu-anh-dong-hanh": "luu_anh", "ngu-hoa-luan": "ngu_hoa", "mac-lien-bo": "mac_lien", "thon-van-ho": "ho_goc",
-	"-ho-phach-phong-than": "ho_phach", "dan-loi-kiem": "dan_loi", "thien-loi-vong": "loi_vong", "coc-kien-troi": "van_thien", "an-lac-dinh-son": "an_lac", "thiem-loi-an": "coc_goc"}   # nhóm sét
+	"ho-phach-phong-than": "ho_phach", "dan-loi-kiem": "dan_loi", "thien-loi-vong": "loi_vong", "coc-kien-troi": "van_thien", "an-lac-dinh-son": "an_lac", "thiem-loi-an": "coc_goc"}   # nhóm sét
 static var _l := {}
 static func lop(ma: String) -> GDScript:
 	if not _l.has(ma): var f := "res://ma/cb_%s.gd" % DS.get(ma, "?"); _l[ma] = load(f) if DS.has(ma) and ResourceLoader.exists(f) else null

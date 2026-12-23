@@ -37,6 +37,7 @@ func _ready() -> void:
 	elif o.canh == "dot-pha": v.kiep = {"den": v.canh_gioi + 1, "t": 90.0, "lau": 90.02, "nhip": 9.0, "moi": 9.0, "n": 0, "danh": 1.0}   # lên hạng kế
 	elif o.canh == "chuong": v.ho_the = v.t + float(o.get("con", 4.2)); v.ev("ho-the", {"lau": 7.0})   # Chuông Hộ Thân
 	elif o.canh == "quai": v.ra_quai(o.con, v.x + 150, v.y - 40); v.ev("tinh-anh", {"ma": o.con})   # con lớn vừa tới, xem cả dòng báo
+	elif o.canh == "trum": v.boss_giang(o.get("con", "quy"))   # trùm giáng vào sân
 	elif o.canh == "rieng": v.bao[0]["tl"] = 999.0; v.bao[0]["nl"] = 0.0; v.nl_cuoi = -9.0   # ra ngay cú lớn có cách đánh riêng
 	elif o.canh == "nhip": var q = v.dong_nhat(v.x, v.y, 330); v.bao[0]["nl"] = 0.0; NhipLon.tung(v, v.bao[0], Vector2(v.x, v.y) if NhipLon.b_cua(o.dang, v.S.dang_cuoi[o.dang].nhip_lon).cho in ["chan", "bay"] or q == null else Vector2(q.x, q.y))
 	for i in int(float(o.giay) / dt):

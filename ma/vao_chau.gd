@@ -4,20 +4,32 @@ extends RefCounted
 # Bốn nhịp: VÀO (người thu vào châu) - TRONG (chỉ còn viên châu trôi theo tay lái, trong đó mười năm qua) - RA (người bước ra, mười pháp bảo treo quanh) - TRÚT (từng món lao đi, mười năm mười nhát, nhát cuối nặng nhất).
 # Tệp này chỉ tính, phần vẽ ở vao_chau_ve.gd. Mọi trạng thái nằm ở v.coi.vc, rỗng là không có gì đang chạy. Số ở so-lieu.json mục cot_loi.vao, thiếu thì dùng SO.
 const SO := {"bat": true, "vao": 0.22, "trong": 0.82, "toc": 1.45, "bat_tu_ra": 0.9,
-	"tam": 420.0, "rong": 58.0, "bay": 0.36, "luc": [0.24, 0.37, 0.48, 0.58, 0.67, 0.75, 0.83, 0.90, 0.97, 1.16], "cuoi_bay": 0.30, "cuoi_no": 165.0, "cuoi_he": 2.0,
+	"ra_rong": 135.0, "ra_xa": 160.0, "tam": 420.0, "rong": 58.0, "bay": 0.36, "luc": [0.24, 0.37, 0.48, 0.58, 0.67, 0.75, 0.83, 0.90, 0.97, 1.16], "cuoi_bay": 0.30, "cuoi_no": 165.0, "cuoi_he": 2.0,
 	"giay": 7.0, "goc": 38.0, "dang": 60.0, "than": 115.0,   # sức đánh một mục tiêu mỗi giây của một món: món gốc, dạng cuối, thần binh (đo ở thu/vc_suc.gd)
 	"trum_he": 1.5, "tran_trum": 0.45, "tran_hoa_than": 0.7,   # trùm da dày hơn quái thường; đang đầy máu thì một lần bấm không bao giờ hạ được
 	 "khuyu": 1.0,
 	"can_phut": [9, 16, 26, 34, 74, 92, 110, 135, 155, 170, 80], "tinh_anh": 0.6, "trum": 0.02, "moi_giay": 0.15, "san": 3.0, "dau_van": 2, "ne_sat": 0.35}   # né sát: châu đầy thêm mấy phần một hành
+# MỖI HẠNG nút đổi một thứ nhìn thấy được, cộng dồn. Tổng sức mười nhát giữ nguyên. Cảnh trong châu cũng thêm một món: đình nhỏ, trăng vàng, Nguyên Anh, ngân hà (hình chau_trong-2 tới -5)
+#   Trúc Cơ: bước ra hất bầy văng rộng hơn. Kết Đan: nhát cuối giáng rộng hơn, ánh vàng. Nguyên Anh: ở trong châu lâu hơn. Hóa Thần: ra khỏi châu mà bãi vẫn đứng yên, tới nhát cuối mới chạy lại.
+const HANG := [{}, {"ra_rong": 190.0, "ra_xa": 215.0, "ra_cao": 30.0, "rong": 67.0, "net": 1.2}, {"cuoi_no": 215.0, "vang": true}, {"trong": 1.12}, {"lang": true, "rong": 74.0, "net": 1.4}]
 # chỗ mười món treo quanh người lúc vừa bước ra: lệch nhau, thưa dần ra ngoài như một đôi cánh. (ngang, cao) tính từ giữa thân; món cuối treo trên đỉnh đầu
 const TREO := [Vector2(-52, 44), Vector2(58, 52), Vector2(-88, 8), Vector2(92, 18), Vector2(-30, 86), Vector2(38, 92), Vector2(-124, 46), Vector2(120, 62), Vector2(-78, 104), Vector2(4, 138)]
 static var dang_gay := false       # đang tính một nhát của loạt đòn: van.gd bỏ mức chặn mỗi giây của trùm, dùng mức chặn mỗi lần bấm
 
-static func so(v: Van) -> Dictionary: return v.coi.C.vao
+static func so(v: Van) -> Dictionary:
+	var c := v.coi
+	if c.vc_kh != v.canh_gioi:
+		c.vc_kh = v.canh_gioi; c.vc_so = c.C.vao.duplicate()
+		if c.C.vao.get("theo_hang", true): for i in mini(v.canh_gioi + 1, HANG.size()): c.vc_so.merge(HANG[i], true)
+	return c.vc_so
+static func tam_chau(v: Van) -> String:   # cảnh trong châu theo hạng, chưa về thì dùng cảnh đầu
+	var m := "chau_trong-%d" % (v.canh_gioi + 1)
+	return m if v.canh_gioi > 0 and v.coi.C.vao.get("theo_hang", true) and SL.hinh.has(m) and not Hinh.cho_hinh(m) else "chau_trong"
 static func co() -> bool: return SL.so.get("cot_loi", {}).get("vao", {}).get("bat", SO.bat)   # chưa vào ván: trang Cách chơi hỏi
 static func bat(v: Van) -> bool: return v.coi.C.vao.bat and v.coi.C.bat.chau
 static func dang(v: Van) -> bool: return not v.coi.vc.is_empty()
 static func an(v: Van) -> bool: return dang(v) and v.coi.vc.pha < 2          # người đang ở trong châu
+static func lang_toi(N: Dictionary) -> float: return float(N.luc[9]) + float(N.cuoi_bay)   # Hóa Thần: bãi đứng yên tới lúc nhát cuối chạm đất
 static func im(v: Van) -> bool: return dang(v)                              # pháp bảo khác lặng đi cho tới khi trút xong
 static func toc(v: Van) -> float:   # tay lái lúc này nhanh mấy phần
 	if not dang(v): return 1.0
@@ -66,8 +78,8 @@ static func buoc(v: Van, dt: float) -> void:
 static func _ra(v: Van, s: Dictionary, N: Dictionary) -> void:
 	var c := v.coi; s.pha = 2; s.ra = s.t; c.vc_tan = 0.0; c.hanh = 0; c.nap = 0.0; c.hanh_t = 0.0
 	v.vx = 0; v.vy = 0; v.chay = false; Nghich.thua_the(v)   # lối Né đòn: vừa ra khỏi châu thì đánh mạnh
-	for q in v.quanh(v.x, v.y, 135.0): v.hat_ra(q, 160.0, 0.3, 0.4, 14.0)   # bầy đang bu quanh châu bị đẩy ra, thấy rõ người
-	for q in v.quanh(v.x, v.y, N.tam * 1.05): v.choang(q, 0.55)
+	for q in v.quanh(v.x, v.y, N.ra_rong): v.hat_ra(q, N.ra_xa, 0.3, 0.4, N.get("ra_cao", 14.0))   # bầy đang bu quanh châu bị đẩy ra, thấy rõ người
+	for q in v.quanh(v.x, v.y, N.tam * 1.05): v.choang(q, 0.55 if not N.has("lang") or q.bac == "boss" or QuaiMoi.hoa_than(q) else lang_toi(N))   # trùm và quái Hóa Thần không bị giữ lâu hơn mức cũ
 	# mười nhát chia cho các món đang mang, xen kẽ nhau; nhát cuối là món mạnh nhất
 	var ds := v.bao.filter(func(w): return not w.has("phan"))
 	if ds.is_empty(): s.lan = []; return
@@ -77,7 +89,7 @@ static func _ra(v: Van, s: Dictionary, N: Dictionary) -> void:
 	for j in 10:
 		var w: Dictionary = manh if j == 9 else ds[(j + int(c.vong)) % ds.size()]
 		s.lan.append({"ma": w.ma, "dang": w.dang, "n": w.dang if w.dang != "" else w.ma, "luc": float(N.luc[j]), "tt": 0, "u": 0.0, "P": PackedVector2Array(), "Z": PackedFloat32Array(), "trung": {}, "treo": TREO[j], "k": j * 3 + int(c.vong), "cuoi": j == 9})
-	s["dau"] = v.quanh(v.x, v.y, N.tam).size(); v.ev("vc-ra", {"x": v.x, "y": v.y})
+	s["dau"] = v.quanh(v.x, v.y, N.tam).size(); v.ev("vc-ra", {"x": v.x, "y": v.y, "r": N.ra_rong})
 
 static func _trut(v: Van, s: Dictionary, N: Dictionary, dt: float) -> void:
 	var u: float = s.t - s.ra; var xong := true
@@ -145,7 +157,7 @@ static func _quet(v: Van, s: Dictionary, N: Dictionary, o: Dictionary, e0: float
 static func _giang(v: Van, s: Dictionary, N: Dictionary, o: Dictionary) -> void:   # nhát cuối chạm đất
 	var p: Vector2 = o.P[-1]; var r: float = N.cuoi_no * v.cs.pham_vi
 	if o.get("dich") and not o.dich.chet: p = Vector2(o.dich.x, o.dich.y); o.P[-1] = p
-	v.ev("vc-giang", {"x": p.x, "y": p.y, "r": r, "n": o.n})
+	v.ev("vc-giang", {"x": p.x, "y": p.y, "r": r, "n": o.n, "vang": N.has("vang")})
 	for q in v.quanh(p.x, p.y, r): _gay(v, s, N, o, q, N.cuoi_he if Vector2(q.x - p.x, q.y - p.y).length() < r * 0.6 or q.bac == "boss" else 1.0, (Vector2(q.x - p.x, q.y - p.y)).normalized(), p)
 static func _gay(v: Van, s: Dictionary, N: Dictionary, o: Dictionary, q: Quai, he: float, h: Vector2, tu: Vector2) -> void:
 	if q.chet: return
@@ -174,7 +186,7 @@ static func xet_nhac(C) -> void:
 	if int(C.mo.get("vc", 0)) == 0 and v.trang_thai == "choi" and v.coi.hanh >= 5 and v.coi.day_t > 0.3 and not dang(v) and C.gd.tin.is_empty(): C.gd.tin_ngan(chu("day"), "8cf8ea", 3.4)
 static func _nap_truoc(v: Van) -> void:   # bản web tải hình dần: xin trước cảnh trong châu và hình các món đang mang, để lần bấm đầu đã đủ hình
 	if v.t < 3.0: return
-	for m in ["chau_trong", "chau_nuoc", "buoc_bui", "dam_nut"]: if not Hinh.kho.has(m) and Hinh.san_sang(m): Hinh.lay(m)
+	for m in ["chau_trong", "chau_trong-%d" % (v.canh_gioi + 1), "chau_nuoc", "buoc_bui", "dam_nut"]: if SL.hinh.has(m): if not Hinh.kho.has(m) and Hinh.san_sang(m): Hinh.lay(m)
 	for w in v.bao: for d in ["_vat-pham", "_vat-pham-lon"]: var m: String = w.ma + d; if not Hinh.kho.has(m) and SL.hinh.has(m) and Hinh.san_sang(m): Hinh.lay(m); return   # mỗi lượt dựng một tấm cho khỏi khựng
 static func da_bam(C) -> void:
 	if int(C.mo.get("vc", 0)) == 0: C.mo["vc"] = 1; C.gd.tin.clear(); C.gd.tin_ngan(chu("trong"), "cfd6ee", 1.7); C.luu()

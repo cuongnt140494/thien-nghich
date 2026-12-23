@@ -173,7 +173,7 @@ static func _chem(v: Van, q: Quai, p: Vector2, h: Vector2, N: Dictionary) -> voi
 	if q.bac == "":   # quái thường mắc trên sợi thì đứt hẳn, không hiện số cho khỏi rối
 		q.bac_t = 0.0; q.z = 0.0; q.pu = false; v.dang_lon = true; v.da_g = p; v.da_h = h.orthogonal()
 		v.da_lon = {"kieu": "doi", "lau": 0.5, "goc": Vector2(h.x, h.y * v.map.DOC).angle(), "tach": 27, "doc": 0.4, "mo": 0.85}
-		v.thong_ke["nghich"] = v.thong_ke.get("nghich", 0.0) + q.mau; v.ng.so += 1; v.ha(q, "nghich"); v.dang_lon = false; v.da_lon = {}; return
+		v.thong_ke["nghich"] = v.thong_ke.get("nghich", 0.0) + minf(q.mau, q.mau_max); v.ng.so += 1; v.ha(q, "nghich"); v.dang_lon = false; v.da_lon = {}; return
 	var s: float = (float(N.sat_thuong) + float(N.moi_cap) * v.cap) * (float(N.boss) if q.bac == "boss" else (float(N.tinh_anh) if q.bac != "" else 1.0))
 	q.bac_t = 0.0; q.z = 0.0
 	var ben := signf((Vector2(q.x, q.y) - p).dot(h.orthogonal())); if ben == 0: ben = 1.0

@@ -36,10 +36,10 @@ static func buoc(v: Van, w: Dictionary, L: Dictionary, dt: float) -> void:
 		if q.bac == "" and don > 0.0 and q.mau > don:   # cú gọn: con còn nhiều máu thì chưa chết, chỉ bật ra và choáng
 			q.mau -= don; L.tong += don; v.thong_ke[L.ma] = v.thong_ke.get(L.ma, 0.0) + don; q.kx += a.x * 210.0; q.ky += a.y * 210.0; v.choang(q, 0.7); q.chop = 0.10; q.chop_cm = false
 		elif q.bac == "":
-			var gan := exp(-d / 330.0) if not L.has("di") else 0.55 + 0.35 * TbChung.h(q.id, 5); L.tong += q.mau; L.so_quet += 1; if L.has("khi_ha"): L.khi_ha.call(q)
+			var gan := exp(-d / 330.0) if not L.has("di") else 0.55 + 0.35 * TbChung.h(q.id, 5); L.tong += minf(q.mau, q.mau_max); L.so_quet += 1; if L.has("khi_ha"): L.khi_ha.call(q)
 			if q.h_di == null: q.h_di = Hinh.lay(q.hinh + "_di")
 			if w.s.bay.size() < 170: w.s.bay.append({"x": q.x, "y": q.y, "h": q.h_di, "huong": q.huong, "r": q.r, "t": 0.0, "lau": 0.62 + 0.26 * TbChung.h(q.id, 2), "bx": a.x * (60.0 + 190.0 * gan) * (0.7 + 0.6 * TbChung.h(q.id, 3)), "by": a.y * (60.0 + 190.0 * gan) * (0.7 + 0.6 * TbChung.h(q.id, 3)), "cao": (44.0 + 150.0 * gan) * (0.6 + 0.8 * TbChung.h(q.id, 4)), "vong": (1.0 if a.x > 0 else -1.0) * (1.2 + 6.0 * gan * TbChung.h(q.id, 5)), "hat": TbChung.h(q.id, 6)})
-			q.nuot = true; v.thong_ke[L.ma] = v.thong_ke.get(L.ma, 0.0) + q.mau; q.mau = 0.0; v.dang_lon = true; v.ha(q, L.ma); v.dang_lon = false
+			q.nuot = true; v.thong_ke[L.ma] = v.thong_ke.get(L.ma, 0.0) + minf(q.mau, q.mau_max); q.mau = 0.0; v.dang_lon = true; v.ha(q, L.ma); v.dang_lon = false
 		else:   # tinh anh, trùm: mất một khúc máu, khuỵu xuống
 			var mat: float = q.mau_max * (K.boss_mat if q.bac == "boss" else (0.06 if QuaiMoi.hoa_than(q) else K.tinh_anh_mat * L.suc)); L.tong += minf(mat, q.mau); v.choang(q, K.boss_khuyu if q.bac == "boss" else K.tinh_anh_khuyu)
 			if q.bac == "boss": w.s["vet_tr"] = {"q": q, "t": 0.0, "con": q.mau_max * float(w.v.D.nhip_lon.get("vet_trum", 0.0)) * _giu(q)}

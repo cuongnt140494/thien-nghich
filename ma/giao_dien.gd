@@ -3,7 +3,7 @@ extends Node2D
 # GIAO DIỆN, vẽ ở cỡ thiết kế rồi phóng theo số nguyên. Khung, nút, chữ lấy từ ban-do/giao-dien và menu/bo-phan, câu chữ từ chu.json.
 # Mỗi khung hình vẽ lại hết; nút khai báo lúc vẽ nên màn nào có nút nào thì bấm được nút đó.
 var C                                   # chính
-const BAN := "0.6.8"
+const BAN := "0.6.10"
 var W := 960.0
 var H := 540.0
 var cham := false                       # đang chơi bằng ngón tay
@@ -407,7 +407,7 @@ func _cach_choi() -> void:
 	if not cc_hang:
 		if cc == null: cc = CachChoi.new(self)
 		cc.ve(); return
-	var doc := W < 560
+	var doc := W < 560 or (W < 700 and H > W)
 	var bw := minf(640 if not cc_hang else 700, W - 12)
 	var bh := minf(340, H - 14)
 	if doc: bh = minf(520 if not cc_hang else 640, H - 20)

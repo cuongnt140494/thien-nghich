@@ -728,9 +728,9 @@ func quai_chet(q: Quai, nguon: String, lon := false, e := {}) -> void:   # lon: 
 # ---------- VẼ LỚP ĐẤT ----------
 func trong(x: float, y: float, le := 60.0) -> bool:
 	return x > goc_v.x - le and x < goc_v.x + rong + le and y > goc_v.y - le and y < goc_v.y + cao + le + 40
-func bau(ci: CanvasItem, x: float, y: float, r: float, mau: Color) -> void:
+func bau(ci: CanvasItem, x: float, y: float, r: float, mau: Color, tho := false) -> void:   # tho: lớp vẽ không mang do-bong/pixel.gdshader
 	if r < 1: return
-	if mau.b <= 1.5: mau.b += 2.0      # mờ thật: thưa pixel ở đây chỉ hiện một góc tư
+	if mau.b <= 1.5 and not tho: mau.b += 2.0      # mờ thật: thưa pixel ở đây chỉ hiện một góc tư
 	ci.draw_set_transform(Vector2(x, y), 0, Vector2(r, r * D)); ci.draw_colored_polygon(tron, mau); ci.draw_set_transform(Vector2.ZERO)
 func vanh(ci: CanvasItem, x: float, y: float, r: float, mau: Color, day := -1.0) -> void:
 	if r < 1: return

@@ -288,7 +288,7 @@ static func dang(v: Van, q: Quai) -> Array:   # [tấm, khung] lúc con này kh�
 static func _nhip(t: Hinh.Tam, u: float, cho_: float, fps: float) -> int: return mini(t.cot - 1, int(u / cho_ * t.don) if u < cho_ else t.don + int((u - cho_) * fps))
 static func nhuom(q: Quai, m: Color) -> Color:
 	if q.kieu == "moi": return Color(m.r * 1.08, m.g, m.b * 1.08, minf(m.a, 0.62)) if q.nm.has("anh") else m
-	return Color(m.r * 0.66, m.g * 1.04, m.b * 1.0, m.a)      # đang được cờ hồn che: ngả màu hồn
+	return Color(m.r * 0.98, m.g * 0.62, m.b * 0.86, m.a)      # đang được cờ hồn che: ngả đỏ tía theo màu cờ (xanh ngọc là của người chơi)
 const NHIN: Array[int] = [0, 1, 1, 1, 0, 7, 7, 7]      # cái đầu của Hình Thiên luôn ngó về phía mình
 const CAO_NT := {"hinh-thien-hon": 26.0}
 static func ve_sau_lung(tg: TheGioi, ci: CanvasItem, q: Quai, x: float, y: float) -> void:   # nguyên thần khổng lồ sau lưng Hóa Thần: thưa pixel, không bao giờ đặc hơn thân

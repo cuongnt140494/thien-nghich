@@ -92,13 +92,17 @@ static func dai(ci: CanvasItem, ma: String, k: int, ds: PackedVector2Array, rong
 		ix.append_array([b, b + 1, b + 2, b + 1, b + 3, b + 2])
 	if not ix.is_empty(): RenderingServer.canvas_item_add_triangle_array(ci.get_canvas_item(), ix, p, PackedColorArray([m]), uv, PackedInt32Array(), PackedFloat32Array(), t.tex.get_rid())
 static func khung(ci: CanvasItem, duoi: String, i: int, p: Vector2, m: Color, trai := false, lop := "truoc") -> void: NetBut.ve_khung(ci, MA + duoi, lop, (i + 0.5) / 25.0, p.x, p.y, m, trai)
-static func cat(ci: CanvasItem, i: int, p: Vector2, day: float, m: Color) -> void:   # vầng trăng mọc: phần còn dưới chân trời (day) thì chưa thấy
+static func cat(ci: CanvasItem, i: int, p: Vector2, day: float, m: Color) -> void:   # vầng trăng mọc: phần còn dưới mặt sương (day) thì chưa thấy
 	var d: Dictionary = NetBut.D.get(MA, {}); var t := Hinh.lay(d.tam) if not d.is_empty() else null
 	if t == null: return
 	var L: PackedInt32Array = d.lop.sau; var P := NetBut.P
 	for j in range(L[i] * 6, L[i + 1] * 6, 6):
-		var y := p.y + P[j + 5]; var h := minf(P[j + 3], day - y)
-		if h > 0: ci.draw_texture_rect_region(t.tex, Rect2(p.x + P[j + 4], y, P[j + 2], h), Rect2(P[j] + t.cx, P[j + 1] + t.cy, P[j + 2], h), m)
+		var x := p.x + P[j + 4]; var y := p.y + P[j + 5]; var w := P[j + 2]; var h := P[j + 3]; var u := P[j] + t.cx; var r := P[j + 1] + t.cy
+		if y + h <= day - 15: ci.draw_texture_rect_region(t.tex, Rect2(x, y, w, h), Rect2(u, r, w, h), m); continue
+		if y >= day: continue
+		for k in range(0, w, 3):   # mép dưới gợn cao thấp như mặt sương, chỗ lẹm chỗ thò, không bao giờ là một đường ngang
+			var q := x + k - p.x; var b := minf(3, w - k); var c := minf(h, roundf(day - 6 + 4.0 * sin(q * 0.085 + 1.3) + 2.6 * sin(q * 0.23 + p.y * 0.05) + 2.2 * sin(q * 1.9)) - y)
+			if c > 0: ci.draw_texture_rect_region(t.tex, Rect2(x + k, y, b, c), Rect2(u + k, r, b, c), m)
 static func chay(v: Van, w: Dictionary, _dt: float) -> void:   # vành trăng sau lưng là một hình bám theo người, gia hạn đều
 	if v.t >= w.get("vanh_t", 0.0): w["vanh_t"] = v.t + 0.5; v.ev("cb", {"ma": MA, "viec": "vanh", "x": v.x, "y": v.y, "w": w})
 static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:
@@ -115,6 +119,7 @@ static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:
 			var M: Dictionary = e.M; var het: float = e.rut + M.lan; var y0: float = e.yt
 			tg.them("cb", x, y0, het, {"ma": MA, "viec": "trang", "lop": 1, "chan": 0, "M": M, "rut": e.rut, "trai": e.trai})
 			tg.them("cb", x, y, e.rut + 0.4, {"ma": MA, "viec": "toi", "lop": 0, "theo": false, "roi": float(M.roi), "rut": e.rut, "r": e.r})
+			tg.them("cb", x, y0, het, {"ma": MA, "viec": "suong", "lop": 1, "chan": 2, "rut": e.rut, "trai": e.trai})
 			for i in 2: tg.them("cb", x, y0 + 2 + i * 6, het, {"ma": MA, "viec": "van", "lop": 1, "chan": 1 + i, "so": 1 + i, "i": i, "rut": e.rut, "trai": e.trai})
 static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float, _k: float, cm: float) -> void:
 	var t: float = o.t
@@ -128,6 +133,8 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 		"van":   # mây vắt ngang, trôi chậm
 			var a: float = smoothstep(0.08, 0.5, t) * (1 - smoothstep(o.rut + 0.15, o.lau, t)); var be := -1.0 if o.i == 0 else 1.0
 			khung(ci, "_van-%d" % o.so, int(fposmod(t * 11, 20)), Vector2(x + be * (26 - 15 * t) , y - (12 if o.i == 0 else 62) - 3 * t).round(), Color(0.9, 0.97, 3, cm + 0.86 * a), o.i == 1, "sau")
+		"suong":   # sương và mây thấp ôm chân trăng: có trước khi trăng ló, che mép dưới suốt lúc mọc, lúc lặn thì tan sau cùng
+			var a: float = smoothstep(0.0, 0.10, t) * (1 - smoothstep(o.lau - 0.40, o.lau - 0.02, t)); khung(ci, "_suong", int(fposmod(t * 10, 12)), Vector2(x, y + 5 - 5 * smoothstep(0.0, 0.5, t)).round(), Color(0.94, 0.98, 3, cm + 0.96 * a), o.trai, "sau")
 		"toi":   # đất tối lại trong nhịp im, sáng trăng chỉ loang một vệt
 			var a: float = smoothstep(0.15, o.roi - 0.15, t) * (1 - smoothstep(o.rut, o.rut + 0.4, t))
 			for i in 6: tg.bau(ci, x, y, o.r * 1.75 - 32 * i, Color(0.015, 0.025, 2.07, 0.085 * a))
@@ -146,7 +153,7 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 					for i in 9: var a := a0 + i / 8.0 * (1.9 if j == 0 else 1.2); p[i] = Vector2(x + cos(a) * r, y + 1 + sin(a) * r * D)
 					PhapBaoMoi.luoi_cong(ci, p, 2.6 * (1 - 0.7 * u), ["142242", "6b7399", "c4d6ee"], cm + 1 - 0.6 * u)
 static func _trang(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float, t: float, cm: float) -> void:
-	var M: Dictionary = o.M; var u := smoothstep(0.0, 1.0, clampf(t / M.moc, 0, 1)); u = 1 - (1 - u) * (1 - u) * 0.9 - 0.1 * (1 - u); var tan: float = clampf((t - o.rut - 0.12) / (M.lan - 0.12), 0, 1); var p := Vector2(x, y + 128 * (1 - u) - 6 - 3.0 * t).round()
+	var M: Dictionary = o.M; var u := smoothstep(0.0, 1.0, clampf(t / M.moc, 0, 1)); u = 1 - (1 - u) * (1 - u) * 0.9 - 0.1 * (1 - u); var tan: float = clampf((t - o.rut - 0.12) / (M.lan - 0.12), 0, 1); var p := Vector2(x, y + 154 * (1 - u) - 6 - 3.0 * t).round()
 	for i in 4: tg.bau(ci, x, y - 66 * u, (122 - 14 * i), Color(0.40, 0.50, 2.72, 0.05 * u * (1 - tan)))   # quầng lạnh
 	cat(ci, int(tan * 11.9) if tan > 0 else 0, p, y, Color(1, 1, 1, cm + 1))
 static func _ten(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float, t: float, cm: float) -> void:

@@ -39,6 +39,7 @@ var ngung_t := -1.0       # đang ngưng: đếm từ lúc mở
 var ngung_so := 0
 var day_t := 0.0
 var vc := {}               # Bước vào châu: đang chạy tới đâu (vao_chau.gd), rỗng là đang ở ngoài
+var vc_kh := -1; var vc_so := {}   # bảng số của nút theo hạng
 var vc_tan := 99.0        # bước ra được bao lâu
 var hut_t := 99.0         # bấm lúc chưa đầy được bao lâu
 # thân Cự Thần

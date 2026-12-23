@@ -77,6 +77,19 @@ static func nhan(tg: TheGioi, e: Dictionary, x: float, y: float) -> void:
 		"sen":
 			var d: Dictionary = NetBut.D[MA]; var tt: Array = d.thu_tu
 			for l: String in d.lop: tg.them("cb", x, y, NetBut.dai(MA), {"ma": MA, "viec": "sen", "lop": 0 if l == "dat" else 1, "lop_": l, "chan": tt[0] if l == "sau" else tt[1] if l == "truoc" else 0})
+static func _bao(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float) -> void:   # chỗ quái sắp đánh: mép vòng thì the_gioi đã vẽ trên cùng, còn vệt đỏ đầy dần nằm dưới đất bị cánh sen che, nên nhuộm lại lên mặt cánh, chừa người ra
+	if o.t < 0.3 or o.t > 2.1: return
+	var n := Vector2(tg.nmx(), tg.nmy()).round()
+	for s in tg.v.set_:
+		var p := Vector2(s.x, s.y * D).round(); var r: float = s.r * clampf(1 - s.t / s.cho, 0, 1)
+		if s.kieu == "kiep" or r < 4 or absf(p.x - x) > 180 + s.r or absf(p.y - y) > 110 + s.r * D: continue
+		var b: Array = TheGioi.MAU.doc if s.kieu == "doc" else TheGioi.MAU.dich; var m := Color(b[1]); m = Color(m.r, m.g, m.b + 2, 0.46); var v := Color(b[-1]); v = Color(v.r, v.g, v.b + 2, 0.9); var h := int(r * D / 2)
+		for j in range(-h, h + 1):   # từng hàng hai điểm ảnh
+			var q := p.y + j * 2; var w := roundf(r * sqrt(maxf(0.0, 1 - pow(j / (h + 0.5), 2)))); var ho := 0.0 if q < n.y - 68 or q > n.y + 4 else 11.0 if q < n.y - 48 else 17.0
+			if ho == 0.0 or absf(p.x - n.x) > w + ho: ci.draw_rect(Rect2(p.x - w, q, w * 2, 2), m); continue
+			if n.x - ho > p.x - w: ci.draw_rect(Rect2(p.x - w, q, n.x - ho - p.x + w, 2), m)
+			if n.x + ho < p.x + w: ci.draw_rect(Rect2(n.x + ho, q, p.x + w - n.x - ho, 2), m)
+		tg.vanh(ci, p.x, p.y, r, v)
 static func _khung_la(tg: TheGioi, ci: CanvasItem, o: Dictionary, k: int, m: Color) -> void: NetBut.ve_khung(ci, MA + "_la", "dat", (o.i * 6 + k + 0.5) / 25.0, roundf(o.x), roundf(o.y * D), m, o.trai)
 static func ve_dat(tg: TheGioi, ci: CanvasItem, w: Dictionary) -> void:
 	for o in w.get("la_sen", []):
@@ -90,6 +103,7 @@ static func ve_hu(tg: TheGioi, ci: CanvasItem, o: Dictionary, x: float, y: float
 			if o.lop_ == "truoc":   # cánh rụng nằm rạp xuống đất thì người bước lên trên, không bị cánh che; lúc lớp hai vừa bật cũng vậy
 				var duoi: bool = (o.t > 1.38 or absf(o.t - 0.66) < 0.09) and absf(tg.nmx() - o.x) < 200 and absf(tg.nmy() - o.y * D) < 130; o["chan"] = minf(60.0, tg.nmy() - o.y * D - 5) if duoi else 60.0
 			NetBut.ve_khung(ci, MA, o.lop_, o.t, x, y, Color(1, 1, 1, 7))
+			if o.lop_ == "truoc" and not tg.v.set_.is_empty(): _bao(tg, ci, o, x, y)
 			if o.lop_ == "dat":   # khoảng lặng: gợn mực chậm loang ra ngoài đài sen, đứt đoạn, không khép vòng
 				for j in 3:
 					var u: float = (o.t - 1.12 - 0.30 * j) / 1.15

@@ -1,6 +1,6 @@
 extends RefCounted
 # HỔ PHÁCH PHONG THÂN: trữ đòn rồi trả. Nhựa cây trào từ đất bọc quái thành tượng, tượng đứng lại trên sân (tối đa 5), mọi đòn đánh vào tượng được cộng dồn, nứt sáng dần.
-# Cú lớn: vuốt hổ bằng hổ phách chồm lên từ đất, bổ xuống siết giữa bầy, lặng, rồi tượng vỡ lần lượt từ gần ra xa, mỗi tượng trả phần đã trữ quanh nó.
+# Cú lớn: một bàn chân hổ bằng hổ phách tụ trên cao, giáng xuống giữa bầy, bốn vuốt cắm đất; con dưới lòng bàn chân bị ép bẹp, con quanh dạt ra; lặng, rồi tượng vỡ lần lượt từ gần ra xa, mỗi tượng trả phần đã trữ quanh nó.
 # w.ho: các tượng {q, x, y, t0, mau (máu thật lúc bị bọc), cu (máu bước trước), tru (đã nhận), nut 0..3, co 1..3, trai, xong}. Lúc bị bọc, máu được độn thêm DEM để con quái không gục trong nhựa; vỡ thì trừ hết một lần.
 const MA := "ho-phach-phong-than"
 const DEM := 1e7
@@ -9,6 +9,7 @@ const KHUNG := {"vun": [70, 96, 26]}   # nửa rộng, lên, xuống quanh chân
 static func do_khung(o: Dictionary) -> Array: return [[34, 78, 11], [43, 61, 9], [30, 59, 9]][o.s.co - 1] if o.viec == "tuong" else []
 const SO := {"sat_thuong": 82.0, "hoi": 2.3, "so_tia": 2, "tam": 300, "ho": {"toi_da": 5, "song": 9.0, "ban_kinh": 84, "tra": 0.6, "siet": 0.16, "nguong": 5.0},
 	"nhip_lon": {"dat": "dong", "tich": {"day": 5, "tu_day": 0.42}, "toi_thieu": 5, "thay_don": 2.6, "ban_kinh": 175, "sat_thuong": 70.0, "no": 0.6, "le": 205, "tam": 290, "them": 7, "moc": {"giang": 0.6, "vo": 0.92, "cach": 0.055, "vuot_vo": 1.32}, "phan": {"giang": 1.5, "quanh": 0.75}}}
+const LE_NGUOI := 130.0   # tâm bàn chân cách người theo chiều ngang
 const MAT := Color(0.66, 0.50, 0.46)   # con quái sẫm lại giữa khối mật sáng, như côn trùng trong hổ phách
 const VUN := Color(0.84, 0.56, 0.36)
 static func ds_(w: Dictionary) -> Array: return w.get_or_add("ho", [])
@@ -28,7 +29,7 @@ static func danh(v: Van, w: Dictionary, _dt: float, g: Vector2, hs: float) -> vo
 		var hay: Quai = null; var b := -1.0
 		for k in 7:
 			var q: Quai = ds[v.R.randi_range(0, ds.size() - 1)]
-			if q.chet or q.bnh != Color.WHITE or T.any(func(s): return absf(s.x - q.x) + absf(s.y - q.y) < 85): continue
+			if q.chet or q.bnh != Color.WHITE or _che_nguoi(v, Vector2(q.x, q.y)) or T.any(func(s): return absf(s.x - q.x) + absf(s.y - q.y) < 85): continue
 			var d := v.quanh(q.x, q.y, 70).size() - tu.distance_to(Vector2(q.x, q.y)) * 0.004
 			if d > b: b = d; hay = q
 		if hay == null: continue
@@ -45,8 +46,9 @@ static func _boc(v: Van, w: Dictionary, q: Quai, tre: float, sat: float) -> void
 	if sat > 0: v.sau_do(tre + 0.2, func():   # nhựa trào lên: con bị bọc đau một lần, con đứng sát bị nhựa bắn
 		for e in v.quanh(s.x, s.y, 52): v.gay(e, sat * (1.0 if e == q else 0.5), MA, 0, Vector2(s.x, s.y)))
 	ds_(w).append(s); v.ev("cb", {"ma": MA, "viec": "tuong", "x": q.x, "y": q.y, "s": s})
+	v.sau_do(tre + SO.ho.song + 2.5, func(): if not s.xong: _tha(s))   # món đổi dạng hay bị bỏ giữa chừng thì không ai làm vỡ tượng nữa: tự thả, trả lại máu thật
 static func chay(v: Van, w: Dictionary, dt: float) -> void:
-	var T := ds_(w); var H: Dictionary = w.v.D.ho
+	var T := ds_(w); var H: Dictionary = w.v.D.get("ho", SO.ho)
 	for i in range(T.size() - 1, -1, -1):
 		var s: Dictionary = T[i]; var q: Quai = s.q
 		if q.chet: s.xong = true; T.remove_at(i); continue
@@ -65,7 +67,7 @@ static func _tha(s: Dictionary) -> void:
 	if q.chet: return
 	q.mau = maxf(1.0, s.mau - s.tru); q.bnh = Color.WHITE; q.cham_t = 0.0; q.cham_f = 1.0; q.troi_t = 0.0
 static func _vo(v: Van, w: Dictionary, s: Dictionary, sat: float, lon: bool, K := {}) -> void:   # tượng vỡ, trả phần đã trữ ra quanh nó
-	var q: Quai = s.q; var H: Dictionary = w.v.D.ho; var g := Vector2(s.x, s.y); _tha(s)
+	var q: Quai = s.q; var H: Dictionary = w.v.D.get("ho", SO.ho); var g := Vector2(s.x, s.y); _tha(s)   # món vừa hóa thần binh thì không còn bảng số của dạng này
 	var tra: float = minf(s.tru, w.v.sat * 14.0) * H.tra; var cu := v.dem_lon; var an := {"kieu": "ham", "lau": 1.0, "f": func(_o, _t): return Vector3.ZERO, "co": func(_o, _t): return 0.02}
 	if not q.chet and not K.has("bo"):
 		v.gay_lon(q, sat + tra, MA, 0, g, K.get("cm", -1), Vector2.ZERO, an if q.mau < (sat + tra) * 0.9 else {"kieu": "khung", "lau": 0.2})
@@ -78,9 +80,16 @@ static func _vo(v: Van, w: Dictionary, s: Dictionary, sat: float, lon: bool, K :
 		if lon: v.gay_lon(e, sat * K.quanh + tra, MA, 0, g, K.cm, Vector2.ZERO, {"kieu": "hat", "lau": 0.44, "cao": 36, "xa": 62, "quay": e.id % 3 == 0})
 		else: v.gay_lon(e, sat * 0.6 + tra, MA, 0, g, -1, Vector2.ZERO, {"kieu": "hat", "lau": 0.34, "cao": 18, "xa": 34})
 	if not lon: v.dem_lon = cu   # tượng vỡ lẻ là đòn thường, không tính vào phần cú lớn
+static func _vanh(p: Vector2) -> float: return 160.0 + 78.0 * maxf(0.0, p.normalized().y)   # vành phải trống quanh bàn chân (px thế giới): phía trước rộng hơn cho lộ bốn vuốt
+static func _che_nguoi(v: Van, p: Vector2) -> bool: return absf(p.x - v.x) < 44 and p.y - v.y > -6 and p.y - v.y < 140   # tượng dựng ở đây sẽ đứng chắn trước nhân vật
+static func _dat_ra(o: Dictionary, t: float) -> Vector3:   # trượt sát đất ra ngoài vành bàn chân, hẫng nhẹ một nhịp
+	var u := clampf(t / 0.30, 0.0, 1.0); var p := Vector2(o.x0 - o.gx, o.y0 - o.gy); var d := p.length(); var e := 1 - (1 - u) * (1 - u) * (1 - u)
+	var q := p / maxf(d, 1.0) * (maxf(0.0, _vanh(p) - d) * 0.92 + 8.0 + 12.0 * fposmod(o.so * 0.618, 1.0)) * e; return Vector3(q.x, q.y, 11.0 * 4 * u * (1 - u))
 static func lon(v: Van, w: Dictionary, N: Dictionary, K: Dictionary) -> void:
 	var g: Vector2 = K.g; var ng := Vector2(v.x, v.y); var l0 := g.distance_to(ng)
-	if l0 < 120: g = ng + ((g - ng) / l0 if l0 > 8 else Vector2(K.ben, 0.0)) * 120   # vuốt to: đừng bổ sát người, che mất nhân vật
+	if l0 < 120: g = ng + ((g - ng) / l0 if l0 > 8 else Vector2(K.ben, 0.0)) * 120
+	if absf(g.x - ng.x) < LE_NGUOI and ng.y - g.y < 236 and ng.y - g.y > -340:   # bàn chân rộng 165, cao 240 px: chỗ đặt mà che nhân vật thì dời sang bên đông quái hơn
+		var tr := v.quanh(ng.x - LE_NGUOI, g.y, 130).size(); var ph := v.quanh(ng.x + LE_NGUOI, g.y, 130).size(); g.x = ng.x + LE_NGUOI * (1 if ph > tr or (ph == tr and g.x >= ng.x) else -1)
 	var M: Dictionary = N.moc; var T := ds_(w); var nong: float = K.nong; K["quanh"] = N.phan.quanh
 	ChieuB.hinh(v, MA, g, K.trai)
 	var gan := v.quanh(g.x, g.y, K.r * 0.95).filter(func(q: Quai) -> bool: return q.bac == "" and q.tt == 0 and not q.pu and not T.any(func(s): return s.q == q))
@@ -89,14 +98,27 @@ static func lon(v: Van, w: Dictionary, N: Dictionary, K: Dictionary) -> void:
 	for q: Quai in gan:   # nhựa trào bọc thêm quanh chỗ vuốt sẽ bổ xuống, chừa chỗ bàn chân đặt, không sát nhau
 		var p := Vector2(q.x, q.y); var d := p.distance_to(g)
 		if n >= int(N.them): break
-		if d < 95 * nong or (p.y < g.y - 40 and absf(p.x - g.x) < 110) or cho.any(func(o: Vector2): return o.distance_to(p) < 62): continue
+		if d < 95 * nong or (p.y < g.y + 230 and absf(p.x - g.x) < 122) or _che_nguoi(v, p) or cho.any(func(o: Vector2): return o.distance_to(p) < 62): continue
 		n += 1; cho.append(p); _boc(v, w, q, 0.04 + 0.28 * d / K.r, 0.0)
 	for s in T: s["lon"] = true; s.t0 = maxf(s.t0, v.t - 3.0)
 	for q in v.quanh(g.x, g.y, K.r * 1.2): v.cham(q, 0.3, M.giang)
 	v.sau_do(M.giang, func():
 		ChieuB.rung(v, g, 1.0)
+		for i in T.size():   # tượng dựng từ trước đứng đúng chỗ bàn chân đặt xuống: bị hất sang bên ngay nhịp chạm
+			var s: Dictionary = T[i]; var p := Vector2(s.x, s.y) - g
+			if absf(p.x) > 120 or p.y < -50 or p.y > 230: continue
+			var x := g.x + (142.0 + absf(p.x) * 0.2) * (1 if p.x >= 0 else -1)
+			if absf(x - v.x) < 50 and absf(s.y - v.y) < 140: x = 2 * g.x - x
+			var m := s.duplicate(); s.xong = true; m.x = x; m.q.x = x; T[i] = m; v.sau_do(4.0, func(): if not m.xong: _tha(m)); v.ev("cb", {"ma": MA, "viec": "tuong", "x": x, "y": m.y, "s": m})
 		for q in v.quanh(g.x, g.y, K.r * 1.15): v.choang(q, M.vo - M.giang + 0.1)   # lặng: không con nào nhúc nhích
-		for q in v.quanh(g.x, g.y, 88 * nong): if not T.any(func(s): return s.q == q): v.gay_lon(q, K.sat * N.phan.giang, MA, 0, g, K.cm, Vector2.ZERO, {"kieu": "ep", "lau": 0.42}))
+		var bi := v.quanh(g.x, g.y, 270 * nong).filter(func(q: Quai) -> bool: return not T.any(func(s): return s.q == q))
+		var dat: Array = []
+		for q: Quai in bi:   # dưới lòng bàn chân thì bẹp; đứng quanh, nhất là trước mũi vuốt, thì bị sức ép đẩy dạt ra
+			var p := Vector2(q.x, q.y) - g; var d := p.length()
+			if d < 88 * nong: v.gay_lon(q, K.sat * N.phan.giang, MA, 0, g, K.cm, Vector2.ZERO, {"kieu": "ep", "lau": 0.42} if p.y < 38 else {"kieu": "ham", "lau": 0.30, "f": _dat_ra})
+			elif d < _vanh(p) and q.bac != "boss": dat.append(q)
+		PhanUng.goi(v, dat, g, {"kieu": "ham", "lau": 0.30, "f": _dat_ra})
+		for q in dat: v.cham(q, 0.25, M.vuot_vo - M.giang))
 	for i in 3: v.sau_do(M.giang + 0.09 * (i + 1), func(): for s in T: s.nut = maxi(s.nut, i + 1))
 	v.sau_do(M.vo - 0.15, func():   # vết nứt chỉ ửng sáng 0,15 giây ngay trước khi vỡ
 		var ds := T.duplicate(); ds.sort_custom(func(a, b) -> bool: return (a.x - g.x) ** 2 + (a.y - g.y) ** 2 < (b.x - g.x) ** 2 + (b.y - g.y) ** 2)
